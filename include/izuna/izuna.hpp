@@ -47,6 +47,10 @@ private:
 // Returns IZUNA_MAGIC.
 uint32_t Check(void);
 
+// Jenkin's one-at-a-time hash. Better hash functions exist, but
+// this one is just far more simple.
+uint32_t Hash(const std::string&);
+
 }
 
 #endif
