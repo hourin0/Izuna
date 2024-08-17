@@ -1,19 +1,16 @@
 #ifndef IZUNA_RECORD_HPP_
 #define IZUNA_RECORD_HPP_ 1
 
-#include <cstddef>
-
-#include <string>
+#include <izuna/descriptor.hpp>
 
 namespace izuna {
 
-class Record {
+class Record : public Descriptor {
 public:
-    std::string ToIzunaDescriptor(void) const;
-    int FromIzunaDescriptor(const std::string&);
+    std::string ToIzunaDescriptor(void) const override;
+    int FromIzunaDescriptor(const std::string&) override;
 
 private:
-    size_t id;
 };
 
 }
