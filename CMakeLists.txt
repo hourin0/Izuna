@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.9)
+
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+set(CMAKE_CXX_STANDARD 20)
+
+project(Izuna CXX C)
+
+file(
+    GLOB
+    SOURCE
+    src/*
+)
+
+add_library(Izuna ${SOURCE})
+
+include_directories(Izuna PRIVATE ./include)
+
+target_compile_options(
+    Izuna
+    PRIVATE
+    -O1
+    -Wall -Wextra -Werror -pedantic
+)
+
