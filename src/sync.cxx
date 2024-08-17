@@ -32,7 +32,7 @@ int Izuna::Sync(void) {
     if (writing)
         return SyncWrite();
     else {
-        writing = false;
+        writing = true;
         return SyncRead();
     }
 }
