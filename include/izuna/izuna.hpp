@@ -2,6 +2,7 @@
 #define IZUNA_IZUNA_HPP_ 1
 
 #include <cstdint>
+#include <cstdio>
 
 #include <filesystem>
 
@@ -22,7 +23,15 @@ public:
     // Returns ERRNO on error.
     int Init(void);
 
+    // Syncs changes with file. Calls SyncWrite() and
+    // SyncRead() depending on `bool writing`.
+    // Private member `writing` is set to false if SyncRead() is called.
+    int Sync(void);
+
 private:
+    int SyncWrite(void);
+    int SyncRead(void);
+
     bool writing;
 
     FILE *buffer;
