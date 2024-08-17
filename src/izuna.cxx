@@ -1,3 +1,4 @@
+#include <cstdio>
 #include <izuna/izuna.hpp>
 
 #include <cerrno>
@@ -33,9 +34,15 @@ int Izuna::Init(void) {
 
         // Go on as usual if error is ENOENT.
         writing = true;
+        buffer = fopen(path.c_str(), "w");
+        if (buffer == nullptr)
+            return errno;
         return 0;
     }
 
+    buffer = fopen(path.c_str(), "r");
+    if (buffer == nullptr)
+        return errno;
     return 0;
 }
 

@@ -20,6 +20,8 @@ public:
 
     // Opens database file and check for appropriate permissions.
     // This also creates .izuna/ directory if it doesn't exist.
+    // Private member `buffer` is guaranteed to be fopen()ed in
+    // appropriate mode (writing if file doesn't exist, reading otherwise).
     // Returns ERRNO on error.
     int Init(void);
 
