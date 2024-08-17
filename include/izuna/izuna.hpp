@@ -5,6 +5,7 @@
 #include <cstdio>
 
 #include <filesystem>
+#include <string>
 
 #define IZUNA_MAGIC 0x1216FFAA
 
@@ -29,6 +30,9 @@ public:
     // SyncRead() depending on `bool writing`.
     // Private member `writing` is set to false if SyncRead() is called.
     int Sync(void);
+
+    // Writes the header section to a string. See SPECS.md.
+    std::string MakeHeader(void);
 
 private:
     int SyncWrite(void);
