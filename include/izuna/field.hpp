@@ -7,8 +7,8 @@ namespace izuna {
 
 class Field : public Descriptor {
 public:
-    std::string ToIzunaDescriptor(void) const override;
-    int FromIzunaDescriptor(const std::string&) override;
+    std::string Export(void) const override;
+    int Import(const std::string&) override;
 
 private:
 };

@@ -7,8 +7,8 @@ namespace izuna {
 
 class Descriptor {
 public:
-    virtual std::string ToIzunaDescriptor(void) const = 0;
-    virtual int FromIzunaDescriptor(const std::string&) = 0;
+    virtual std::string Export(void) const = 0;
+    virtual int Import(const std::string&) = 0;
 
     void SetId(size_t id) { this->id = id; }
     size_t GetId(void) const { return id; }
