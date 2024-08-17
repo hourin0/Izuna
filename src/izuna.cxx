@@ -1,0 +1,43 @@
+#include <izuna/izuna.hpp>
+
+#include <cerrno>
+#include <unistd.h>
+
+#include <filesystem>
+#include <system_error>
+
+namespace izuna {
+
+Izuna::Izuna(const std::string &name) {
+    path = std::filesystem::path(".izuna/" + name + ".izn");
+    writing = false;
+}
+
+Izuna::~Izuna(void) {
+}
+
+int Izuna::Init(void) {
+    namespace fs = std::filesystem;
+
+    std::error_code error;
+
+    if (!fs::exists(".izuna/"))
+        fs::create_directory(".izuna/", error);
+
+    if (error.value() != 0)
+        return error.value();
+
+    if (access(path.c_str(), R_OK | W_OK) != 0) {
+        // Permission denied if error isn't ENOENT (file not exists).
+        if (errno != ENOENT) return errno;
+
+        // Go on as usual if error is ENOENT.
+        writing = true;
+        return 0;
+    }
+
+    return 0;
+}
+
+}
+

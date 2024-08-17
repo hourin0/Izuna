@@ -3,6 +3,8 @@
 
 #include <cstdint>
 
+#include <filesystem>
+
 #define IZUNA_MAGIC 0x1216FFAA
 
 #define IZUNA_VERSION_MAJOR 0
@@ -12,8 +14,19 @@ namespace izuna {
 
 class Izuna {
 public:
+    Izuna(const std::string &name);
+    ~Izuna(void);
+
+    // Opens database file and check for appropriate permissions.
+    // This also creates .izuna/ directory if it doesn't exist.
+    // Returns ERRNO on error.
+    int Init(void);
 
 private:
+    bool writing;
+
+    FILE *buffer;
+    std::filesystem::path path;
 };
 
 // Returns IZUNA_MAGIC.
