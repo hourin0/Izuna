@@ -9,11 +9,13 @@ int Index::AddField(Field field) {
         return 1;
 
     fields[field.GetId()] = field;
+    offset += field.Export().length();
     return 0;
 }
 
 void Index::AddRecord(Record record) {
     records.push_back(record);
+    offset += record.Export().length();
 }
 
 }

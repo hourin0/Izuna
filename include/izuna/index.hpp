@@ -1,6 +1,7 @@
 #ifndef IZUNA_INDEX_HPP_
 #define IZUNA_INDEX_HPP_ 1
 
+#include <cstddef>
 #include <cstdint>
 
 #include <unordered_map>
@@ -33,6 +34,10 @@ private:
     // can't Hash a record. Thus, storing it in
     // a vector sounds like the best choice.
     std::vector<Record> records;
+
+    // Current byte offset from the start of data
+    // section.
+    size_t offset;
 };
 
 }
