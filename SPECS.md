@@ -23,9 +23,12 @@ The Index section is marked with [IZUNA:INDEX].
 Each entry is a line, separated by \x1F (unit separator).
 
 First field in the entry is the ID. The second field is the field name (for
-records, the second field is unused and ignored). The last field is the line
-offset from Izuna's Data section (how many lines after the Data section is
-the entry's data stored).
+records, the second field is unused and ignored). The last field is the byte
+offset from Izuna's Data section.
+
+Byte offset: how many bytes after the closing square bracket of the Data
+section is the entry's data stored. The closing square bracket has the offset
+of 0, and so on.
 
 ## Data section
 The Data section is marked with [IZUNA:DATA], and spans to the end of the file.
