@@ -7,6 +7,10 @@
 #include <filesystem>
 #include <string>
 
+#include <izuna/field.hpp>
+#include <izuna/index.hpp>
+#include <izuna/record.hpp>
+
 #define IZUNA_MAGIC 0x1216FFAA
 
 #define IZUNA_VERSION_MAJOR 0
@@ -34,6 +38,10 @@ public:
     // Writes the header section to a string. See SPECS.md.
     std::string MakeHeader(void);
 
+    // Wrappers for index.AddField() and index.AddRecord().
+    int AddField(Field);
+    void AddRecord(Record);
+
 private:
     int SyncWrite(void);
     int SyncRead(void);
@@ -42,6 +50,8 @@ private:
 
     FILE *buffer;
     std::filesystem::path path;
+
+    Index index;
 };
 
 // Returns IZUNA_MAGIC.

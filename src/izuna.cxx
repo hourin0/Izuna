@@ -1,11 +1,14 @@
-#include <cstdio>
 #include <izuna/izuna.hpp>
 
+#include <cstdio>
 #include <cerrno>
 #include <unistd.h>
 
 #include <filesystem>
 #include <system_error>
+
+#include <izuna/field.hpp>
+#include <izuna/record.hpp>
 
 namespace izuna {
 
@@ -44,6 +47,14 @@ int Izuna::Init(void) {
     if (buffer == nullptr)
         return errno;
     return 0;
+}
+
+int Izuna::AddField(Field field) {
+    return index.AddField(field);
+}
+
+void Izuna::AddRecord(Record record) {
+    return index.AddRecord(record);
 }
 
 }
