@@ -12,11 +12,13 @@ First 4 bytes of the file is Izuna's signature (0x1216FFAA).
 
 Right next to it is the string "IZUNA" and a NULL character.
 
-The next byte contains Izuna's major version, followed by a period ("."), and
-Izuna's minor version.
+Next is Izuna's version number:
+- The major version, stored as a 2-character decimal string.
+- Followed by a dot (".").
+- Finally, the minor version, also stored as a 2-character decimal string.
 
 The next 4 bytes contains the primary key field's ID for this Izuna table.
-
+ 
 ## Index section
 Right next to the header is Izuna's index section, which contains information
 about fields, records (their names and where to find them in the file).
