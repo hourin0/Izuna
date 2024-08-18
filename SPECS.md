@@ -27,8 +27,8 @@ records, the second field is unused and ignored). The last field is the byte
 offset from Izuna's Data section.
 
 Byte offset: how many bytes after the closing square bracket of the Data
-section is the entry's data stored. The closing square bracket has the offset
-of 0, and so on.
+section is the entry's data stored. It starts from 0, which means the byte
+right after the closing square bracket has the offset of 0, and so on.
 
 ## Data section
 The Data section is marked with [IZUNA:DATA], and spans to the end of the file.
