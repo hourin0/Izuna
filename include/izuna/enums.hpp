@@ -5,9 +5,17 @@
 
 namespace izuna {
 
+// Errors when reading and parsing an IZN file.
 enum class Read : uint8_t {
     Empty = 1,  // Attempting to read an empty file.
     Mismatch,   // Izuna's 0x1216FFAA mismatch.
+};
+
+// Data type for fields.
+enum class Type : uint8_t {
+    String,
+    Float,
+    Integer
 };
 
 }
