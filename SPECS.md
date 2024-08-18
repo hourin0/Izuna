@@ -3,6 +3,8 @@ Note: every numeric values (ID, byte offset, line counts) are stored as a
 decimal string, unless noted otherwise.
 
 ## File header, signature
+**Note: Numeric fields in the header is stored as binary and not decimal strings.**
+
 Izuna's data file's header is 32 bytes long. The unused fields are padded with
 0 to reserve space for future updates.
 
