@@ -34,7 +34,7 @@ int Index::Import(const std::string &desc) {
 
 int Index::AddField(Field field) {
     // Conflict: there's already a field with that ID.
-    if (fields.find(field.GetId()) == fields.end())
+    if (fields.find(field.GetId()) != fields.end())
         return 1;
 
     field.SetOffset(offset);
