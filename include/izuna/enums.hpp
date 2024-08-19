@@ -3,6 +3,8 @@
 
 #include <cstdint>
 
+#include <string>
+
 namespace izuna {
 
 // Errors when reading and parsing an IZN file.
@@ -17,6 +19,8 @@ enum class Type : uint8_t {
     Float,
     Integer
 };
+
+std::string ToString(Type);
 
 }
 

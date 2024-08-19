@@ -2,6 +2,7 @@
 
 #include <string>
 
+#include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
 
 namespace izuna {
@@ -14,6 +15,7 @@ Field::Field(const std::string &name, Type type) {
 std::string Field::Export(void) const {
     std::string desc{};
 
+    desc += ToString(GetType()) + "\x1F";
     desc += std::to_string(GetId());
 
     return desc;
