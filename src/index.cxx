@@ -8,6 +8,10 @@
 
 namespace izuna {
 
+Index::Index(void) {
+    offset = 0;
+}
+
 std::string Index::Export(void) const {
     std::string desc{};
 

@@ -15,6 +15,8 @@ namespace izuna {
 
 class Index : Descriptor {
 public:
+    Index(void);
+
     // Return 0 if success. Returns 1 if there's
     // already a field with that name.
     int AddField(Field);
