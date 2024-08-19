@@ -7,12 +7,13 @@
 #include <unordered_map>
 #include <vector>
 
+#include <izuna/descriptor.hpp>
 #include <izuna/field.hpp>
 #include <izuna/record.hpp>
 
 namespace izuna {
 
-class Index {
+class Index : Descriptor {
 public:
     // Return 0 if success. Returns 1 if there's
     // already a field with that name.
@@ -22,6 +23,9 @@ public:
     // checkings should be done when creating the
     // Record.
     void AddRecord(Record);
+
+    std::string Export(void) const override;
+    int Import(const std::string&) override;
 
 private:
     // Hash map for fields. First key is the ID,

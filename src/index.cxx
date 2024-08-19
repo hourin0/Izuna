@@ -1,7 +1,36 @@
-#include "izuna/record.hpp"
 #include <izuna/index.hpp>
 
+#include <cstdint>
+#include <string>
+
+#include <izuna/izuna.hpp>
+#include <izuna/record.hpp>
+
 namespace izuna {
+
+std::string Index::Export(void) const {
+    std::string desc{};
+
+    for (auto field: fields)
+        desc += std::to_string(field.first) + "\x1F" +
+                "unnamed field" + "\x1F" +
+                std::to_string(field.second.GetOffset()) +
+                "\n";
+
+    const uint32_t __IZUNA_RECORD__ = Hash("__IZUNA_RECORD__");
+    for (size_t i=0; i<records.size(); i++)
+        desc += std::to_string(__IZUNA_RECORD__) + "\x1F" +
+                std::to_string(i) + "\x1F" +
+                std::to_string(records.at(i).GetOffset()) +
+                "\n";
+
+    return desc;
+}
+
+int Index::Import(const std::string &desc) {
+    (void)desc;
+    return 0;
+}
 
 int Index::AddField(Field field) {
     // Conflict: there's already a field with that ID.
