@@ -47,7 +47,10 @@ public:
     void AddRecord(Record);
 
     // Returns the whole table. Similar to SQL's SELECT *.
-    const std::vector<Record> &Select(void) const;
+    // The std::vector is mutable, while the records aren't.
+    // This allows the user to sort it without worrying about
+    // accidently changing something.
+    std::vector<const Record*> Select(void);
 
     // TODO: a Select() which takes a bool function as parameter,
     // return const std::vector of records that returns true.
