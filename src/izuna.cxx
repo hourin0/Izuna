@@ -45,6 +45,14 @@ int Izuna::Init(void) {
         return 0;
     }
 
+    if (force) {
+        writing = true;
+        buffer = fopen(path.c_str(), "w");
+        if (buffer == nullptr)
+            return errno;
+        return 0;
+    }
+
     buffer = fopen(path.c_str(), "r");
     if (buffer == nullptr)
         return errno;
@@ -57,6 +65,10 @@ int Izuna::AddField(Field field) {
 
 void Izuna::AddRecord(Record record) {
     index.AddRecord(record);
+}
+
+void Izuna::ForceWrite(void) {
+    force = true;
 }
 
 }

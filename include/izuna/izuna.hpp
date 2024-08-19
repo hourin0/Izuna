@@ -23,6 +23,8 @@ public:
     Izuna(const std::string &name);
     ~Izuna(void);
 
+    void ForceWrite(void);
+
     // Opens database file and check for appropriate permissions.
     // This also creates .izuna/ directory if it doesn't exist.
     // Private member `buffer` is guaranteed to be fopen()ed in
@@ -46,6 +48,7 @@ private:
     int SyncWrite(void);
     int SyncRead(void);
 
+    bool force; // Force write to file.
     bool writing;
 
     FILE *buffer;
