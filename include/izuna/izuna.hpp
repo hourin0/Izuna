@@ -6,6 +6,7 @@
 
 #include <filesystem>
 #include <string>
+#include <vector>
 
 #include <izuna/field.hpp>
 #include <izuna/index.hpp>
@@ -44,6 +45,12 @@ public:
     // Wrappers for Index.
     int AddField(Field);
     void AddRecord(Record);
+
+    // Returns the whole table. Similar to SQL's SELECT *.
+    const std::vector<Record> &Select(void) const;
+
+    // TODO: a Select() which takes a bool function as parameter,
+    // return const std::vector of records that returns true.
 
 private:
     SyncErr SyncWrite(void);

@@ -9,6 +9,7 @@
 
 #include <izuna/field.hpp>
 #include <izuna/record.hpp>
+#include <vector>
 
 namespace izuna {
 
@@ -69,6 +70,10 @@ void Izuna::AddRecord(Record record) {
 
 void Izuna::ForceWrite(void) {
     force = true;
+}
+
+const std::vector<Record> &Izuna::Select(void) const {
+    return index.GetRecords();
 }
 
 }
