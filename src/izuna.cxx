@@ -51,5 +51,13 @@ int Izuna::Init(void) {
     return 0;
 }
 
+int Izuna::AddField(Field field) {
+    return index.AddField(field);
+}
+
+void Izuna::AddRecord(Record record) {
+    index.AddRecord(record);
+}
+
 }
 

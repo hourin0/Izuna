@@ -18,7 +18,7 @@
 
 namespace izuna {
 
-class Izuna : public Index {
+class Izuna {
 public:
     Izuna(const std::string &name);
     ~Izuna(void);
@@ -37,6 +37,10 @@ public:
 
     // Writes the header section to a string. See SPECS.md.
     std::string MakeHeader(void);
+
+    // Wrappers for Index.
+    int AddField(Field);
+    void AddRecord(Record);
 
 private:
     int SyncWrite(void);
