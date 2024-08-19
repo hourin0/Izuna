@@ -1,5 +1,8 @@
 #include <izuna/izuna.hpp>
 
+#include <cstdio>
+#include <cstring>
+
 #include <string>
 
 std::string izuna::Izuna::MakeHeader(void) {
@@ -15,9 +18,10 @@ std::string izuna::Izuna::MakeHeader(void) {
     header += '\0'; // std::string doesn't append the NULL character
                     // if I put it in the "IZUNA" above.
 
-    header += std::to_string(IZUNA_VERSION_MAJOR);
-    header += ".";
-    header += std::to_string(IZUNA_VERSION_MINOR);
+    // Version.
+    char version[10];
+    snprintf(version, 10, "%02d.%02d", IZUNA_VERSION_MAJOR, IZUNA_VERSION_MINOR);
+    header += version;
 
     // Padding.
     header.resize(32, '\0');
