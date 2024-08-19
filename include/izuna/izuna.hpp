@@ -35,7 +35,8 @@ public:
     // Syncs changes with file. Calls SyncWrite() and
     // SyncRead() depending on `bool writing`.
     // Private member `writing` is set to false if SyncRead() is called.
-    int Sync(void);
+    // Returns enum izuna::SyncErr.
+    SyncErr Sync(void);
 
     // Writes the header section to a string. See SPECS.md.
     std::string MakeHeader(void);
@@ -45,8 +46,8 @@ public:
     void AddRecord(Record);
 
 private:
-    int SyncWrite(void);
-    int SyncRead(void);
+    SyncErr SyncWrite(void);
+    SyncErr SyncRead(void);
 
     bool force; // Force write to file.
     bool writing;

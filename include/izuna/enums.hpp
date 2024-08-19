@@ -8,8 +8,10 @@
 namespace izuna {
 
 // Errors when reading and parsing an IZN file.
-enum class Read : uint8_t {
-    Empty = 1,  // Attempting to read an empty file.
+enum class SyncErr : uint8_t {
+    Ok = 0,
+    Empty,  // Attempting to read an empty file.
+            // This isn't really a fatal error.
     Mismatch,   // Izuna's 0x1216FFAA mismatch.
 };
 

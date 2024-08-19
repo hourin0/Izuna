@@ -6,7 +6,7 @@
 
 namespace izuna {
 
-int Izuna::SyncWrite(void) {
+SyncErr Izuna::SyncWrite(void) {
     fseek(buffer, 0, SEEK_SET);
 
     // If I do fprintf() then it only writes until 0x00 is
@@ -21,25 +21,25 @@ int Izuna::SyncWrite(void) {
     fprintf(buffer, "[IZUNA:DATA]\n");
 
     fflush(buffer);
-    return 0;
+    return SyncErr::Ok;
 }
 
-int Izuna::SyncRead(void) {
+SyncErr Izuna::SyncRead(void) {
     fseek(buffer, 0, SEEK_SET);
 
     uint32_t magic = 0;
     // 0 bytes read => file must be empty.
     if (fread(&magic, sizeof (uint32_t), 1, buffer) == 0)
-        return (int)Read::Empty;
+        return SyncErr::Empty;
 
     // Signature mismatch.
     if (magic != IZUNA_MAGIC)
-        return (int)Read::Mismatch;
+        return SyncErr::Mismatch;
 
-    return 0;
+    return SyncErr::Ok;
 }
 
-int Izuna::Sync(void) {
+SyncErr Izuna::Sync(void) {
     if (writing)
         return SyncWrite();
     else {
