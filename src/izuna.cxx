@@ -18,6 +18,8 @@ Izuna::Izuna(const std::string &name) {
 }
 
 Izuna::~Izuna(void) {
+    fflush(buffer);
+    fclose(buffer);
 }
 
 int Izuna::Init(void) {
