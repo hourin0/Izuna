@@ -9,7 +9,11 @@ namespace izuna {
 int Izuna::SyncWrite(void) {
     fseek(buffer, 0, SEEK_SET);
 
-    fprintf(buffer, "%s", MakeHeader().c_str());
+    // If I do fprintf() then it only writes until 0x00 is
+    // encountered, which means the header is unfinished.
+    std::string header = MakeHeader();
+    for (size_t i=0; i<32; i++) // Header is always 32 bytes.
+        fputc(header[i], buffer);
 
     fflush(buffer);
     return 0;
