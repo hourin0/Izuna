@@ -15,6 +15,7 @@ namespace izuna {
 
 Izuna::Izuna(const std::string &name) {
     path = std::filesystem::path(".izuna/" + name + ".izn");
+    primaryKey = Hash("__IZUNA_NOPRIM__");
     writing = false;
 }
 
@@ -60,7 +61,10 @@ int Izuna::Init(void) {
     return 0;
 }
 
-int Izuna::AddField(Field field) {
+int Izuna::AddField(Field field, bool isPrimary) {
+    if (isPrimary && primaryKey != Hash("__IZUNA_NOPRIM__"))
+        return 1;
+
     return index.AddField(field);
 }
 

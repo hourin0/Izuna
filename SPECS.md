@@ -18,6 +18,8 @@ Next is Izuna's version number:
 - Finally, the minor version, also stored as a 2-character decimal string.
 
 The next 4 bytes contains the primary key field's ID for this Izuna table.
+If the Izuna has no primary keys, then the value of the string `__IZUNA_NOPRIM__`
+hashed will be written.
  
 ## Index section
 Right next to the header is Izuna's index section, which contains information

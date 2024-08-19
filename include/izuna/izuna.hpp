@@ -43,7 +43,7 @@ public:
     std::string MakeHeader(void);
 
     // Wrappers for Index.
-    int AddField(Field);
+    int AddField(Field, bool isPrimary=false);
     void AddRecord(Record);
 
     // Returns the whole table. Similar to SQL's SELECT *.
@@ -61,6 +61,8 @@ private:
 
     bool force; // Force write to file.
     bool writing;
+
+    uint32_t primaryKey;
 
     FILE *buffer;
     std::filesystem::path path;

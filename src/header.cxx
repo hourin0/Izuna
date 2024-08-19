@@ -29,6 +29,10 @@ std::string izuna::Izuna::MakeHeader(void) {
     );
     header += version;
 
+    // Primary key.
+    uint32_t primary = primaryKey;
+    header.append(reinterpret_cast<const char*>(&primary), sizeof (primary));
+
     // Padding.
     header.resize(32, '\0');
 
