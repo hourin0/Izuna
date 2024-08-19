@@ -1,3 +1,4 @@
+#include "izuna/enums.hpp"
 #ifndef IZUNA_IZUNA_HPP_
 #define IZUNA_IZUNA_HPP_ 1
 
@@ -43,7 +44,7 @@ public:
     std::string MakeHeader(void);
 
     // Wrappers for Index.
-    int AddField(Field, bool isPrimary=false);
+    FieldErr AddField(Field, bool isPrimary=false);
     void AddRecord(Record);
 
     // Returns the whole table. Similar to SQL's SELECT *.

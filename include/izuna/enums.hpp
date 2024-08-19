@@ -21,8 +21,13 @@ enum class Type : uint8_t {
     Float,
     Integer
 };
-
 std::string ToString(Type);
+
+enum class FieldErr : uint8_t {
+    Ok = 0,
+    Duplicate,
+    PrimaryDuplicate,
+};
 
 }
 

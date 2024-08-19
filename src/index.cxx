@@ -1,11 +1,13 @@
 #include <izuna/index.hpp>
 
 #include <cstdint>
-#include <string>
 
+#include <string>
+#include <unordered_map>
+
+#include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
 #include <izuna/record.hpp>
-#include <unordered_map>
 
 namespace izuna {
 
@@ -37,16 +39,15 @@ int Index::Import(const std::string &desc) {
     return 0;
 }
 
-int Index::AddField(Field field) {
-    // Conflict: there's already a field with that ID.
+FieldErr Index::AddField(Field field) {
     if (fields.find(field.GetId()) != fields.end())
-        return 1;
+        return FieldErr::Duplicate;
 
     field.SetOffset(offset);
     offset += field.Export().length();
 
     fields[field.GetId()] = field;
-    return 0;
+    return FieldErr::Ok;
 }
 
 void Index::AddRecord(Record record) {

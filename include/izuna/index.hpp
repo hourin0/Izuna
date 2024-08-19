@@ -8,6 +8,7 @@
 #include <vector>
 
 #include <izuna/descriptor.hpp>
+#include <izuna/enums.hpp>
 #include <izuna/field.hpp>
 #include <izuna/record.hpp>
 
@@ -17,9 +18,7 @@ class Index : Descriptor {
 public:
     Index(void);
 
-    // Return 0 if success. Returns 1 if there's
-    // already a field with that name.
-    int AddField(Field);
+    FieldErr AddField(Field);
 
     // Records should always be valid. All the
     // checkings should be done when creating the

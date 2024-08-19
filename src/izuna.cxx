@@ -1,3 +1,4 @@
+#include "izuna/enums.hpp"
 #include <izuna/izuna.hpp>
 
 #include <cstdio>
@@ -61,9 +62,9 @@ int Izuna::Init(void) {
     return 0;
 }
 
-int Izuna::AddField(Field field, bool isPrimary) {
+FieldErr Izuna::AddField(Field field, bool isPrimary) {
     if (isPrimary && primaryKey != Hash("__IZUNA_NOPRIM__"))
-        return 1;
+        return FieldErr::PrimaryDuplicate;
 
     return index.AddField(field);
 }
