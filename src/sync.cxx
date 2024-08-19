@@ -15,6 +15,11 @@ int Izuna::SyncWrite(void) {
     for (size_t i=0; i<32; i++) // Header is always 32 bytes.
         fputc(header[i], buffer);
 
+    fprintf(buffer, "[IZUNA:INDEX]\n");
+    fprintf(buffer, "%s", index.Export().c_str());
+
+    fprintf(buffer, "[IZUNA:DATA]\n");
+
     fflush(buffer);
     return 0;
 }
