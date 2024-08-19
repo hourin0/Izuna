@@ -2,7 +2,14 @@
 
 #include <string>
 
+#include <izuna/izuna.hpp>
+
 namespace izuna {
+
+Field::Field(const std::string &name, Type type) {
+    SetId(Hash(name));
+    SetType(type);
+}
 
 std::string Field::Export(void) const {
     std::string desc{};
@@ -15,6 +22,14 @@ std::string Field::Export(void) const {
 int Field::Import(const std::string &str) {
     (void)str;
     return 0;
+}
+
+Type Field::GetType(void) const {
+    return type;
+}
+
+void Field::SetType(Type type) {
+    this->type = type;
 }
 
 }
