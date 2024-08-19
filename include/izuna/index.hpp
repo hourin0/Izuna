@@ -29,6 +29,9 @@ public:
     std::string Export(void) const override;
     int Import(const std::string&) override;
 
+    const std::unordered_map<uint32_t, Field> GetFields(void) const;
+    const std::vector<Record> &GetRecords(void) const;
+
 private:
     // Hash map for fields. First key is the ID,
     // second one is the Field data.

@@ -5,6 +5,7 @@
 
 #include <izuna/izuna.hpp>
 #include <izuna/record.hpp>
+#include <unordered_map>
 
 namespace izuna {
 
@@ -53,6 +54,15 @@ void Index::AddRecord(Record record) {
     offset += record.Export().length();
 
     records.push_back(record);
+}
+
+const std::unordered_map<uint32_t, Field>
+Index::GetFields(void) const {
+    return fields;
+}
+
+const std::vector<Record> &Index::GetRecords(void) const {
+    return records;
 }
 
 }
