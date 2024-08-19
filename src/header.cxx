@@ -20,7 +20,13 @@ std::string izuna::Izuna::MakeHeader(void) {
 
     // Version.
     char version[10];
-    snprintf(version, 10, "%02d.%02d", IZUNA_VERSION_MAJOR, IZUNA_VERSION_MINOR);
+    snprintf(
+        version,
+        10,
+        "%02d.%02d",
+        IZUNA_VERSION_MAJOR,
+        IZUNA_VERSION_MINOR
+    );
     header += version;
 
     // Padding.
