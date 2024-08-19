@@ -19,6 +19,11 @@ SyncErr Izuna::SyncWrite(void) {
     fprintf(buffer, "%s", index.Export().c_str());
 
     fprintf(buffer, "[IZUNA:DATA]\n");
+    for (auto field: index.GetFields())
+        fprintf(buffer, "%s\n", field.second.Export().c_str());
+
+    for (auto record: index.GetRecords())
+        fprintf(buffer, "%s\n", record.Export().c_str());
 
     fflush(buffer);
     return SyncErr::Ok;
