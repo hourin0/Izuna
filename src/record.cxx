@@ -22,5 +22,13 @@ Record &Record::AddField(const Field &f, Data d) {
     return *this;
 }
 
+Record &Record::AddFields(
+    const std::vector<std::pair<const Field&, Data>> &dataPairs
+) {
+    for (const auto &dataPair: dataPairs)
+        data[dataPair.first.GetId()] = dataPair.second;
+    return *this;
+}
+
 }
 

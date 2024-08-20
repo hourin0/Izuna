@@ -2,6 +2,8 @@
 #define IZUNA_RECORD_HPP_ 1
 
 #include <unordered_map>
+#include <utility>
+#include <vector>
 
 #include <izuna/descriptor.hpp>
 #include <izuna/data.hpp>
@@ -16,6 +18,7 @@ public:
 
     // Returns reference to self to chain the functions.
     Record &AddField(const Field&, Data);
+    Record &AddFields(const std::vector<std::pair<const Field&, Data>>&);
 
 private:
     // An array of Field ID - Field data pairs.
