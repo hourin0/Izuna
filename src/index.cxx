@@ -58,7 +58,7 @@ void Index::AddRecord(Record record) {
 }
 
 const std::unordered_map<uint32_t, Field>
-Index::GetFields(void) const {
+&Index::GetFields(void) const {
     return fields;
 }
 
