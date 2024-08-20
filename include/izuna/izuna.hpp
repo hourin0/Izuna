@@ -5,7 +5,6 @@
 #include <cstdio>
 
 #include <filesystem>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -48,7 +47,10 @@ public:
     FieldErr AddField(Field, bool isPrimary=false);
     void AddRecord(Record);
 
-    std::optional<Field> FindField(const std::string &name) const;
+    // Throws std::out_of_range if field doesn't exist. Since
+    // the programmer has total control of what field Izuna contains,
+    // this is an exception.
+    const Field &FindField(const std::string &name) const;
 
     // Returns the whole table. Similar to SQL's SELECT *.
     // The std::vector is mutable, while the records aren't.

@@ -1,4 +1,3 @@
-#include "izuna/enums.hpp"
 #include <izuna/izuna.hpp>
 
 #include <cstdio>
@@ -6,12 +5,14 @@
 #include <unistd.h>
 
 #include <filesystem>
-#include <optional>
+#include <stdexcept>
+#include <string>
 #include <system_error>
+#include <vector>
 
+#include <izuna/enums.hpp>
 #include <izuna/field.hpp>
 #include <izuna/record.hpp>
-#include <vector>
 
 namespace izuna {
 
@@ -87,10 +88,16 @@ std::vector<const Record*> Izuna::Select(void) {
     return select;
 }
 
-std::optional<Field> Izuna::FindField(const std::string &name) const {
+const Field &Izuna::FindField(const std::string &name) const {
+    uint32_t hash = Hash(name);
     auto field = index.GetFields().find(Hash(name));
+
     if (field == index.GetFields().end())
-        return std::nullopt;
+        throw std::out_of_range(
+            "Field " + name + " (izuna::Hash() value " +
+            std::to_string(hash) + ") not found."
+        );
+
     return field->second;
 }
 
