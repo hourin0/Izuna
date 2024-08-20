@@ -37,5 +37,25 @@ Type Data::GetType(void) const {
     return type;
 }
 
+std::string Data::ToString(void) const {
+    std::string str{};
+
+    switch (type) {
+        case Type::Integer:
+            str = std::to_string((int)*this);
+            break;
+
+        case Type::Float:
+            str = std::to_string((float)*this);
+            break;
+
+        case Type::String:
+            str = (const std::string&)*this;
+            break;
+    }
+
+    return str;
+}
+
 }
 

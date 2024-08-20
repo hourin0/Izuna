@@ -24,6 +24,8 @@ public:
 
     Type GetType(void) const;
 
+    std::string ToString(void) const;
+
 private:
     // TODO: is there a way to do this without using too much
     // STL and templates. They slow down the compiling process.
