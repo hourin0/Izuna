@@ -10,6 +10,7 @@ namespace izuna {
 
 class Field : public Descriptor {
 public:
+    Field(const std::string &name);
     Field(const std::string &name, Type);
     Field(void) = default;
 

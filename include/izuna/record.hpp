@@ -1,6 +1,7 @@
 #ifndef IZUNA_RECORD_HPP_
 #define IZUNA_RECORD_HPP_ 1
 
+#include <optional>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -25,6 +26,8 @@ public:
     // and Data's data types do not match.
     Record &AddField(const Field&, Data);
     Record &AddFields(const std::vector<std::pair<const Field&, Data>>&);
+
+    std::optional<Data> GetData(const Field&) const;
 
 private:
     // An array of Field ID - Field data pairs.

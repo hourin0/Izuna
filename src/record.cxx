@@ -1,5 +1,7 @@
+#include <cstdio>
 #include <izuna/record.hpp>
 
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -45,6 +47,18 @@ Record &Record::AddFields(
     for (const auto &dataPair: dataPairs)
         AddField(dataPair.first, dataPair.second);
     return *this;
+}
+
+std::optional<Data> Record::GetData(const Field &field) const {
+    if (data.empty())
+        return std::nullopt;
+
+    auto d = data.find(field.GetId());
+
+    if (d == data.end())
+        return std::nullopt;
+
+    return d->second;
 }
 
 }
