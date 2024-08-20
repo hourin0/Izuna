@@ -17,5 +17,10 @@ int Record::Import(const std::string &str) {
     return 0;
 }
 
+Record &Record::AddField(const Field &f, Data d) {
+    data[f.GetId()] = d;
+    return *this;
+}
+
 }
 

@@ -1,8 +1,7 @@
 #ifndef IZUNA_RECORD_HPP_
 #define IZUNA_RECORD_HPP_ 1
 
-#include <utility>
-#include <vector>
+#include <unordered_map>
 
 #include <izuna/descriptor.hpp>
 #include <izuna/data.hpp>
@@ -15,9 +14,12 @@ public:
     std::string Export(void) const override;
     int Import(const std::string&) override;
 
+    // Returns reference to self to chain the functions.
+    Record &AddField(const Field&, Data);
+
 private:
-    // An array of Field metadata - Field data pairs.
-    std::vector<std::pair<const Field&, Data>> data;
+    // An array of Field ID - Field data pairs.
+    std::unordered_map<uint32_t, Data> data;
 };
 
 }
