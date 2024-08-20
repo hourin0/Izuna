@@ -1,0 +1,38 @@
+#ifndef IZUNA_DATA_HPP_
+#define IZUNA_DATA_HPP_ 1
+
+#include <string>
+#include <variant>
+
+#include <izuna/enums.hpp>
+
+namespace izuna {
+
+// Contains the data for Records.
+class Data {
+public:
+    // TODO: should these throw anything, or should they
+    // return a default value?
+    operator int(void) const;
+    operator float(void) const;
+    operator const std::string&(void) const;
+
+    Data(int);
+    Data(float);
+    Data(const std::string&);
+
+    Type GetType(void) const;
+
+private:
+    // TODO: is there a way to do this without using too much
+    // STL and templates. They slow down the compiling process.
+    typedef std::variant<int, float, std::string> Variant;
+
+    Variant data;
+    Type type;
+};
+
+}
+
+#endif
+
