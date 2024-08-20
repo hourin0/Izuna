@@ -6,6 +6,7 @@
 #include <unistd.h>
 
 #include <filesystem>
+#include <optional>
 #include <system_error>
 
 #include <izuna/field.hpp>
@@ -84,6 +85,13 @@ std::vector<const Record*> Izuna::Select(void) {
         select.push_back(&record);
 
     return select;
+}
+
+std::optional<Field> Izuna::FindField(const std::string &name) const {
+    auto field = index.GetFields().find(Hash(name));
+    if (field == index.GetFields().end())
+        return std::nullopt;
+    return field->second;
 }
 
 }

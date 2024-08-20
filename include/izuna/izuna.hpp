@@ -1,4 +1,3 @@
-#include "izuna/enums.hpp"
 #ifndef IZUNA_IZUNA_HPP_
 #define IZUNA_IZUNA_HPP_ 1
 
@@ -6,9 +5,11 @@
 #include <cstdio>
 
 #include <filesystem>
+#include <optional>
 #include <string>
 #include <vector>
 
+#include <izuna/enums.hpp>
 #include <izuna/field.hpp>
 #include <izuna/index.hpp>
 #include <izuna/record.hpp>
@@ -46,6 +47,8 @@ public:
     // Wrappers for Index.
     FieldErr AddField(Field, bool isPrimary=false);
     void AddRecord(Record);
+
+    std::optional<Field> FindField(const std::string &name) const;
 
     // Returns the whole table. Similar to SQL's SELECT *.
     // The std::vector is mutable, while the records aren't.
