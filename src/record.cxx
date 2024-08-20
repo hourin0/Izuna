@@ -8,7 +8,13 @@ namespace izuna {
 std::string Record::Export(void) const {
     std::string desc{};
 
-    desc += std::to_string(GetId());
+    desc += "Record\x1F" +
+            std::to_string(GetId()) + "\x1F" +
+            std::to_string(data.size()) + '\n';
+
+    for (const auto &attribute: data)
+        desc += std::to_string(attribute.first) + "\x1F" +
+                attribute.second.ToString() + '\n';
 
     return desc;
 }
