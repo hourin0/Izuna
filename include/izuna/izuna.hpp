@@ -53,10 +53,10 @@ public:
     const Field &FindField(const std::string &name) const;
 
     // Returns the whole table. Similar to SQL's SELECT *.
-    // The std::vector is mutable, while the records aren't.
-    // This allows the user to sort it without worrying about
-    // accidently changing something.
-    std::vector<const Record*> Select(void);
+    // This variation copies all records to a std::vector,
+    // taking the most memory, but is the safest since no pointers
+    // magics are involved.
+    std::vector<Record> SelectWithCopy(void);
 
     // TODO: a Select() which takes a bool function as parameter,
     // return const std::vector of records that returns true.

@@ -79,11 +79,11 @@ void Izuna::ForceWrite(void) {
     force = true;
 }
 
-std::vector<const Record*> Izuna::Select(void) {
-    std::vector<const Record*> select{};
+std::vector<Record> Izuna::SelectWithCopy(void) {
+    std::vector<Record> select{};
 
     for (auto record: index.GetRecords())
-        select.push_back(&record);
+        select.push_back(record);
 
     return select;
 }
