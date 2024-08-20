@@ -2,8 +2,16 @@
 
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace izuna {
+
+Record::Record(
+    const std::vector<std::pair<const Field&, Data>> &pairs
+) {
+    AddFields(pairs);
+}
 
 std::string Record::Export(void) const {
     std::string desc{};
