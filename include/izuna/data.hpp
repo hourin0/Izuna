@@ -20,6 +20,7 @@ public:
     Data(int);
     Data(float);
     Data(const std::string&);
+    Data(void) = default;
 
     Type GetType(void) const;
 
