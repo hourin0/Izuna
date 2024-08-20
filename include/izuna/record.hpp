@@ -17,6 +17,8 @@ public:
     int Import(const std::string&) override;
 
     // Returns reference to self to chain the functions.
+    // These functions throw std::invalid_argument if Field
+    // and Data's data types do not match.
     Record &AddField(const Field&, Data);
     Record &AddFields(const std::vector<std::pair<const Field&, Data>>&);
 

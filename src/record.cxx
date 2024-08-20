@@ -1,5 +1,6 @@
 #include <izuna/record.hpp>
 
+#include <stdexcept>
 #include <string>
 
 namespace izuna {
@@ -18,7 +19,9 @@ int Record::Import(const std::string &str) {
 }
 
 Record &Record::AddField(const Field &f, Data d) {
-    data[f.GetId()] = d;
+    if (d.GetType() != f.GetType())
+        throw std::invalid_argument("Field and Data types do not match.");
+    else data[f.GetId()] = d;
     return *this;
 }
 
@@ -26,7 +29,7 @@ Record &Record::AddFields(
     const std::vector<std::pair<const Field&, Data>> &dataPairs
 ) {
     for (const auto &dataPair: dataPairs)
-        data[dataPair.first.GetId()] = dataPair.second;
+        AddField(dataPair.first, dataPair.second);
     return *this;
 }
 
