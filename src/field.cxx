@@ -29,31 +29,36 @@ std::string Field::Export(void) const {
 }
 
 int Field::Import(const std::string &arg) {
-    std::vector<std::string*> tokens{};
+    std::vector<std::string> tokens{};
 
     char *str = strdup(arg.c_str());
     char *token = strtok(str, "\x1F");
-    while (token != NULL)
-        tokens.push_back(new std::string(token));
 
-    // TODO: move this to izuna::Type.
-    if (*tokens[0] == "Integer")
+    while (token != NULL) {
+        tokens.push_back(token);
+        token = strtok(NULL, "\x1F");
+    }
+
+    free(str);
+
+    const std::string &tokenType = tokens[0];
+    const std::string &tokenId = tokens[1];
+
+    if (tokenType == "Integer")
         type = Type::Integer;
 
-    else if (*tokens[0] == "Float")
+    else if (tokenType == "Float")
         type = Type::Float;
 
-    else if (*tokens[0] == "String")
+    else if (tokenType == "String")
         type = Type::String;
 
     else
         return 1;
 
-    SetId(std::stoi(*tokens[1]));
+    SetId(std::stoi(tokenId));
 
-    free(str);
-    for (auto string: tokens)
-        delete string;
+    tokens.clear();
 
     return 0;
 }
