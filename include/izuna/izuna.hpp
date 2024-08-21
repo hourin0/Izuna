@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include <izuna/data.hpp>
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>
 #include <izuna/index.hpp>
@@ -60,6 +61,8 @@ public:
 
     // TODO: a Select() which takes a bool function as parameter,
     // return const std::vector of records that returns true.
+
+    Data ParseData(const std::string&) const;
 
 private:
     SyncErr SyncWrite(void);

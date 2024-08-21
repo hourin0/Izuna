@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <stdexcept>
 #include <string>
+#include <sstream>
 #include <system_error>
 #include <vector>
 
@@ -99,6 +100,37 @@ const Field &Izuna::FindField(const std::string &name) const {
         );
 
     return field->second;
+}
+
+// TODO: check if this works.
+Data Izuna::ParseData(const std::string &arg) const {
+    Data data{};
+
+    std::stringstream str(arg);
+    std::string token{};
+    std::vector<std::string> tokens{};
+    while (std::getline(str, token, '\x1F'))
+        tokens.push_back(token);
+
+    // Getting field from the Index.
+    uint32_t fieldId = std::stoi(tokens[0]);
+    const Field &field = index.GetField(fieldId);
+
+    switch (field.GetType()) {
+        case Type::Float:
+            data = Data(std::stof(tokens[1]));
+            break;
+
+        case Type::Integer:
+            data = Data(std::stoi(tokens[1]));
+            break;
+
+        case Type::String:
+            data = Data(tokens[1]);
+            break;
+    }
+
+    return data;
 }
 
 }

@@ -58,6 +58,10 @@ void Index::AddRecord(Record record) {
     records.push_back(record);
 }
 
+const Field &Index::GetField(size_t id) const {
+    return fields.at(id);
+}
+
 const std::unordered_map<uint32_t, Field>
 &Index::GetFields(void) const {
     return fields;
