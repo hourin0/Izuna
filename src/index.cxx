@@ -1,10 +1,11 @@
 #include <izuna/index.hpp>
 
 #include <cstdint>
+#include <cstring>
 
-#include <algorithm>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
@@ -35,28 +36,26 @@ std::string Index::Export(void) const {
     return desc;
 }
 
-int Index::Import(const std::string &_arg) {
-    // Trim trailing newline.
-    // If I don't use new it crashes.
-    std::string *arg = new std::string(_arg);
-    arg->erase(std::remove(arg->begin(), arg->end(), '\n'), arg->end());
-    if (arg->length() < 1) return 0;
+int Index::Import(const std::string &arg) {
+    std::vector<std::string*> tokens;
+    char *str = strdup(arg.c_str());
+    str[strlen(str)] = '\0';    // Removes the newline character.
+    char *token = strtok(str, "\x1F");
 
-    std::stringstream str(*arg);
-    std::string token{};
-    std::vector<std::string> tokens{};
-    printf("Index::Import(): ");
-    while (std::getline(str, token, '\x1F')) {
-        tokens.push_back(token);
-        printf("%s, ", token.c_str());
+    while (token != NULL) {
+        tokens.push_back(new std::string(token));
+        token = strtok(NULL, "\x1F");
     }
-    putchar('\n');
 
     if (tokens.size() != 3) return 1;
 
     bool isRecord = false;
 
-    uint32_t hashId = std::stol(tokens[0]);
+    const std::string &tokenId = *tokens[0];
+    const std::string &tokenName = *tokens[1];
+    const std::string &tokenOffset = *tokens[2];
+
+    uint32_t hashId = std::stol(tokenId);
     if (hashId == Hash("__IZUNA_RECORD__"))
         isRecord = true;
 
@@ -66,7 +65,7 @@ int Index::Import(const std::string &_arg) {
 
     // The 2nd field of an index string is unused, for a field.
 
-    uint32_t _offset = std::stol(tokens[2]);
+    uint32_t _offset = std::stol(tokenOffset);
     if (!isRecord) {
         fields[hashId] = Field();
         fields.at(hashId).SetOffset(_offset);
@@ -74,12 +73,11 @@ int Index::Import(const std::string &_arg) {
 
     else {
         Record record{};
-        record.SetId(std::stol(tokens[1]));
+        record.SetId(std::stol(tokenName));
         record.SetOffset(_offset);
         records.push_back(record);
     }
 
-    delete arg;
     return 0;
 }
 
