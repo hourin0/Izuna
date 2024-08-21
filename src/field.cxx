@@ -1,9 +1,12 @@
 #include <izuna/field.hpp>
 
+#include <cstring>
+
 #include <string>
 
 #include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
+#include <vector>
 
 namespace izuna {
 
@@ -26,26 +29,31 @@ std::string Field::Export(void) const {
 }
 
 int Field::Import(const std::string &arg) {
-    std::stringstream str(arg);
-    std::string token{};
-    std::vector<std::string> tokens{};
-    while (std::getline(str, token, '\x1F'))
-        tokens.push_back(token);
+    std::vector<std::string*> tokens{};
+
+    char *str = strdup(arg.c_str());
+    char *token = strtok(str, "\x1F");
+    while (token != NULL)
+        tokens.push_back(new std::string(token));
 
     // TODO: move this to izuna::Type.
-    if (tokens[0] == "Integer")
+    if (*tokens[0] == "Integer")
         type = Type::Integer;
 
-    else if (tokens[0] == "Float")
+    else if (*tokens[0] == "Float")
         type = Type::Float;
 
-    else if (tokens[0] == "String")
+    else if (*tokens[0] == "String")
         type = Type::String;
 
     else
         return 1;
 
-    SetId(std::stoi(tokens[1]));
+    SetId(std::stoi(*tokens[1]));
+
+    free(str);
+    for (auto string: tokens)
+        delete string;
 
     return 0;
 }
