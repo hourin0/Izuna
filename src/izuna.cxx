@@ -17,11 +17,51 @@
 
 namespace izuna {
 
-Izuna::Izuna(const std::string &name) {
-    path = std::filesystem::path(".izuna/" + name + ".izn");
+std::string Izuna::GetPath(const std::string &name) const {
+    std::string path{};
+
+    switch (mode) {
+        case Mode::Normal:
+            path = ".izuna/" + name;
+            break;
+
+        case Mode::File:
+            path = name;
+            break;
+
+        case Mode::System:
+            // TODO: implement for Windows, *nix.
+            break;
+    }
+
+    path += ".izn";
+
+    return path;
+}
+
+void Izuna::HandleDirs(void) {
+    namespace fs = std::filesystem;
+
+    switch (mode) {
+        case Mode::Normal:
+            if (!fs::exists(".izuna/"))
+                fs::create_directory(".izuna/");
+
+        case Mode::File:
+            break;
+
+        case Mode::System:
+            // TODO: implement for Windows, *nix.
+            break;
+    }
+}
+
+Izuna::Izuna(const std::string &name, Mode mode) {
     primaryKey = Hash("__IZUNA_NOPRIM__");
     writing = false;
     force = false;
+    this->mode = mode;
+    path = GetPath(name);
 }
 
 Izuna::~Izuna(void) {
@@ -30,12 +70,9 @@ Izuna::~Izuna(void) {
 }
 
 int Izuna::Init(void) {
-    namespace fs = std::filesystem;
-
     std::error_code error;
 
-    if (!fs::exists(".izuna/"))
-        fs::create_directory(".izuna/", error);
+    this->HandleDirs();
 
     if (error.value() != 0)
         return error.value();

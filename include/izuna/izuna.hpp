@@ -23,7 +23,7 @@ namespace izuna {
 
 class Izuna {
 public:
-    Izuna(const std::string &name);
+    Izuna(const std::string &name, Mode mode=Mode::Normal);
     ~Izuna(void);
 
     void ForceWrite(void);
@@ -65,11 +65,16 @@ public:
     Data ParseData(const std::string&) const;
 
 private:
+    // Returns path to database file, considering mode.
+    std::string GetPath(const std::string &name) const;
+    void HandleDirs(void);
+
     SyncErr SyncWrite(void);
     SyncErr SyncRead(void);
 
     bool force; // Force write to file.
     bool writing;
+    Mode mode;
 
     uint32_t primaryKey;
 
