@@ -1,6 +1,7 @@
 #include <izuna/izuna.hpp>
 
 #include <cstdio>
+#include <cstring>
 
 #include <izuna/enums.hpp>
 
@@ -40,6 +41,18 @@ SyncErr Izuna::SyncRead(void) {
     // Signature mismatch.
     if (magic != IZUNA_MAGIC)
         return SyncErr::Mismatch;
+
+    uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
+    fseek(buffer, skip, SEEK_SET);
+
+    char *line = NULL;
+    size_t len = 0;
+    while (getline(&line, &len, buffer) != -1) {
+        if (strcmp(line, "[IZUNA:DATA]\n") == 0) break;
+        index.Import(line);
+    }
+    if (line != nullptr)
+        free(line);
 
     return SyncErr::Ok;
 }

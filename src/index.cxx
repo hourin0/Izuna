@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
+#include <algorithm>
 #include <string>
 #include <unordered_map>
 
@@ -34,32 +35,51 @@ std::string Index::Export(void) const {
     return desc;
 }
 
-int Index::Import(const std::string &arg) {
-    std::stringstream str(arg);
+int Index::Import(const std::string &_arg) {
+    // Trim trailing newline.
+    // If I don't use new it crashes.
+    std::string *arg = new std::string(_arg);
+    arg->erase(std::remove(arg->begin(), arg->end(), '\n'), arg->end());
+    if (arg->length() < 1) return 0;
+
+    std::stringstream str(*arg);
     std::string token{};
     std::vector<std::string> tokens{};
-    while (std::getline(str, token, '\x1F'))
+    printf("Index::Import(): ");
+    while (std::getline(str, token, '\x1F')) {
         tokens.push_back(token);
+        printf("%s, ", token.c_str());
+    }
+    putchar('\n');
+
+    if (tokens.size() != 3) return 1;
 
     bool isRecord = false;
 
-    uint32_t hashId = std::stoi(tokens[0]);
+    uint32_t hashId = std::stol(tokens[0]);
     if (hashId == Hash("__IZUNA_RECORD__"))
         isRecord = true;
 
-    // The 2nd field of an index string is unused.
+    if (isRecord)
+        printf("Parsing a record.\n");
+    else printf("Parsing a field.\n");
 
-    uint32_t _offset = std::stoi(tokens[2]);
+    // The 2nd field of an index string is unused, for a field.
+
+    uint32_t _offset = std::stol(tokens[2]);
     if (!isRecord) {
         fields[hashId] = Field();
         fields.at(hashId).SetOffset(_offset);
     }
 
     else {
-        records.push_back(Record());
-        records.end()->SetOffset(_offset);
+        Record record{};
+        record.SetId(std::stol(tokens[1]));
+        record.SetOffset(_offset);
+        records.push_back(record);
     }
 
+    delete arg;
     return 0;
 }
 
