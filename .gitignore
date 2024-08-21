@@ -55,6 +55,7 @@ dkms.conf
 # Misc.
 build/
 .cache/
+*.vim
 .izuna/
 compile_commands.json
 
