@@ -34,8 +34,32 @@ std::string Index::Export(void) const {
     return desc;
 }
 
-int Index::Import(const std::string &desc) {
-    (void)desc;
+int Index::Import(const std::string &arg) {
+    std::stringstream str(arg);
+    std::string token{};
+    std::vector<std::string> tokens{};
+    while (std::getline(str, token, '\x1F'))
+        tokens.push_back(token);
+
+    bool isRecord = false;
+
+    uint32_t hashId = std::stoi(tokens[0]);
+    if (hashId == Hash("__IZUNA_RECORD__"))
+        isRecord = true;
+
+    // The 2nd field of an index string is unused.
+
+    uint32_t _offset = std::stoi(tokens[2]);
+    if (!isRecord) {
+        fields[hashId] = Field();
+        fields.at(hashId).SetOffset(_offset);
+    }
+
+    else {
+        records.push_back(Record());
+        records.end()->SetOffset(_offset);
+    }
+
     return 0;
 }
 

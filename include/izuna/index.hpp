@@ -26,6 +26,8 @@ public:
     void AddRecord(Record);
 
     std::string Export(void) const override;
+
+    // Parse 1 LINE from [IZUNA:INDEX].
     int Import(const std::string&) override;
 
     const Field &GetField(size_t id) const;
