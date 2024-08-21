@@ -42,6 +42,7 @@ SyncErr Izuna::SyncRead(void) {
     if (magic != IZUNA_MAGIC)
         return SyncErr::Mismatch;
 
+    // TODO: rewrite this in a better way.
     uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
     fseek(buffer, skip, SEEK_SET);
 
@@ -53,6 +54,11 @@ SyncErr Izuna::SyncRead(void) {
     }
     if (line != nullptr)
         free(line);
+
+    skip += strlen("[IZUNA:DATA]");
+    fseek(buffer, skip, SEEK_CUR);
+
+    // TODO: parse all fields, but don't parse records just yet.
 
     return SyncErr::Ok;
 }
