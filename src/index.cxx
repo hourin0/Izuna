@@ -52,6 +52,7 @@ FieldErr Index::AddField(Field field) {
 
 void Index::AddRecord(Record record) {
     record.SetOffset(offset);
+    record.SetId(records.size());
     offset += record.Export().length();
 
     records.push_back(record);
