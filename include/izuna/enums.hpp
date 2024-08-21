@@ -7,6 +7,23 @@
 
 namespace izuna {
 
+// Izuna mode for opening a database file.
+enum class Mode : uint8_t {
+    // In Mode::Normal, Izuna will create a directory called .izuna, and
+    // put the database file there.
+    Normal,
+
+    // In Mode::File, .izuna directory will not be created, and the
+    // database file is opened at current working directory.
+    File,
+
+    // In Mode::System, Izuna will create the database files inside your
+    // config directory. $APPDATA$ on Windows, and ~/.config/izuna on *nix
+    // (if ~/.config/izuna doesn't exist it will be created).
+    // TODO: handle possible Izuna conflicts.
+    System
+};
+
 // Errors when reading and parsing an IZN file.
 enum class SyncErr : uint8_t {
     Ok = 0,
