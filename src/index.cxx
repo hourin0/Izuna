@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <cstdlib>
 
 #include <string>
 #include <unordered_map>
@@ -37,23 +38,27 @@ std::string Index::Export(void) const {
 }
 
 int Index::Import(const std::string &arg) {
-    std::vector<std::string*> tokens;
+    std::vector<std::string> tokens;
+    tokens.reserve(3);
+
     char *str = strdup(arg.c_str());
     str[strlen(str)] = '\0';    // Removes the newline character.
     char *token = strtok(str, "\x1F");
 
     while (token != NULL) {
-        tokens.push_back(new std::string(token));
+        tokens.push_back(token);
         token = strtok(NULL, "\x1F");
     }
+
+    free(str);
 
     if (tokens.size() != 3) return 1;
 
     bool isRecord = false;
 
-    const std::string &tokenId = *tokens[0];
-    const std::string &tokenName = *tokens[1];
-    const std::string &tokenOffset = *tokens[2];
+    const std::string &tokenId = tokens[0];
+    const std::string &tokenName = tokens[1];
+    const std::string &tokenOffset = tokens[2];
 
     uint32_t hashId = std::stol(tokenId);
     if (hashId == Hash("__IZUNA_RECORD__"))
@@ -77,6 +82,8 @@ int Index::Import(const std::string &arg) {
         record.SetOffset(_offset);
         records.push_back(record);
     }
+
+    tokens.clear();
 
     return 0;
 }
