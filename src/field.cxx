@@ -25,8 +25,28 @@ std::string Field::Export(void) const {
     return desc;
 }
 
-int Field::Import(const std::string &str) {
-    (void)str;
+int Field::Import(const std::string &arg) {
+    std::stringstream str(arg);
+    std::string token{};
+    std::vector<std::string> tokens{};
+    while (std::getline(str, token, '\x1F'))
+        tokens.push_back(token);
+
+    // TODO: move this to izuna::Type.
+    if (tokens[0] == "Integer")
+        type = Type::Integer;
+
+    else if (tokens[0] == "Float")
+        type = Type::Float;
+
+    else if (tokens[0] == "String")
+        type = Type::String;
+
+    else
+        return 1;
+
+    SetId(std::stoi(tokens[1]));
+
     return 0;
 }
 
