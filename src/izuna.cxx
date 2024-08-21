@@ -8,7 +8,6 @@
 #include <filesystem>
 #include <stdexcept>
 #include <string>
-#include <sstream>
 #include <system_error>
 #include <vector>
 
@@ -22,6 +21,7 @@ Izuna::Izuna(const std::string &name) {
     path = std::filesystem::path(".izuna/" + name + ".izn");
     primaryKey = Hash("__IZUNA_NOPRIM__");
     writing = false;
+    force = false;
 }
 
 Izuna::~Izuna(void) {
