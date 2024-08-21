@@ -21,6 +21,13 @@
 
 namespace izuna {
 
+struct IzunaOpt {
+    bool forceWrite;
+    bool syncOnDestruction;
+
+    Mode mode;
+};
+
 class Izuna {
 public:
     Izuna(const std::string &name, Mode mode=Mode::Normal);
