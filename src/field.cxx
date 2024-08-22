@@ -56,7 +56,7 @@ int Field::Import(const std::string &arg) {
     else
         return 1;
 
-    SetId(std::stoi(tokenId));
+    SetId(std::stol(tokenId));
 
     tokens.clear();
 
