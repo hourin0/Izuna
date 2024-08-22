@@ -61,7 +61,12 @@ SyncErr Izuna::SyncRead(void) {
     for (auto &field: index.GetFieldsMut()) {
         printf("Offset %lu\n", field.second.GetOffset());
         fseek(buffer, skip + field.second.GetOffset(), SEEK_SET);
+
         getline(&line, &len, buffer);
+
+        for (size_t i=0; i<strlen(line); i++)
+            printf("%02x ", line[i]);
+        putchar('\n');
 
         printf("Field ID %u: %s", (uint32_t)field.second.GetId(), line);
         field.second.Import(line);
