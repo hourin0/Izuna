@@ -58,13 +58,17 @@ SyncErr Izuna::SyncRead(void) {
     // we can fseek() to get field and record data.
     skip = ftell(buffer);
 
-    for (auto field: index.GetFields()) {
+    for (auto &field: index.GetFieldsMut()) {
         printf("Offset %lu\n", field.second.GetOffset());
         fseek(buffer, skip + field.second.GetOffset(), SEEK_SET);
         getline(&line, &len, buffer);
 
         printf("Field ID %u: %s", (uint32_t)field.second.GetId(), line);
         field.second.Import(line);
+    }
+
+    for (auto &field: index.GetFieldsMut()) {
+        printf("2nd: Field %lu, %s.\n", field.second.GetId(), ToString(field.second.GetType()).c_str());
     }
 
     if (line != nullptr)
