@@ -48,17 +48,25 @@ SyncErr Izuna::SyncRead(void) {
 
     char *line = NULL;
     size_t len = 0;
+
     while (getline(&line, &len, buffer) != -1) {
         if (strcmp(line, "[IZUNA:DATA]\n") == 0) break;
         index.Import(line);
     }
+
+    // Get current position, should be right after [IZUNA:DATA], so
+    // we can fseek() to get field and record data.
+    skip = ftell(buffer);
+
+    for (auto field: index.GetFields()) {
+        fseek(buffer, skip + field.second.GetOffset(), SEEK_SET);
+        getline(&line, &len, buffer);
+        printf("Field ID %u: %s\n", (uint32_t)field.second.GetId(), line);
+        field.second.Import(line);
+    }
+
     if (line != nullptr)
         free(line);
-
-    skip += strlen("[IZUNA:DATA]");
-    fseek(buffer, skip, SEEK_CUR);
-
-    // TODO: parse all fields, but don't parse records just yet.
 
     return SyncErr::Ok;
 }
