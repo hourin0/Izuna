@@ -18,20 +18,11 @@ Data::operator const std::string&(void) const {
     return std::get<std::string>(data);
 }
 
-Data::Data(int arg) {
-    type = Type::Integer;
-    data = Data::Variant(arg);
-}
+Data::Data(int arg) : data(arg), type(Type::Integer) { }
 
-Data::Data(float arg) {
-    type = Type::Float;
-    data = Data::Variant(arg);
-}
+Data::Data(float arg) : data(arg), type(Type::Float) { }
 
-Data::Data(const std::string &arg) {
-    type = Type::String;
-    data = Data::Variant(arg);
-}
+Data::Data(const std::string &arg) : data(arg), type(Type::String) { }
 
 Type Data::GetType(void) const {
     return type;
