@@ -22,3 +22,20 @@ target_compile_options(
     -Wall -Wextra -Werror -pedantic
 )
 
+if(ENABLE_ASAN)
+    target_compile_options(
+        Izuna
+        PRIVATE
+        -fsanitize=address
+        -fno-omit-frame-pointer
+    )
+
+    target_link_options(
+        Izuna
+        PRIVATE
+        -fsanitize=address
+    )
+
+    message(STATUS "AddressSanitizer enabled for Izuna")
+endif()
+
