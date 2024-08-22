@@ -17,6 +17,8 @@ SyncErr Izuna::SyncWrite(void) {
         fputc(header[i], buffer);
 
     fprintf(buffer, "[IZUNA:INDEX]\n");
+    index.CalcOffset();
+
     fprintf(buffer, "%s", index.Export().c_str());
 
     fprintf(buffer, "[IZUNA:DATA]\n");
@@ -68,7 +70,7 @@ SyncErr Izuna::SyncRead(void) {
             printf("%02x ", line[i]);
         putchar('\n');
 
-        printf("Field ID %u: %s", (uint32_t)field.second.GetId(), line);
+        printf("Field ID %u: %s", (uint32_t)field.first, line);
         field.second.Import(line);
     }
 

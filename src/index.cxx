@@ -94,14 +94,6 @@ FieldErr Index::AddField(Field field) {
     if (fields.find(field.GetId()) != fields.end())
         return FieldErr::Duplicate;
 
-    field.SetOffset(offset);
-
-    // Offset starts from 1, be careful.
-    if (offset == 0)
-        offset ++;
-
-    offset += field.Export().length() + 1;
-
     printf("From Index::AddField: ");
     for (size_t i=0; i<field.Export().length(); i++)
         printf("%02x ", field.Export().c_str()[i]);
@@ -113,11 +105,26 @@ FieldErr Index::AddField(Field field) {
 }
 
 void Index::AddRecord(Record record) {
-    record.SetOffset(offset);
     record.SetId(records.size());
-    offset += record.Export().length() + 2;
 
     records.push_back(record);
+}
+
+void Index::CalcOffset(void) {
+    offset = 0;
+
+    for (auto &field: fields) {
+        printf("Offset: %ld\n", offset);
+        field.second.SetOffset(offset);
+
+        offset += field.second.Export().length() + 1;
+    }
+
+    for (auto &record: records) {
+        record.SetOffset(offset);
+
+        offset += record.Export().length() + 1;
+    }
 }
 
 const Field &Index::GetField(size_t id) const {

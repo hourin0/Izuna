@@ -40,6 +40,13 @@ public:
     const std::vector<Record> &GetRecords(void) const;
     std::vector<Record> &GetRecordsMut(void);
 
+    // Because fields are stored in a std::unordered_map,
+    // their order is not guaranteed, which means offset
+    // values calculated when adding fields may be incorrect.
+    // This function calculates and sets field offsets based
+    // on the order of the fields as they are stored in the map.
+    void CalcOffset(void);
+
 private:
     // Hash map for fields. First key is the ID,
     // second one is the Field data.
