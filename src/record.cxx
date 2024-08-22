@@ -1,3 +1,4 @@
+#include "izuna/enums.hpp"
 #include <cstdio>
 #include <izuna/record.hpp>
 
@@ -42,7 +43,11 @@ int Record::Import(const std::string &str) {
 
 Record &Record::AddField(const Field &f, Data d) {
     if (d.GetType() != f.GetType())
-        throw std::invalid_argument("Field and Data types do not match.");
+        throw std::invalid_argument(
+            "Field " + std::to_string(f.GetId()) + " requires " +
+            ToString(f.GetType()) + ", got " + ToString(d.GetType()) +
+            "."
+        );
     else data[f.GetId()] = d;
     return *this;
 }
