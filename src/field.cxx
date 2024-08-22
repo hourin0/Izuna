@@ -72,9 +72,5 @@ void Field::SetType(Type type) {
     this->type = type;
 }
 
-void Field::Debug(void) const {
-    printf("Field %lu, data type %s.\n", GetId(), ToString(GetType()).c_str());
-}
-
 }
 

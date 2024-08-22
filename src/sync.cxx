@@ -65,7 +65,6 @@ SyncErr Izuna::SyncRead(void) {
 
         printf("Field ID %u: %s", (uint32_t)field.second.GetId(), line);
         field.second.Import(line);
-        field.second.Debug();
     }
 
     if (line != nullptr)
