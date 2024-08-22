@@ -122,7 +122,16 @@ const std::unordered_map<uint32_t, Field>
     return fields;
 }
 
+std::unordered_map<uint32_t, Field>
+&Index::GetFieldsMut(void) {
+    return fields;
+}
+
 const std::vector<Record> &Index::GetRecords(void) const {
+    return records;
+}
+
+std::vector<Record> &Index::GetRecordsMut(void) {
     return records;
 }
 
