@@ -176,6 +176,9 @@ Data Izuna::ParseData(const std::string &arg) const {
         case Type::String:
             data = Data(tokenType);
             break;
+
+        default:
+            break;
     }
 
     tokens.clear();

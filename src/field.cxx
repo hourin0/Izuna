@@ -11,6 +11,7 @@
 namespace izuna {
 
 Field::Field(const std::string &name) {
+    type = Type::None;
     SetId(Hash(name));
 }
 

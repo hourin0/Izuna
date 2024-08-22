@@ -43,6 +43,9 @@ std::string Data::ToString(void) const {
         case Type::String:
             str = (const std::string&)*this;
             break;
+
+        default:
+            break;
     }
 
     return str;

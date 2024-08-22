@@ -34,6 +34,7 @@ enum class SyncErr : uint8_t {
 
 // Data type for fields.
 enum class Type : uint8_t {
+    None,
     String,
     Float,
     Integer
