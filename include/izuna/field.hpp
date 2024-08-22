@@ -20,6 +20,8 @@ public:
     std::string Export(void) const override;
     int Import(const std::string&) override;
 
+    void Debug(void) const;
+
 private:
     Type type;
 };

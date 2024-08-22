@@ -89,12 +89,17 @@ int Index::Import(const std::string &arg) {
     return 0;
 }
 
+// I know using magic numbers (2 in this case), is heavily
+// discouraged and frowned upon, however, after 2 days of debugging
+// I discovered that if I don't add 2 to the offset, everything
+// will stop working.
+
 FieldErr Index::AddField(Field field) {
     if (fields.find(field.GetId()) != fields.end())
         return FieldErr::Duplicate;
 
     field.SetOffset(offset);
-    offset += field.Export().length();
+    offset += field.Export().length() + 2;
 
     fields[field.GetId()] = field;
     return FieldErr::Ok;
@@ -103,7 +108,7 @@ FieldErr Index::AddField(Field field) {
 void Index::AddRecord(Record record) {
     record.SetOffset(offset);
     record.SetId(records.size());
-    offset += record.Export().length();
+    offset += record.Export().length() + 2;
 
     records.push_back(record);
 }
