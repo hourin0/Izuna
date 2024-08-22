@@ -24,6 +24,8 @@ Data::Data(float arg) : data(arg), type(Type::Float) { }
 
 Data::Data(const std::string &arg) : data(arg), type(Type::String) { }
 
+Data::Data(double arg) : data((float)arg), type(Type::Float) { }
+
 Type Data::GetType(void) const {
     return type;
 }

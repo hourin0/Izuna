@@ -19,7 +19,9 @@ public:
 
     Data(int);
     Data(float);
+    Data(double);
     Data(const std::string&);
+
     Data(void) = default;
 
     Type GetType(void) const;
