@@ -74,6 +74,7 @@ int Index::Import(const std::string &arg) {
     if (!isRecord) {
         fields[hashId] = Field();
         fields.at(hashId).SetOffset(_offset);
+        fields.at(hashId).SetId(hashId);
     }
 
     else {
