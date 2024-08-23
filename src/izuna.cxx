@@ -150,6 +150,24 @@ std::vector<Record> Izuna::SelectWithCopy(const FilterOpt &opt) const {
     return select;
 }
 
+std::vector<const Record*> Izuna::Select(void) const {
+    std::vector<const Record*> select{};
+
+    for (const auto &record: index.GetRecords())
+        select.push_back(&record);
+
+    return select;
+}
+
+std::vector<const Record*> Izuna::Select(const FilterOpt &opt) const {
+    std::vector<const Record*> select{};
+
+    for (const auto &record: index.GetRecords())
+        if (opt.Qualified(record)) select.push_back(&record);
+
+    return select;
+}
+
 const Field &Izuna::FindField(const std::string &name) const {
     uint32_t hash = Hash(name);
     auto field = index.GetFields().find(Hash(name));
