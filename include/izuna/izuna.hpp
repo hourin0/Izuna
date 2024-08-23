@@ -70,6 +70,7 @@ public:
     std::vector<Record> SelectWithCopy(void) const;
     std::vector<Record> SelectWithCopy(const FilterOpt&) const;
 
+    // Non-copy variation.
     std::vector<const Record*> Select(void) const;
     std::vector<const Record*> Select(const FilterOpt&) const;
 

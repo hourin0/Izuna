@@ -134,7 +134,7 @@ void Izuna::ForceWrite(void) {
 std::vector<Record> Izuna::SelectWithCopy(void) const {
     std::vector<Record> select{};
 
-    for (auto record: index.GetRecords())
+    for (const auto &record: index.GetRecords())
         select.push_back(record);
 
     return select;
@@ -143,7 +143,7 @@ std::vector<Record> Izuna::SelectWithCopy(void) const {
 std::vector<Record> Izuna::SelectWithCopy(const FilterOpt &opt) const {
     std::vector<Record> select{};
 
-    for (auto &record: index.GetRecords())
+    for (const auto &record: index.GetRecords())
         if (opt.Qualified(record)) select.push_back(record);
 
     return select;
