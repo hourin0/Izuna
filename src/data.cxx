@@ -1,5 +1,6 @@
 #include <izuna/data.hpp>
 
+#include <stdexcept>
 #include <string>
 
 #include <izuna/enums.hpp>
@@ -22,6 +23,33 @@ Data::operator float(void) const {
 
 Data::operator const std::string&(void) const {
     return std::get<std::string>(data);
+}
+
+bool Data::operator <(const Data &that) const {
+    if (this->GetType() != that.GetType())
+        throw std::invalid_argument("Cannot compare Data of different types.");
+
+    if (this->GetType() == Type::None ||
+        that.GetType() == Type::None)
+        throw std::invalid_argument("Cannot compare izuna::None data type.");
+
+    switch (this->type) {
+        case Type::Integer:
+            return (int)*this < (int)that;
+            break;
+
+        case Type::Float:
+            return (float)*this < (float)that;
+            break;
+
+        case Type::String:
+            return (const std::string&)*this < (const std::string&)that;
+            break;
+
+        default:
+            return false;
+            break;
+    }
 }
 
 Data::Data(int arg) : data(arg), type(Type::Integer) { }

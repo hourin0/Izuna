@@ -17,6 +17,8 @@ public:
     operator float(void) const;
     operator const std::string&(void) const;
 
+    bool operator <(const Data&) const;
+
     Data(int);
     Data(float);
     Data(double);
