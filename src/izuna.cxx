@@ -141,11 +141,11 @@ std::vector<Record> Izuna::SelectWithCopy(void) {
     return select;
 }
 
-std::vector<Record> Izuna::SelectWithCopy(FilterOpt opt) {
+std::vector<Record> Izuna::SelectWithCopy(const FilterOpt &opt) {
     std::vector<Record> select{};
 
-    for (auto record: index.GetRecords())
-        if (opt.Filter(record)) select.push_back(record);
+    for (auto &record: index.GetRecords())
+        if (opt.Qualified(record)) select.push_back(record);
 
     return select;
 }

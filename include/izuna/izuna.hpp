@@ -68,7 +68,7 @@ public:
     // taking the most memory, but is the safest since no pointers
     // magics are involved.
     std::vector<Record> SelectWithCopy(void);
-    std::vector<Record> SelectWithCopy(FilterOpt);
+    std::vector<Record> SelectWithCopy(const FilterOpt&);
 
     Data ParseData(const std::string&) const;
 
