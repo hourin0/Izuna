@@ -74,8 +74,10 @@ public:
     std::vector<const Record*> Select(void) const;
     std::vector<const Record*> Select(const FilterOpt&) const;
 
-    // Sort in ascending order based on Field.
+    // Sort in ascending order based on Field, and the variation
+    // that filters before sorting.
     std::vector<const Record*> Sort(const Field&) const;
+    std::vector<const Record*> Sort(const Field&, const FilterOpt&) const;
 
     Data ParseData(const std::string&) const;
 

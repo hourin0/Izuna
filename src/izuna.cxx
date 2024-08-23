@@ -185,6 +185,25 @@ std::vector<const Record*> Izuna::Sort(const Field &field) const {
     return sorted;
 }
 
+std::vector<const Record*> Izuna::Sort(
+    const Field &field, const FilterOpt &filter
+) const {
+    std::vector<const Record*> sorted = this->Select(filter);
+
+    std::sort(
+        sorted.begin(),
+        sorted.end(),
+        [&field](const Record *a, const Record *b) {
+            const auto &data0 = a->GetData(field);
+            const auto &data1 = b->GetData(field);
+
+            return data0 < data1;
+        }
+    );
+
+    return sorted;
+}
+
 const Field &Izuna::FindField(const std::string &name) const {
     uint32_t hash = Hash(name);
     auto field = index.GetFields().find(Hash(name));
