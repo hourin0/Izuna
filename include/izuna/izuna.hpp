@@ -11,6 +11,7 @@
 #include <izuna/data.hpp>
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>
+#include <izuna/filter.hpp>
 #include <izuna/index.hpp>
 #include <izuna/record.hpp>
 
@@ -67,9 +68,7 @@ public:
     // taking the most memory, but is the safest since no pointers
     // magics are involved.
     std::vector<Record> SelectWithCopy(void);
-
-    // TODO: a Select() which takes a bool function as parameter,
-    // return const std::vector of records that returns true.
+    std::vector<Record> SelectWithCopy(FilterOpt);
 
     Data ParseData(const std::string&) const;
 

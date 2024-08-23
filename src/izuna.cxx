@@ -1,3 +1,4 @@
+#include "izuna/filter.hpp"
 #include <cstring>
 #include <izuna/izuna.hpp>
 
@@ -136,6 +137,15 @@ std::vector<Record> Izuna::SelectWithCopy(void) {
 
     for (auto record: index.GetRecords())
         select.push_back(record);
+
+    return select;
+}
+
+std::vector<Record> Izuna::SelectWithCopy(FilterOpt opt) {
+    std::vector<Record> select{};
+
+    for (auto record: index.GetRecords())
+        if (opt.Filter(record)) select.push_back(record);
 
     return select;
 }
