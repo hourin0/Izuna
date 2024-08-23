@@ -67,6 +67,8 @@ void InitTable(void) {
     AddStudent("Onikata Kayoko", 18, "Gehenna");
     AddStudent("Rikuhachima Aru", 16, "Gehenna");
     AddStudent("Asagi Mutsuki", 16, "Gehenna");
+    AddStudent("Kuda Izuna", 15, "Hyakkiyako");
+    AddStudent("Wakaba Hinata", 17, "Trinity");
     AddStudent("Asumi Toki", 16, "Millenium");
 
 }
