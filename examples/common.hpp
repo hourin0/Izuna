@@ -10,11 +10,11 @@
 // only a demo.
 izuna::Izuna students;
 
-void PrintStudent(const izuna::Record &student) {
+void PrintStudent(const izuna::Record *student) {
     // Retrieve data from a record.
-    auto name = student.GetData(students.FindField("name"));
-    auto age = student.GetData(students.FindField("age"));
-    auto academy = student.GetData(students.FindField("academy"));
+    auto name = student->GetData(students.FindField("name"));
+    auto age = student->GetData(students.FindField("age"));
+    auto academy = student->GetData(students.FindField("academy"));
 
     // Abort if one of the data is empty.
     if (!name.has_value() ||

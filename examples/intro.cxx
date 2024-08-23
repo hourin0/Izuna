@@ -23,7 +23,7 @@ int main(void) {
     AddStudent("Asumi Toki", 16, "Millenium");
 
     // Print all records in the table.
-    for (auto student: students.SelectWithCopy())   // This is similar to SQL's SELECT *.
+    for (auto student: students.Select())   // This is similar to SQL's SELECT *.
         PrintStudent(student);
 
     return 0;
