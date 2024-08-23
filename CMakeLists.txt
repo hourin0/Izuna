@@ -43,6 +43,15 @@ if(ENABLE_ASAN)
     message(STATUS "AddressSanitizer enabled for Izuna")
 endif()
 
+if(ENABLE_LTO)
+    set_property(
+        TARGET Izuna
+        PROPERTY INTERPROCEDURE_OPTIMZATION TRUE
+    )
+
+    message(STATUS "LTO enabled for Izuna")
+endif()
+
 if(BUILD_EXAMPLES)
     message(STATUS "Building Izuna examples")
     set(IZUNA_INCLUDE ${CMAKE_SOURCE_DIR}/include/)
