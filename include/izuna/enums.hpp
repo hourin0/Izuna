@@ -9,6 +9,11 @@ namespace izuna {
 
 // Izuna mode for opening a database file.
 enum class Mode : uint8_t {
+    // In Mode::Ram, Izuna will not create directories and files,
+    // everything is stored in RAM and will be deleted when program
+    // exits.
+    Ram,
+
     // In Mode::Normal, Izuna will create a directory called .izuna, and
     // put the database file there.
     Normal,

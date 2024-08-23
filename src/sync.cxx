@@ -85,6 +85,10 @@ SyncErr Izuna::SyncRead(void) {
 }
 
 SyncErr Izuna::Sync(void) {
+    // Refuse writing if using RAM mode.
+    if (mode == Mode::Ram)
+        return SyncErr::Ok;
+
     if (writing)
         return SyncWrite();
     else {

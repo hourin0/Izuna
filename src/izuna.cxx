@@ -21,6 +21,9 @@ std::string Izuna::GetPath(const std::string &name) const {
     std::string path{};
 
     switch (mode) {
+        case Mode::Ram:
+            break;
+
         case Mode::Normal:
             path = ".izuna/" + name;
             break;
@@ -52,6 +55,9 @@ void Izuna::HandleDirs(void) {
 
         case Mode::System:
             // TODO: implement for Windows, *nix.
+            break;
+
+        case Mode::Ram:
             break;
     }
 }
