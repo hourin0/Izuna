@@ -7,20 +7,25 @@
 
 namespace izuna {
 
-struct FilterOpt {
+class FilterOpt {
+public:
     FilterOpt(void) {
-        Filter = [](Record record) {
+        this->filter = [](Record record) {
             (void)record;
             return true;
         };
     }
 
     FilterOpt(std::function<bool(const Record&)> filter) {
-        Filter = filter;
+        this->filter = filter;
     }
 
-    // Returns true if the Record qualifies.
-    std::function<bool(const Record&)> Filter;
+    bool Qualified(const Record &record) const {
+        return filter(record);
+    }
+
+private:
+    std::function<bool(const Record&)> filter;
 };
 
 }
