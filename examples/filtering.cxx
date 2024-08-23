@@ -13,7 +13,7 @@ int main(void) {
     izuna::FilterOpt aboveLegalAge(
         [](const izuna::Record &record) {
             const izuna::Field &fage = students.FindField("age");
-            return (int)record.GetData(fage).value() < 18;
+            return (int)record.GetData(fage).value() >= 18;
         }
     );
 
