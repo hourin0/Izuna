@@ -7,10 +7,16 @@
 namespace izuna {
 
 Data::operator int(void) const {
+    if (type == Type::Float)
+        return (int)std::get<float>(data);
+
     return std::get<int>(data);
 }
 
 Data::operator float(void) const {
+    if (type == Type::Integer)
+        return (float)std::get<int>(data);
+
     return std::get<float>(data);
 }
 
