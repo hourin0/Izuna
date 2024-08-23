@@ -4,6 +4,7 @@
 #include <cstring>
 #include <unistd.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <stdexcept>
 #include <string>
@@ -165,6 +166,23 @@ std::vector<const Record*> Izuna::Select(const FilterOpt &opt) const {
         if (opt.Qualified(record)) select.push_back(&record);
 
     return select;
+}
+
+std::vector<const Record*> Izuna::Sort(const Field &field) const {
+    std::vector<const Record*> sorted = this->Select();
+
+    std::sort(
+        sorted.begin(),
+        sorted.end(),
+        [&field](const Record *a, const Record *b) {
+            const auto &data0 = a->GetData(field);
+            const auto &data1 = b->GetData(field);
+
+            return data0 < data1;
+        }
+    );
+
+    return sorted;
 }
 
 const Field &Izuna::FindField(const std::string &name) const {
