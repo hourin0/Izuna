@@ -62,6 +62,10 @@ void Izuna::HandleDirs(void) {
     }
 }
 
+Izuna::Izuna(void) {
+    Izuna("", Mode::Ram);
+}
+
 Izuna::Izuna(const std::string &name, Mode mode) {
     primaryKey = Hash("__IZUNA_NOPRIM__");
     writing = false;
@@ -71,6 +75,9 @@ Izuna::Izuna(const std::string &name, Mode mode) {
 }
 
 Izuna::~Izuna(void) {
+    if (mode == Mode::Ram)
+        return;
+
     fflush(buffer);
     fclose(buffer);
 }

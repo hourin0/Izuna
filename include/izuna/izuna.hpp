@@ -30,6 +30,8 @@ struct IzunaOpt {
 
 class Izuna {
 public:
+    // Izuna defaults to RAM mode.
+    Izuna(void);
     Izuna(const std::string &name, Mode mode=Mode::Normal);
     ~Izuna(void);
 
