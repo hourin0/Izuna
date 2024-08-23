@@ -13,7 +13,11 @@ file(
 
 add_library(Izuna ${SOURCE})
 
-include_directories(Izuna PRIVATE ./include)
+target_include_directories(
+    Izuna
+    PRIVATE
+    ./include
+)
 
 target_compile_options(
     Izuna
@@ -37,5 +41,11 @@ if(ENABLE_ASAN)
     )
 
     message(STATUS "AddressSanitizer enabled for Izuna")
+endif()
+
+if(BUILD_EXAMPLES)
+    message(STATUS "Building Izuna examples")
+    set(IZUNA_INCLUDE ${CMAKE_SOURCE_DIR}/include/)
+    add_subdirectory(examples/)
 endif()
 
