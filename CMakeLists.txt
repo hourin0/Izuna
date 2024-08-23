@@ -49,3 +49,13 @@ if(BUILD_EXAMPLES)
     add_subdirectory(examples/)
 endif()
 
+install(
+    TARGETS Izuna
+    LIBRARY DESTINATION lib
+)
+
+install(
+    DIRECTORY include/izuna
+    DESTINATION include
+)
+
