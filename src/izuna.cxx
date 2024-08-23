@@ -1,9 +1,7 @@
-#include "izuna/filter.hpp"
-#include <cstring>
 #include <izuna/izuna.hpp>
 
-#include <cstdio>
 #include <cerrno>
+#include <cstring>
 #include <unistd.h>
 
 #include <filesystem>
@@ -14,6 +12,7 @@
 
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>
+#include <izuna/filter.hpp>
 #include <izuna/record.hpp>
 
 namespace izuna {

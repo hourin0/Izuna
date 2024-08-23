@@ -1,4 +1,3 @@
-#include <cstdio>
 #include <izuna/index.hpp>
 
 #include <cstdint>
@@ -65,10 +64,6 @@ int Index::Import(const std::string &arg) {
     if (hashId == Hash("__IZUNA_RECORD__"))
         isRecord = true;
 
-    if (isRecord)
-        printf("Parsing a record.\n");
-    else printf("Parsing a field.\n");
-
     // The 2nd field of an index string is unused, for a field.
 
     uint32_t _offset = std::stol(tokenOffset);
@@ -94,12 +89,6 @@ FieldErr Index::AddField(Field field) {
     if (fields.find(field.GetId()) != fields.end())
         return FieldErr::Duplicate;
 
-    printf("From Index::AddField: ");
-    for (size_t i=0; i<field.Export().length(); i++)
-        printf("%02x ", field.Export().c_str()[i]);
-    printf("(%ld bytes).\n", field.Export().length());
-    printf("(%s)\n", field.Export().c_str());
-
     fields[field.GetId()] = field;
     return FieldErr::Ok;
 }
@@ -114,7 +103,6 @@ void Index::CalcOffset(void) {
     offset = 0;
 
     for (auto &field: fields) {
-        printf("Offset: %ld\n", offset);
         field.second.SetOffset(offset);
 
         offset += field.second.Export().length() + 1;
