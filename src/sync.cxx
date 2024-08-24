@@ -95,8 +95,11 @@ SyncErr Izuna::Sync(void) {
     if (mode == Mode::Ram)
         return SyncErr::Ok;
 
-    if (writing)
+    if (writing) {
+        fclose(buffer);
+        buffer = fopen(path.c_str(), "w");
         return SyncWrite();
+    }
     else {
         writing = true;
         return SyncRead();
