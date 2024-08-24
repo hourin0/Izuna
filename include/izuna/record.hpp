@@ -20,9 +20,9 @@ public:
 
     std::string Export(void) const override;
 
-    // Import() doesn't do anything. Importing a Record requires
-    // getting a Field's data type, which Record doesn't have access
-    // to. See izuna::Izuna::ParseData() in src/izuna.cxx.
+    // Only parses the first line of the Record (ID and line count).
+    // The rest is done by Izuna::ParseData().
+    // This returns line count and reserves space for the map.
     int Import(const std::string&) override;
 
     // Returns reference to self to chain the functions.

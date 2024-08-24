@@ -1,12 +1,15 @@
-#include "izuna/enums.hpp"
-#include <cstdio>
 #include <izuna/record.hpp>
+
+#include <cstdio>
+#include <cstring>
 
 #include <optional>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include <izuna/enums.hpp>
 
 namespace izuna {
 
@@ -36,9 +39,32 @@ std::string Record::Export(void) const {
     return desc;
 }
 
-int Record::Import(const std::string &str) {
-    (void)str;
-    return 0;
+int Record::Import(const std::string &arg) {
+    std::vector<std::string> tokens{};
+
+    char *str = strdup(arg.c_str());
+    char *token = strtok(str, "\x1F");
+
+    while (token != NULL) {
+        tokens.push_back(token);
+        token = strtok(NULL, "\x1F");
+    }
+
+    free(str);
+
+    const std::string &tokenType = tokens[0];
+    const std::string &tokenId = tokens[1];
+    const std::string &tokenCount = tokens[2];
+
+    if (tokenType != "Record")
+        throw std::runtime_error("Not a record, string is " + arg);
+
+    size_t id = std::stol(tokenId);
+    this->SetId(id);
+
+    size_t count = std::stol(tokenCount);
+    data.reserve(count);
+    return count;
 }
 
 Record &Record::AddField(const Field &f, Data d) {
