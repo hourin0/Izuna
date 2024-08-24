@@ -25,8 +25,10 @@ SyncErr Izuna::SyncWrite(void) {
     for (auto field: index.GetFields())
         fprintf(buffer, "%s\n", field.second.Export().c_str());
 
+    // Record::Export() appends a newline character, we don't need
+    // to print a newline here.
     for (auto record: index.GetRecords())
-        fprintf(buffer, "%s\n", record.Export().c_str());
+        fprintf(buffer, "%s", record.Export().c_str());
 
     fflush(buffer);
     return SyncErr::Ok;
