@@ -76,6 +76,7 @@ SyncErr Izuna::SyncRead(void) {
         size_t count = record.Import(line);
         for (size_t i=0; i<count; i++) {
             getline(&line, &len, buffer);
+            line[strlen(line)-1] = '\0';
             size_t id = 0;
             Data data = ParseData(line, &id);
             const Field &field = fields.at(id);
