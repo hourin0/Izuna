@@ -57,5 +57,6 @@ build/
 .cache/
 *.vim
 .izuna/
+*.izn
 compile_commands.json
 
