@@ -111,7 +111,7 @@ void Index::CalcOffset(void) {
     for (auto &record: records) {
         record.SetOffset(offset);
 
-        offset += record.Export().length() + 1;
+        offset += record.Export().length();
     }
 }
 
