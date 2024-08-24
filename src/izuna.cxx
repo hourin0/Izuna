@@ -4,7 +4,6 @@
 #include <cstring>
 #include <unistd.h>
 
-#include <algorithm>
 #include <filesystem>
 #include <stdexcept>
 #include <string>
@@ -17,6 +16,7 @@
 #include <izuna/record.hpp>
 
 namespace izuna {
+
 Izuna::Izuna(void) {
     Izuna("", Mode::Ram);
 }

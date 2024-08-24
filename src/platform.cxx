@@ -1,9 +1,30 @@
 #include <izuna/izuna.hpp>
 
+#include <cstdlib>
+
 #include <string>
 #include <filesystem>
 
 #include <izuna/enums.hpp>
+
+#if defined(__linux__)
+#include <unistd.h>
+#include <sys/types.h>
+#include <pwd.h>
+#endif
+
+namespace fs = std::filesystem;
+
+static std::string GetSysConfigPath(void) {
+    std::string path{};
+
+#if defined(__linux__)
+    struct passwd *pw = getpwuid(getuid());
+    path = std::string(pw->pw_dir) + "/.config/izuna/";
+#endif
+
+    return path;
+}
 
 namespace izuna {
 
@@ -23,7 +44,7 @@ std::string Izuna::GetPath(const std::string &name) const {
             break;
 
         case Mode::System:
-            // TODO: implement for Windows, *nix.
+            path = GetSysConfigPath() + name;
             break;
     }
 
@@ -33,8 +54,6 @@ std::string Izuna::GetPath(const std::string &name) const {
 }
 
 void Izuna::HandleDirs(void) {
-    namespace fs = std::filesystem;
-
     switch (mode) {
         case Mode::Normal:
             if (!fs::exists(".izuna/"))
@@ -44,8 +63,12 @@ void Izuna::HandleDirs(void) {
             break;
 
         case Mode::System:
-            // TODO: implement for Windows, *nix.
+        {
+            std::string dir = GetSysConfigPath();
+            if (!fs::exists(dir))
+                fs::create_directory(dir);
             break;
+        }
 
         case Mode::Ram:
             break;
