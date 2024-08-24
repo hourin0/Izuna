@@ -100,7 +100,7 @@ const Field &Izuna::FindField(const std::string &name) const {
 }
 
 // TODO: check if this works.
-Data Izuna::ParseData(const std::string &arg) const {
+Data Izuna::ParseData(const std::string &arg, size_t *id) const {
     std::vector<std::string> tokens{};
 
     char *str = strdup(arg.c_str());
@@ -117,7 +117,7 @@ Data Izuna::ParseData(const std::string &arg) const {
     const std::string &tokenType = tokens[1];
 
     // Getting field from the Index.
-    uint32_t fieldId = std::stoi(tokenId);
+    uint32_t fieldId = std::stol(tokenId);
     const Field &field = index.GetField(fieldId);
 
     Data data{};
@@ -139,6 +139,8 @@ Data Izuna::ParseData(const std::string &arg) const {
         default:
             break;
     }
+
+    *id = fieldId;
 
     tokens.clear();
 

@@ -79,7 +79,8 @@ public:
     std::vector<const Record*> Sort(const Field&) const;
     std::vector<const Record*> Sort(const Field&, const FilterOpt&) const;
 
-    Data ParseData(const std::string&) const;
+    // Parse data from string, also sets ID in the id argument.
+    Data ParseData(const std::string&, size_t *id) const;
 
 private:
     // Returns path to database file, considering mode.
