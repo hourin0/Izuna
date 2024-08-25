@@ -11,6 +11,7 @@
 #include <izuna/data.hpp>
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>
+#include <izuna/file.hpp>
 #include <izuna/filter.hpp>
 #include <izuna/index.hpp>
 #include <izuna/record.hpp>
@@ -96,8 +97,7 @@ private:
 
     uint32_t primaryKey;
 
-    FILE *buffer;
-    std::filesystem::path path;
+    File file;
 
     Index index;
 };

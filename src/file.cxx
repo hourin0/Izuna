@@ -8,6 +8,7 @@
 namespace izuna {
 
 File::File(const std::string &path) {
+    currentMode = 0;
     name = path;
 }
 
@@ -28,6 +29,8 @@ void File::Close(void) {
 
     if (LockExists())
         Unlock();
+
+    currentMode = 0;
 }
 
 FILE *File::Read(void) {
@@ -36,6 +39,8 @@ FILE *File::Read(void) {
         Close();
         file = fopen(name.c_str(), "rb");
     }
+
+    currentMode = -1;
 
     return file;
 }
@@ -51,7 +56,7 @@ FILE *File::Write(void) {
         file = fopen(name.c_str(), "wb");
     }
 
-    MakeLock();
+    currentMode = 1;
 
     return file;
 }

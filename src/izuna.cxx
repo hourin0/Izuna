@@ -4,7 +4,6 @@
 #include <cstring>
 #include <unistd.h>
 
-#include <filesystem>
 #include <stdexcept>
 #include <string>
 #include <system_error>
@@ -12,6 +11,7 @@
 
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>
+#include <izuna/file.hpp>
 #include <izuna/filter.hpp>
 #include <izuna/record.hpp>
 
@@ -26,15 +26,15 @@ Izuna::Izuna(const std::string &name, Mode mode) {
     writing = false;
     force = false;
     this->mode = mode;
-    path = GetPath(name);
+    file = File(GetPath(name));
 }
 
 Izuna::~Izuna(void) {
     if (mode == Mode::Ram)
         return;
 
-    fflush(buffer);
-    fclose(buffer);
+    file.Flush();
+    file.Close();
 }
 
 int Izuna::Init(void) {
@@ -45,29 +45,25 @@ int Izuna::Init(void) {
     if (error.value() != 0)
         return error.value();
 
+    const std::string &path = file.GetName();
+
     if (access(path.c_str(), R_OK | W_OK) != 0) {
         // Permission denied if error isn't ENOENT (file not exists).
         if (errno != ENOENT) return errno;
 
         // Go on as usual if error is ENOENT.
         writing = true;
-        buffer = fopen(path.c_str(), "w");
-        if (buffer == nullptr)
-            return errno;
+        file.Write();
         return 0;
     }
 
     if (force) {
         writing = true;
-        buffer = fopen(path.c_str(), "w");
-        if (buffer == nullptr)
-            return errno;
+        file.Write();
         return 0;
     }
 
-    buffer = fopen(path.c_str(), "r");
-    if (buffer == nullptr)
-        return errno;
+    file.Read();
     return 0;
 }
 
