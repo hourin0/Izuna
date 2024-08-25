@@ -31,7 +31,6 @@ SyncErr Izuna::SyncWrite(void) {
     for (auto record: index.GetRecords())
         fprintf(buffer, "%s", record.Export().c_str());
 
-    fflush(buffer);
     return SyncErr::Ok;
 }
 
@@ -89,8 +88,6 @@ SyncErr Izuna::SyncRead(void) {
     if (line != nullptr)
         free(line);
 
-    fflush(buffer);
-    fclose(buffer);
     return SyncErr::Ok;
 }
 
