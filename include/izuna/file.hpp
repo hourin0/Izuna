@@ -1,0 +1,49 @@
+#ifndef IZUNA_FILE_HPP_
+#define IZUNA_FILE_HPP_ 1
+
+#include <cstdio>
+
+#include <string>
+
+namespace izuna {
+
+// Provides a wrapper for safer file operations.
+// For example, file locking and mutex.
+class File {
+public:
+    File() = default;
+    File(const std::string&);
+
+    // Calls Flush() and Close().
+    ~File(void);
+
+    // Returns file pointer, opened in read mode.
+    FILE *Read(void);
+
+    // Returns file pointer, opened in write mode.
+    // Also creates a lock file.
+    FILE *Write(void);
+
+    void Flush(void);
+    void Close(void);
+
+private:
+    // Creates a lock file. Throws if fails.
+    void MakeLock(void);
+
+    // Removes the lock file.
+    void Unlock(void);
+
+    // -1: opened in read mode.
+    // 0: not opened yet.
+    // 1: opened in write mode.
+    int currentMode;
+
+    std::string name;
+    FILE *file, *lock;
+};
+
+}
+
+#endif
+
