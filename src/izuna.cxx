@@ -53,11 +53,13 @@ int Izuna::Init(void) {
 
         // Go on as usual if error is ENOENT.
         writing = true;
-        file.Write();
+
+        if (mode != Mode::Ram)
+            file.Write();
         return 0;
     }
 
-    if (force) {
+    if (force && mode != Mode::Ram) {
         writing = true;
         file.Write();
         return 0;
