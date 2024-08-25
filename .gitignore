@@ -58,5 +58,6 @@ build/
 *.vim
 .izuna/
 *.izn
+*.lock
 compile_commands.json
 
