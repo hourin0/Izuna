@@ -1,6 +1,7 @@
 #include <izuna/izuna.hpp>
 #include <izuna/file.hpp>
 
+#include <cerrno>
 #include <cstdio>
 #include <cstdlib>
 
@@ -10,8 +11,10 @@
 #include <izuna/enums.hpp>
 
 #if defined(__linux__)
+#include <fcntl.h>
 #include <sys/file.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <pwd.h>
 #include <unistd.h>
 #endif
@@ -98,6 +101,11 @@ void File::Unlock(void) {
 }
 
 bool File::LockExists(void) const {
-    return true;
+    std::string lockName = name + ".lock";
+    struct stat st;
+    if (stat(lockName.c_str(), &st) == ENOENT)
+        return true;
+    return false;
 }
+
 }
