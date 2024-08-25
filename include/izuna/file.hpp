@@ -28,6 +28,8 @@ public:
     void Close(void);
 
 private:
+    bool LockExists(void) const;
+
     // Creates a lock file. Throws if fails.
     void MakeLock(void);
 
