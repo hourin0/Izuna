@@ -45,17 +45,5 @@ FILE *File::Write(void) {
     return file;
 }
 
-void File::MakeLock(void) {
-    ;
-}
-
-void File::Unlock(void) {
-    ;
-}
-
-bool File::LockExists(void) const {
-    return true;
-}
-
 }
 

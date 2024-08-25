@@ -1,5 +1,7 @@
 #include <izuna/izuna.hpp>
+#include <izuna/file.hpp>
 
+#include <cstdio>
 #include <cstdlib>
 
 #include <string>
@@ -8,9 +10,10 @@
 #include <izuna/enums.hpp>
 
 #if defined(__linux__)
-#include <unistd.h>
+#include <sys/file.h>
 #include <sys/types.h>
 #include <pwd.h>
+#include <unistd.h>
 #endif
 
 namespace fs = std::filesystem;
@@ -75,4 +78,26 @@ void Izuna::HandleDirs(void) {
     }
 }
 
+void File::MakeLock(void) {
+    std::string lockName = name + ".lock";
+
+#if defined(__linux__)
+    lock = fopen(lockName.c_str(), "w");
+    flock(fileno(lock), LOCK_EX);
+#endif
+}
+
+void File::Unlock(void) {
+    std::string lockName = name + ".lock";
+
+#if defined(__linux__)
+    flock(fileno(lock), LOCK_UN);
+    fclose(lock);
+    remove(lockName.c_str());
+#endif
+}
+
+bool File::LockExists(void) const {
+    return true;
+}
 }
