@@ -25,6 +25,9 @@ void File::Flush(void) {
 void File::Close(void) {
     if (currentMode != 0)
         fclose(file);
+
+    if (LockExists())
+        Unlock();
 }
 
 FILE *File::Read(void) {
@@ -47,6 +50,8 @@ FILE *File::Write(void) {
         Close();
         file = fopen(name.c_str(), "wb");
     }
+
+    MakeLock();
 
     return file;
 }
