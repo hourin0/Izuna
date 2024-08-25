@@ -30,7 +30,11 @@ public:
     const std::string &GetName(void) const;
 
 private:
-    bool LockExists(void);
+    // LockExists() checks the lock file exists without
+    // checking the PID value written inside, whereas LockExistsPid()
+    // does. This is used to Unlock().
+    bool LockExists(void) const;
+    bool LockExistsPid(void);
 
     // Creates a lock file. Throws if fails.
     void MakeLock(void);

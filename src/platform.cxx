@@ -112,7 +112,17 @@ void File::Unlock(void) {
 #endif
 }
 
-bool File::LockExists(void) {
+bool File::LockExists(void) const {
+    std::string lockName = name + ".lock";
+    struct stat st;
+
+    if (stat(lockName.c_str(), &st) == ENOENT)
+        return false;
+
+    return true;
+}
+
+bool File::LockExistsPid(void) {
     std::string lockName = name + ".lock";
     struct stat st;
 
