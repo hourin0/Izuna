@@ -11,8 +11,8 @@
 namespace izuna {
 
 Field::Field(const std::string &name, Type type) :
-    type(type)
-{
+    type(type) {
+
     SetId(Hash(name));
 }
 

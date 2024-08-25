@@ -26,8 +26,7 @@ Izuna::Izuna(const std::string &name, Mode mode) :
     writing(false),
     mode(mode),
     primaryKey(Hash("__IZUNA_NOPRIM__")),
-    file(GetPath(name))
-{ }
+    file(GetPath(name)) { }
 
 Izuna::~Izuna(void) {
     if (mode == Mode::Ram)

@@ -11,8 +11,7 @@ File::File(const std::string &path) :
     currentMode(0),
     name(path),
     file(nullptr),
-    lock(nullptr)
-{ }
+    lock(nullptr) { }
 
 File::~File(void) {
     Flush();

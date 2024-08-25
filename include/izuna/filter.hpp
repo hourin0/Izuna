@@ -16,8 +16,8 @@ public:
         };
     }
 
-    FilterOpt(std::function<bool(const Record&)> filter) : filter(filter)
-    { }
+    FilterOpt(std::function<bool(const Record&)> filter)
+        : filter(filter) { }
 
     bool Qualified(const Record &record) const {
         return filter(record);
