@@ -13,11 +13,6 @@
 
 namespace izuna {
 
-Record::Record(void) {
-    SetId(0);
-    data = {};
-}
-
 Record::Record(
     const std::vector<std::pair<const Field&, Data>> &pairs
 ) {
