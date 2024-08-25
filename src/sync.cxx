@@ -8,7 +8,7 @@
 namespace izuna {
 
 SyncErr Izuna::SyncWrite(void) {
-    FILE *buffer = file.Read();
+    FILE *buffer = file.Write();
     fseek(buffer, 0, SEEK_SET);
 
     // If I do fprintf() then it only writes until 0x00 is
@@ -36,7 +36,7 @@ SyncErr Izuna::SyncWrite(void) {
 }
 
 SyncErr Izuna::SyncRead(void) {
-    FILE *buffer = file.Write();
+    FILE *buffer = file.Read();
     fseek(buffer, 0, SEEK_SET);
 
     uint32_t magic = 0;
