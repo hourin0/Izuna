@@ -7,10 +7,12 @@
 
 namespace izuna {
 
-File::File(const std::string &path) {
-    currentMode = 0;
-    name = path;
-}
+File::File(const std::string &path) :
+    currentMode(0),
+    name(path),
+    file(nullptr),
+    lock(nullptr)
+{ }
 
 File::~File(void) {
     Flush();

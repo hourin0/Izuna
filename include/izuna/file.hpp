@@ -11,7 +11,7 @@ namespace izuna {
 // For example, file locking and mutex.
 class File {
 public:
-    File() = default;
+    File(void) = default;
     File(const std::string&);
 
     // Calls Flush() and Close().
@@ -45,10 +45,10 @@ private:
     // -1: opened in read mode.
     // 0: not opened yet.
     // 1: opened in write mode.
-    int currentMode = 0;
+    int currentMode;
 
     std::string name;
-    FILE *file = NULL, *lock = NULL;
+    FILE *file, *lock;
 };
 
 }
