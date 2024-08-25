@@ -30,7 +30,7 @@ public:
     const std::string &GetName(void) const;
 
 private:
-    bool LockExists(void) const;
+    bool LockExists(void);
 
     // Creates a lock file. Throws if fails.
     void MakeLock(void);

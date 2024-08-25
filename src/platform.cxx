@@ -83,9 +83,21 @@ void Izuna::HandleDirs(void) {
 
 void File::MakeLock(void) {
     std::string lockName = name + ".lock";
+    struct stat st;
+
+    // Returns if there's a lock file.
+    if (stat(lockName.c_str(), &st) == 0)
+        return;
 
 #if defined(__linux__)
     lock = fopen(lockName.c_str(), "w");
+
+    // Locks file, only allowing access for process with the
+    // same PID.
+    pid_t pid = getpid();
+    fprintf(lock, "%d", pid);
+    fflush(lock);
+
     flock(fileno(lock), LOCK_EX);
 #endif
 }
@@ -100,11 +112,30 @@ void File::Unlock(void) {
 #endif
 }
 
-bool File::LockExists(void) const {
+bool File::LockExists(void) {
     std::string lockName = name + ".lock";
     struct stat st;
+
+    // Lock file doesn't exist.
     if (stat(lockName.c_str(), &st) == ENOENT)
         return true;
+
+    // Opens the lock file to read PID.
+    lock = fopen(lockName.c_str(), "r");
+    if (lock == NULL)   // Assumes IZN file isn't locked if
+        return false;   // failed to open the lock file.
+
+    // Check for PID inside lock file. Since getting
+    // a writable file buffer requires calling File::Write(),
+    // a process is allowed to call File::Write() multiple times
+    // without the lock file involved.
+    // TODO: implement thread safety for this.
+    pid_t thisPid = getpid();
+    pid_t lockPid = 0;
+    fscanf(lock, "%d", &lockPid);
+    if (lockPid != thisPid)
+        return true;
+
     return false;
 }
 
