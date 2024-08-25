@@ -106,8 +106,9 @@ void File::Unlock(void) {
     std::string lockName = name + ".lock";
 
 #if defined(__linux__)
-    flock(fileno(lock), LOCK_UN);
-    fclose(lock);
+    if (lock)
+        fclose(lock);
+
     remove(lockName.c_str());
 #endif
 }

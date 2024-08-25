@@ -48,7 +48,7 @@ private:
     int currentMode;
 
     std::string name;
-    FILE *file, *lock;
+    FILE *file = NULL, *lock = NULL;
 };
 
 }
