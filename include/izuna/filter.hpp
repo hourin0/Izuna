@@ -10,15 +10,14 @@ namespace izuna {
 class FilterOpt {
 public:
     FilterOpt(void) {
-        this->filter = [](Record record) {
+        this->filter = [](const Record &record) {
             (void)record;
             return true;
         };
     }
 
-    FilterOpt(std::function<bool(const Record&)> filter) {
-        this->filter = filter;
-    }
+    FilterOpt(std::function<bool(const Record&)> filter) : filter(filter)
+    { }
 
     bool Qualified(const Record &record) const {
         return filter(record);
