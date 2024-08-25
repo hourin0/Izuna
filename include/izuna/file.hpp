@@ -34,7 +34,7 @@ private:
     // checking the PID value written inside, whereas LockExistsPid()
     // does. This is used to Unlock().
     bool LockExists(void) const;
-    bool LockExistsPid(void);
+    bool LockExistsPid(void) const;
 
     // Creates a lock file. Throws if fails.
     void MakeLock(void);

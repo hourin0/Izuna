@@ -122,7 +122,7 @@ bool File::LockExists(void) const {
     return true;
 }
 
-bool File::LockExistsPid(void) {
+bool File::LockExistsPid(void) const {
     std::string lockName = name + ".lock";
     struct stat st;
 
@@ -131,8 +131,8 @@ bool File::LockExistsPid(void) {
         return false;
 
     // Opens the lock file to read PID.
-    lock = fopen(lockName.c_str(), "r");
-    if (lock == NULL)   // Assumes IZN file isn't locked if
+    FILE *lf = fopen(lockName.c_str(), "r");
+    if (lf == NULL)   // Assumes IZN file isn't locked if
         return false;   // failed to open the lock file.
 
     // Check for PID inside lock file. Since getting
@@ -142,7 +142,8 @@ bool File::LockExistsPid(void) {
     // TODO: implement thread safety for this.
     pid_t thisPid = getpid();
     pid_t lockPid = 0;
-    fscanf(lock, "%d", &lockPid);
+    fscanf(lf, "%d", &lockPid);
+    fclose(lf);
     if (lockPid != thisPid)
         return false;
 
