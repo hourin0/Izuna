@@ -45,7 +45,7 @@ private:
     // -1: opened in read mode.
     // 0: not opened yet.
     // 1: opened in write mode.
-    int currentMode;
+    int currentMode = 0;
 
     std::string name;
     FILE *file = NULL, *lock = NULL;

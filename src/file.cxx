@@ -24,8 +24,11 @@ void File::Flush(void) {
 }
 
 void File::Close(void) {
-    if (currentMode != 0)
-        fclose(file);
+    if (currentMode == 0)
+        return;
+
+    fclose(file);
+    file = NULL;
 
     if (LockExists())
         Unlock();
