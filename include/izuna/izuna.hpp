@@ -68,12 +68,14 @@ public:
     // This variation copies all records to a std::vector,
     // taking the most memory, but is the safest since no pointers
     // magics are involved.
-    std::vector<Record> SelectWithCopy(void) const;
-    std::vector<Record> SelectWithCopy(const FilterOpt&) const;
+    std::vector<Record> SelectWithCopy(
+        const FilterOpt& = FilterOpt()
+    ) const;
 
     // Non-copy variation.
-    std::vector<const Record*> Select(void) const;
-    std::vector<const Record*> Select(const FilterOpt&) const;
+    std::vector<const Record*> Select(
+        const FilterOpt& = FilterOpt()
+    ) const;
 
     // Sort in ascending order based on Field, and the variation
     // that filters before sorting.
