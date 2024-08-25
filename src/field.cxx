@@ -10,14 +10,10 @@
 
 namespace izuna {
 
-Field::Field(const std::string &name) {
-    type = Type::None;
+Field::Field(const std::string &name, Type type) :
+    type(type)
+{
     SetId(Hash(name));
-}
-
-Field::Field(const std::string &name, Type type) {
-    SetId(Hash(name));
-    SetType(type);
 }
 
 std::string Field::Export(void) const {
