@@ -21,13 +21,13 @@ Izuna::Izuna(void) {
     Izuna("", Mode::Ram);
 }
 
-Izuna::Izuna(const std::string &name, Mode mode) {
-    primaryKey = Hash("__IZUNA_NOPRIM__");
-    writing = false;
-    force = false;
-    this->mode = mode;
-    file = File(GetPath(name));
-}
+Izuna::Izuna(const std::string &name, Mode mode) :
+    force(false),
+    writing(false),
+    mode(mode),
+    primaryKey(Hash("__IZUNA_NOPRIM__")),
+    file(GetPath(name))
+{ }
 
 Izuna::~Izuna(void) {
     if (mode == Mode::Ram)
