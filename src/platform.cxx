@@ -118,7 +118,7 @@ bool File::LockExists(void) {
 
     // Lock file doesn't exist.
     if (stat(lockName.c_str(), &st) == ENOENT)
-        return true;
+        return false;
 
     // Opens the lock file to read PID.
     lock = fopen(lockName.c_str(), "r");
@@ -134,9 +134,9 @@ bool File::LockExists(void) {
     pid_t lockPid = 0;
     fscanf(lock, "%d", &lockPid);
     if (lockPid != thisPid)
-        return true;
+        return false;
 
-    return false;
+    return true;
 }
 
 }
