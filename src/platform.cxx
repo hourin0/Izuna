@@ -144,7 +144,7 @@ bool File::LockExistsPid(void) const {
     pid_t lockPid = 0;
     fscanf(lf, "%d", &lockPid);
     fclose(lf);
-    if (lockPid != thisPid)
+    if (lockPid == thisPid)
         return false;
 
     return true;
