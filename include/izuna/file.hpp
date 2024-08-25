@@ -27,6 +27,8 @@ public:
     void Flush(void);
     void Close(void);
 
+    const std::string &GetName(void) const;
+
 private:
     bool LockExists(void) const;
 

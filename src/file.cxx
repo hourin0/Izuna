@@ -56,5 +56,9 @@ FILE *File::Write(void) {
     return file;
 }
 
+const std::string &File::GetName(void) const {
+    return name;
+}
+
 }
 
