@@ -3,6 +3,7 @@
 
 #include <cstdio>
 
+#include <mutex>
 #include <string>
 
 namespace izuna {
@@ -32,6 +33,8 @@ public:
     const std::string &GetName(void) const;
 
 private:
+    std::mutex write;
+
     // LockExists() checks the lock file exists without
     // checking the PID value written inside, whereas LockExistsPid()
     // does. This is used to Unlock().

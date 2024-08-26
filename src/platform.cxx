@@ -5,8 +5,9 @@
 #include <cstdio>
 #include <cstdlib>
 
-#include <string>
 #include <filesystem>
+#include <mutex>
+#include <string>
 
 #include <izuna/enums.hpp>
 
@@ -82,6 +83,7 @@ void Izuna::HandleDirs(void) {
 }
 
 void File::MakeLock(void) {
+    write.lock();
     std::string lockName = name + ".lock";
     struct stat st;
 
@@ -111,6 +113,8 @@ void File::Unlock(void) {
 
     remove(lockName.c_str());
 #endif
+
+    write.unlock();
 }
 
 bool File::LockExists(void) const {
@@ -140,7 +144,6 @@ bool File::LockExistsPid(void) const {
     // a writable file buffer requires calling File::Write(),
     // a process is allowed to call File::Write() multiple times
     // without the lock file involved.
-    // TODO: implement thread safety for this.
     pid_t thisPid = getpid();
     pid_t lockPid = 0;
     fscanf(lf, "%d", &lockPid);

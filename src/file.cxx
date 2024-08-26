@@ -2,7 +2,6 @@
 
 #include <cstdio>
 
-#include <stdexcept>
 #include <string>
 
 namespace izuna {
