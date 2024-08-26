@@ -33,13 +33,11 @@ public:
 
     const Field &GetField(size_t id) const;
 
-    // Get fields map. Immutable and mutable variations.
+    // Get fields map.
     const std::unordered_map<uint32_t, Field> &GetFields(void) const;
-    std::unordered_map<uint32_t, Field> &GetFieldsMut(void);
 
-    // Get records vector. Immutable and mutable variations.
+    // Get records vector.
     const std::vector<Record> &GetRecords(void) const;
-    std::vector<Record> &GetRecordsMut(void);
 
     // Removes records matching the filter. Returns number
     // of records removed.
