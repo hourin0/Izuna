@@ -101,53 +101,5 @@ const Field &Izuna::FindField(const std::string &name) const {
     return field->second;
 }
 
-// TODO: check if this works.
-Data Izuna::ParseData(const std::string &arg, size_t *id) const {
-    std::vector<std::string> tokens{};
-
-    char *str = strdup(arg.c_str());
-    char *token = strtok(str, "\x1F");
-
-    while (token != NULL) {
-        tokens.push_back(token);
-        token = strtok(NULL, "\x1F");
-    }
-
-    free(str);
-
-    const std::string &tokenId = tokens[0];
-    const std::string &tokenType = tokens[1];
-
-    // Getting field from the Index.
-    uint32_t fieldId = std::stol(tokenId);
-    const Field &field = index.GetField(fieldId);
-
-    Data data{};
-
-    // TODO: implement FromString() for izuna::Type.
-    switch (field.GetType()) {
-        case Type::Float:
-            data = Data(std::stof(tokenType));
-            break;
-
-        case Type::Integer:
-            data = Data(std::stoi(tokenType));
-            break;
-
-        case Type::String:
-            data = Data(tokenType);
-            break;
-
-        default:
-            break;
-    }
-
-    *id = fieldId;
-
-    tokens.clear();
-
-    return data;
-}
-
 }
 

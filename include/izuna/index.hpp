@@ -31,6 +31,13 @@ public:
     // Parse 1 LINE from [IZUNA:INDEX].
     int Import(const std::string&) override;
 
+    // Parse fields and records from FILE.
+    // These function do not perform the initial fseek(),
+    // so it's up to izuna::Izuna::SyncRead() to jump
+    // to the correct position before calling.
+    void RequestParseFields(FILE*, size_t skip);
+    void RequestParseRecords(FILE*, size_t skip);
+
     const Field &GetField(size_t id) const;
 
     // Get fields map.
@@ -49,6 +56,9 @@ public:
     // This function calculates and sets field offsets based
     // on the order of the fields as they are stored in the map.
     void CalcOffset(void);
+
+    // Parse data from string, also sets ID in the id argument.
+    Data ParseData(const std::string&, size_t *id) const;
 
 private:
     // Hash map for fields. First key is the ID,

@@ -85,6 +85,43 @@ int Index::Import(const std::string &arg) {
     return 0;
 }
 
+void Index::RequestParseFields(FILE *file, size_t skip) {
+    char *line;
+    size_t len = 0;
+
+    for (auto &field: fields) {
+        fseek(file, skip + field.second.GetOffset(), SEEK_SET);
+        getline(&line, &len, file);
+        field.second.Import(line);
+    }
+
+    if (line)
+        free(line);
+}
+
+void Index::RequestParseRecords(FILE *file, size_t skip) {
+    char *line;
+    size_t len = 0;
+
+    for (auto &record: records) {
+        fseek(file, skip + record.GetOffset(), SEEK_SET);
+        printf("Parsing record %ld.\n", record.GetId());
+        getline(&line, &len, file);
+        size_t count = record.Import(line);
+        for (size_t i=0; i<count; i++) {
+            getline(&line, &len, file);
+            line[strlen(line)-1] = '\0';
+            size_t id = 0;
+            Data data = ParseData(line, &id);
+            const Field &field = fields.at(id);
+            record.AddField(field, data);
+        }
+    }
+
+    if (line)
+        free(line);
+}
+
 FieldErr Index::AddField(Field field) {
     if (fields.find(field.GetId()) != fields.end())
         return FieldErr::Duplicate;
@@ -128,5 +165,51 @@ const std::vector<Record> &Index::GetRecords(void) const {
     return records;
 }
 
+Data Index::ParseData(const std::string &arg, size_t *id) const {
+    std::vector<std::string> tokens{};
+
+    char *str = strdup(arg.c_str());
+    char *token = strtok(str, "\x1F");
+
+    while (token != NULL) {
+        tokens.push_back(token);
+        token = strtok(NULL, "\x1F");
+    }
+
+    free(str);
+
+    const std::string &tokenId = tokens[0];
+    const std::string &tokenType = tokens[1];
+
+    // Getting field from the Index.
+    uint32_t fieldId = std::stol(tokenId);
+    const Field &field = GetField(fieldId);
+
+    Data data{};
+
+    // TODO: implement FromString() for izuna::Type.
+    switch (field.GetType()) {
+        case Type::Float:
+            data = Data(std::stof(tokenType));
+            break;
+
+        case Type::Integer:
+            data = Data(std::stoi(tokenType));
+            break;
+
+        case Type::String:
+            data = Data(tokenType);
+            break;
+
+        default:
+            break;
+    }
+
+    *id = fieldId;
+
+    tokens.clear();
+
+    return data;
+}
 }
 

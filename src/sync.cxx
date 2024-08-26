@@ -63,27 +63,8 @@ SyncErr Izuna::SyncRead(void) {
     // we can fseek() to get field and record data.
     skip = ftell(buffer);
 
-    for (auto &field: index.GetFieldsMut()) {
-        fseek(buffer, skip + field.second.GetOffset(), SEEK_SET);
-        getline(&line, &len, buffer);
-        field.second.Import(line);
-    }
-
-    const auto &fields = index.GetFields();
-    for (auto &record: index.GetRecordsMut()) {
-        fseek(buffer, skip + record.GetOffset(), SEEK_SET);
-        printf("Parsing record %ld.\n", record.GetId());
-        getline(&line, &len, buffer);
-        size_t count = record.Import(line);
-        for (size_t i=0; i<count; i++) {
-            getline(&line, &len, buffer);
-            line[strlen(line)-1] = '\0';
-            size_t id = 0;
-            Data data = ParseData(line, &id);
-            const Field &field = fields.at(id);
-            record.AddField(field, data);
-        }
-    }
+    index.RequestParseFields(buffer, skip);
+    index.RequestParseRecords(buffer, skip);
 
     if (line != nullptr)
         free(line);

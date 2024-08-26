@@ -86,9 +86,6 @@ public:
     // Removes all records which qualifies the filter.
     size_t Remove(const FilterOpt& = FilterOpt());
 
-    // Parse data from string, also sets ID in the id argument.
-    Data ParseData(const std::string&, size_t *id) const;
-
 private:
     // Returns path to database file, considering mode.
     std::string GetPath(const std::string &name) const;
