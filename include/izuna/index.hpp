@@ -6,7 +6,6 @@
 
 #include <mutex>
 #include <unordered_map>
-#include <vector>
 
 #include <izuna/descriptor.hpp>
 #include <izuna/enums.hpp>
@@ -45,7 +44,7 @@ public:
     const std::unordered_map<uint32_t, Field> &GetFields(void) const;
 
     // Get records vector.
-    const std::vector<Record> &GetRecords(void) const;
+    const std::unordered_map<uint32_t, Record> &GetRecords(void) const;
 
     // Removes records matching the filter. Returns number
     // of records removed.
@@ -65,16 +64,11 @@ private:
     // TODO: write a test to see if this works.
     std::mutex index;
 
-    // Hash map for fields. First key is the ID,
-    // second one is the Field data.
-    // TODO: figure out if Descriptor::id is
-    // necessary.
+    // Hash map for fields and records. First key is the ID,
+    // second one is the data.
+    // TODO: figure out if Descriptor::id is necessary.
     std::unordered_map<uint32_t, Field> fields;
-
-    // Records doesn't have anything unique, so I
-    // can't Hash a record. Thus, storing it in
-    // a vector sounds like the best choice.
-    std::vector<Record> records;
+    std::unordered_map<uint32_t, Record> records;
 
     // Current byte offset from the start of data
     // section.

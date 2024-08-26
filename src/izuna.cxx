@@ -8,7 +8,6 @@
 #include <stdexcept>
 #include <string>
 #include <system_error>
-#include <vector>
 
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>

@@ -7,7 +7,6 @@
 #include <mutex>
 #include <string>
 #include <unordered_map>
-#include <vector>
 
 #include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
@@ -29,10 +28,10 @@ std::string Index::Export(void) const {
                 "\n";
 
     const uint32_t __IZUNA_RECORD__ = Hash("__IZUNA_RECORD__");
-    for (size_t i=0; i<records.size(); i++)
+    for (auto record: records)
         desc += std::to_string(__IZUNA_RECORD__) + "\x1F" +
-                std::to_string(i) + "\x1F" +
-                std::to_string(records.at(i).GetOffset()) +
+                std::to_string(record.second.GetId()) + "\x1F" +
+                std::to_string(record.second.GetOffset()) +
                 "\n";
 
     return desc;
@@ -80,7 +79,7 @@ int Index::Import(const std::string &arg) {
         Record record{};
         record.SetId(std::stol(tokenName));
         record.SetOffset(_offset);
-        records.push_back(record);
+        records[Hash(record.Export())] = record;
     }
 
     tokens.clear();
@@ -111,17 +110,17 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
     size_t len = 0;
 
     for (auto &record: records) {
-        fseek(file, skip + record.GetOffset(), SEEK_SET);
-        printf("Parsing record %ld.\n", record.GetId());
+        fseek(file, skip + record.second.GetOffset(), SEEK_SET);
+        printf("Parsing record %ld.\n", record.second.GetId());
         getline(&line, &len, file);
-        size_t count = record.Import(line);
+        size_t count = record.second.Import(line);
         for (size_t i=0; i<count; i++) {
             getline(&line, &len, file);
             line[strlen(line)-1] = '\0';
             size_t id = 0;
             Data data = ParseData(line, &id);
             const Field &field = fields.at(id);
-            record.AddField(field, data);
+            record.second.AddField(field, data);
         }
     }
 
@@ -144,7 +143,9 @@ void Index::AddRecord(Record record) {
 
     record.SetId(records.size());
 
-    records.push_back(record);
+    // TODO: hash ID based on primary key instead of
+    // doing like this (very inefficient).
+    records[Hash(record.Export())] = record;
 }
 
 void Index::CalcOffset(void) {
@@ -159,23 +160,27 @@ void Index::CalcOffset(void) {
     }
 
     for (auto &record: records) {
-        record.SetOffset(offset);
+        record.second.SetOffset(offset);
 
-        offset += record.Export().length();
+        offset += record.second.Export().length();
     }
 }
 
 size_t Index::RemoveRecords(const FilterOpt &filter) {
     std::lock_guard<std::mutex> lock(index);
 
-    size_t size = records.size();
+    size_t removed = 0;
 
-    std::erase_if(
-        records,
-        filter.GetFilterFn()
-    );
+    auto begin = records.begin();
+    auto end = records.end();
+    for (; begin != end;) {
+        if (filter.Qualified(begin->second))
+            begin = records.erase(begin);
+        else
+            begin++;
+    }
 
-    return size - records.size();
+    return removed;
 }
 
 const Field &Index::GetField(size_t id) const {
@@ -187,7 +192,8 @@ const std::unordered_map<uint32_t, Field>
     return fields;
 }
 
-const std::vector<Record> &Index::GetRecords(void) const {
+const std::unordered_map<uint32_t, Record>
+&Index::GetRecords(void) const {
     return records;
 }
 

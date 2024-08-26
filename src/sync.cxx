@@ -29,7 +29,7 @@ SyncErr Izuna::SyncWrite(void) {
     // Record::Export() appends a newline character, we don't need
     // to print a newline here.
     for (auto record: index.GetRecords())
-        fprintf(buffer, "%s", record.Export().c_str());
+        fprintf(buffer, "%s", record.second.Export().c_str());
 
     return SyncErr::Ok;
 }
