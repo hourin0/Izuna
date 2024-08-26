@@ -9,6 +9,7 @@ needing to read the Index section first.
 - Written in C++, providing a native API to seamlessly integrate with applications.
 - Lambda-based querying: say goodbyte to SQL `WHERE` statements. Izuna provides
 `izuna::FilterOpt` for intuitive and more powerful filtering of records.
+- Thread safety.
 
 ## Examples
 Below is a program to add songs to an Izuna table, then print songs written before 2000:
@@ -106,4 +107,4 @@ cmake -Bbuild ./ && cmake --build build/
 
 ## Planned features
 - A C wrapper.
-- Option lazy evaluation to optimize performance by loading data only when needed.
+- Optional lazy evaluation to optimize performance by loading data only when needed.
