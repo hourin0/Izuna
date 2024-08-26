@@ -23,6 +23,10 @@ public:
         return filter(record);
     }
 
+    const std::function<bool(const Record&)> GetFilterFn(void) const {
+        return filter;
+    }
+
 private:
     std::function<bool(const Record&)> filter;
 };
