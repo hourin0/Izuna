@@ -165,6 +165,19 @@ void Index::CalcOffset(void) {
     }
 }
 
+size_t Index::RemoveRecords(const FilterOpt &filter) {
+    std::lock_guard<std::mutex> lock(index);
+
+    size_t size = records.size();
+
+    std::erase_if(
+        records,
+        filter.GetFilterFn()
+    );
+
+    return size - records.size();
+}
+
 const Field &Index::GetField(size_t id) const {
     return fields.at(id);
 }
