@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include <mutex>
 #include <unordered_map>
 #include <vector>
 
@@ -61,6 +62,9 @@ public:
     Data ParseData(const std::string&, size_t *id) const;
 
 private:
+    // TODO: write a test to see if this works.
+    std::mutex index;
+
     // Hash map for fields. First key is the ID,
     // second one is the Field data.
     // TODO: figure out if Descriptor::id is

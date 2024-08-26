@@ -4,6 +4,7 @@
 #include <cstring>
 #include <cstdlib>
 
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -38,6 +39,8 @@ std::string Index::Export(void) const {
 }
 
 int Index::Import(const std::string &arg) {
+    std::lock_guard<std::mutex> lock(index);
+
     std::vector<std::string> tokens;
     tokens.reserve(3);
 
@@ -86,6 +89,8 @@ int Index::Import(const std::string &arg) {
 }
 
 void Index::RequestParseFields(FILE *file, size_t skip) {
+    std::lock_guard<std::mutex> lock(index);
+
     char *line;
     size_t len = 0;
 
@@ -100,6 +105,8 @@ void Index::RequestParseFields(FILE *file, size_t skip) {
 }
 
 void Index::RequestParseRecords(FILE *file, size_t skip) {
+    std::lock_guard<std::mutex> lock(index);
+
     char *line;
     size_t len = 0;
 
@@ -123,6 +130,8 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
 }
 
 FieldErr Index::AddField(Field field) {
+    std::lock_guard<std::mutex> lock(index);
+
     if (fields.find(field.GetId()) != fields.end())
         return FieldErr::Duplicate;
 
@@ -131,12 +140,16 @@ FieldErr Index::AddField(Field field) {
 }
 
 void Index::AddRecord(Record record) {
+    std::lock_guard<std::mutex> lock(index);
+
     record.SetId(records.size());
 
     records.push_back(record);
 }
 
 void Index::CalcOffset(void) {
+    std::lock_guard<std::mutex> lock(index);
+
     offset = 0;
 
     for (auto &field: fields) {
@@ -211,5 +224,6 @@ Data Index::ParseData(const std::string &arg, size_t *id) const {
 
     return data;
 }
+
 }
 
