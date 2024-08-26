@@ -22,6 +22,8 @@ public:
 
     // Returns file pointer, opened in write mode.
     // Also creates a lock file.
+    // If a lock file is present, and PID does not match,
+    // nullptr is returned.
     FILE *Write(void);
 
     void Flush(void);

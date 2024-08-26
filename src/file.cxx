@@ -50,10 +50,8 @@ FILE *File::Read(void) {
 }
 
 FILE *File::Write(void) {
-    // TODO: should Write() be blocked if lock exists, or
-    // should it throw?
     if (LockExistsPid())
-        throw std::runtime_error("File is currently locked.\n");
+        return nullptr;
 
     if (currentMode != 1) {
         Close();

@@ -10,7 +10,6 @@
 #include <sys/wait.h>
 #endif
 
-#include <stdexcept>
 #include <thread>
 
 using namespace std::chrono_literals;
@@ -32,29 +31,33 @@ int main(void) {
         FILE *otherBuffer = file.Write();
         fprintf(otherBuffer, "mutsuki\n");
 
+        file.Flush();
+
         // Sleep longer than the parent thread to make
         // sure file is still locked.
-        std::this_thread::sleep_for(600ms);
+        std::this_thread::sleep_for(800ms);
         printf("Unlocking file.\n");
         return 0;
     }
 
     std::this_thread::sleep_for(200ms);
 
-    // We expect the File::Write() to throw an exception because
-    // the child process is still locking it, so the program
-    // returns 0 if an exception is thrown, and 1 otherwise.
-    try {
-        FILE *buffer = file.Write();
-        return 1;
-    }
-    catch (std::runtime_error) {
-        fprintf(stderr, "File is locked by process %d.\n", child);
-        printf("Waiting for child to exit.\n");
+    printf("Attempting to read file.\n");
+    FILE *read = file.Read();
+    char buffer[255];
+    fgets(buffer, 255, read);
+    printf("Got: %s\n", buffer);
+
+    printf("Attempting to write file.\n");
+    FILE *write = file.Write();
+    if (write == nullptr) {
+        printf("File is locked by child process (ID %d).\n", child);
         wait(NULL);
         return 0;
     }
 
-    return 0;
+    printf("File locking isn't working.\n");
+    wait(NULL);
+    return 1;
 }
 
