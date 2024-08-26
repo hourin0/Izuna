@@ -10,6 +10,7 @@
 #include <izuna/descriptor.hpp>
 #include <izuna/enums.hpp>
 #include <izuna/field.hpp>
+#include <izuna/filter.hpp>
 #include <izuna/record.hpp>
 
 namespace izuna {
@@ -39,6 +40,10 @@ public:
     // Get records vector. Immutable and mutable variations.
     const std::vector<Record> &GetRecords(void) const;
     std::vector<Record> &GetRecordsMut(void);
+
+    // Removes records matching the filter. Returns number
+    // of records removed.
+    size_t RemoveRecords(const FilterOpt&);
 
     // Because fields are stored in a std::unordered_map,
     // their order is not guaranteed, which means offset

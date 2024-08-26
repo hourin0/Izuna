@@ -1,6 +1,7 @@
 #include <izuna/izuna.hpp>
 
 #include <cerrno>
+#include <cstddef>
 #include <cstring>
 #include <unistd.h>
 
@@ -66,6 +67,10 @@ int Izuna::Init(void) {
 
     file.Read();
     return 0;
+}
+
+size_t Izuna::Remove(const FilterOpt &filter) {
+    return index.RemoveRecords(filter);
 }
 
 FieldErr Izuna::AddField(Field field, bool isPrimary) {
