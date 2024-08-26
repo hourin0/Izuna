@@ -6,10 +6,10 @@
 
 namespace izuna {
 
-void Izuna::Remove(const FilterOpt &filter) {
+size_t Izuna::Remove(const FilterOpt &filter) {
     auto &records = index.GetRecordsMut();
 
-    std::erase_if(
+    return std::erase_if(
         records,
         filter.GetFilterFn()
     );
