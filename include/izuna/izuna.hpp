@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <cstdio>
 
-#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -83,6 +82,9 @@ public:
         const Field&,
         const FilterOpt& = FilterOpt()
     ) const;
+
+    // Removes all records which qualifies the filter.
+    void Remove(const FilterOpt& = FilterOpt());
 
     // Parse data from string, also sets ID in the id argument.
     Data ParseData(const std::string&, size_t *id) const;
