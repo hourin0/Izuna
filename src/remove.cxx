@@ -9,10 +9,14 @@ namespace izuna {
 size_t Izuna::Remove(const FilterOpt &filter) {
     auto &records = index.GetRecordsMut();
 
-    return std::erase_if(
+    size_t size = records.size();
+
+    std::erase_if(
         records,
         filter.GetFilterFn()
     );
+
+    return size - records.size();
 }
 
 }
