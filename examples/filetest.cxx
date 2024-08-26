@@ -35,7 +35,7 @@ int main(void) {
         // Sleep longer than the parent thread to make
         // sure file is still locked.
         std::this_thread::sleep_for(600ms);
-	printf("Unlocking file.\n");
+        printf("Unlocking file.\n");
         return 0;
     }
 
@@ -50,8 +50,8 @@ int main(void) {
     }
     catch (std::runtime_error) {
         fprintf(stderr, "File is locked by process %d.\n", child);
-	printf("Waiting for child to exit.\n");
-	wait(&child);
+        printf("Waiting for child to exit.\n");
+        wait(NULL);
         return 0;
     }
 
