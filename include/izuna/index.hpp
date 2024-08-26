@@ -5,7 +5,7 @@
 #include <cstdint>
 
 #include <mutex>
-#include <unordered_map>
+#include <map>
 
 #include <izuna/descriptor.hpp>
 #include <izuna/enums.hpp>
@@ -44,7 +44,7 @@ public:
     const std::unordered_map<uint32_t, Field> &GetFields(void) const;
 
     // Get records vector.
-    const std::unordered_map<uint32_t, Record> &GetRecords(void) const;
+    const std::map<uint32_t, Record> &GetRecords(void) const;
 
     // Removes records matching the filter. Returns number
     // of records removed.
@@ -68,7 +68,15 @@ private:
     // second one is the data.
     // TODO: figure out if Descriptor::id is necessary.
     std::unordered_map<uint32_t, Field> fields;
-    std::unordered_map<uint32_t, Record> records;
+
+    // std::unordered_map is faster than std::map, I know.
+    // However when I use std::unordered_map, the order of
+    // the records is changed every time Sync() is called.
+    // This isn't really a bug, since offset values are
+    // still calculated correctly, thus all the records still
+    // have their appropriate data values, but it's quite
+    // irritating to see records changing place everytime.
+    std::map<uint32_t, Record> records;
 
     // Current byte offset from the start of data
     // section.

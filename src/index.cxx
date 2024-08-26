@@ -6,7 +6,7 @@
 
 #include <mutex>
 #include <string>
-#include <unordered_map>
+#include <map>
 
 #include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
@@ -141,7 +141,8 @@ FieldErr Index::AddField(Field field) {
 void Index::AddRecord(Record record) {
     std::lock_guard<std::mutex> lock(index);
 
-    record.SetId(records.size());
+    record.SetId(Hash(record.Export()));
+    printf("Added record with hash %ld.\n", record.GetId());
 
     // TODO: hash ID based on primary key instead of
     // doing like this (very inefficient).
@@ -192,7 +193,7 @@ const std::unordered_map<uint32_t, Field>
     return fields;
 }
 
-const std::unordered_map<uint32_t, Record>
+const std::map<uint32_t, Record>
 &Index::GetRecords(void) const {
     return records;
 }
