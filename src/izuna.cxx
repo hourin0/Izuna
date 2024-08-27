@@ -25,7 +25,6 @@ Izuna::Izuna(const std::string &name, Mode mode) :
     force(false),
     writing(false),
     mode(mode),
-    primaryKey(Hash("__IZUNA_NOPRIM__")),
     file(GetPath(name)) { }
 
 Izuna::~Izuna(void) {
@@ -45,6 +44,8 @@ int Izuna::Init(void) {
         return error.value();
 
     const std::string &path = file.GetName();
+
+    primaryKey = Hash("__IZUNA_NOPRIM__");
 
     if (access(path.c_str(), R_OK | W_OK) != 0) {
         // Permission denied if error isn't ENOENT (file not exists).
