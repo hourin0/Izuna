@@ -10,13 +10,9 @@ izuna::Field fieldName, fieldArtist, fieldYear;
 int main(void) {
     songs.Init();
 
-    songs.AddField(izuna::Field("name", izuna::Type::String));
-    songs.AddField(izuna::Field("artist", izuna::Type::String));
-    songs.AddField(izuna::Field("year", izuna::Type::Integer));
-
-    fieldName = songs.FindField("name");
-    fieldArtist = songs.FindField("artist");
-    fieldYear = songs.FindField("year");
+    fieldName = songs.AddField(izuna::Field("name", izuna::Type::String));
+    fieldArtist = songs.AddField(izuna::Field("author", izuna::Type::String));
+    fieldYear = songs.AddField(izuna::Field("year", izuna::Type::Integer));
 
     izuna::FilterOpt filter([](const izuna::Record &record){
         const auto &year = record.GetData(fieldYear);
