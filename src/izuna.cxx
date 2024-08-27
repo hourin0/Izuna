@@ -85,6 +85,18 @@ void Izuna::AddRecord(Record record) {
     // TODO: implement a better hash function for this.
     size_t id = Hash(record.Export());
 
+    if (primaryKey == Hash("__IZUNA_NOPRIM__")) {
+        index.AddRecord(record, id);
+        return;
+    }
+
+    if (!record.GetData(index.GetField(primaryKey)).has_value())
+        throw std::invalid_argument(
+            "Record " + std::to_string(id) +
+            " doesn't have value for primary key " +
+            std::to_string(primaryKey) + "."
+        );
+
     index.AddRecord(record, id);
 }
 
