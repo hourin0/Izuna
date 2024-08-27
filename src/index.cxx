@@ -128,14 +128,13 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
         free(line);
 }
 
-FieldErr Index::AddField(Field field) {
+const Field &Index::AddField(Field field) {
     std::lock_guard<std::mutex> lock(index);
 
-    if (fields.find(field.GetId()) != fields.end())
-        return FieldErr::Duplicate;
+    if (fields.find(field.GetId()) == fields.end())
+        fields[field.GetId()] = field;
 
-    fields[field.GetId()] = field;
-    return FieldErr::Ok;
+    return fields.at(field.GetId());
 }
 
 void Index::AddRecord(Record record) {

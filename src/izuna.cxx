@@ -72,9 +72,11 @@ size_t Izuna::Remove(const FilterOpt &filter) {
     return index.RemoveRecords(filter);
 }
 
-FieldErr Izuna::AddField(Field field, bool isPrimary) {
+const Field &Izuna::AddField(Field field, bool isPrimary) {
     if (isPrimary && primaryKey != Hash("__IZUNA_NOPRIM__"))
-        return FieldErr::PrimaryDuplicate;
+        throw std::invalid_argument(
+            "Table already have a primary key"
+        );
 
     return index.AddField(field);
 }

@@ -55,7 +55,7 @@ public:
     std::string MakeHeader(void);
 
     // Wrappers for Index.
-    FieldErr AddField(Field, bool isPrimary=false);
+    const Field &AddField(Field, bool isPrimary=false);
     void AddRecord(Record);
 
     // Throws std::out_of_range if field doesn't exist. Since

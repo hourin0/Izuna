@@ -19,7 +19,7 @@ class Index : Descriptor {
 public:
     Index(void);
 
-    FieldErr AddField(Field);
+    const Field &AddField(Field);
 
     // Records should always be valid. All the
     // checkings should be done when creating the
