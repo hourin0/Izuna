@@ -23,25 +23,9 @@ int main(void) {
 
     bool tableCreated = false;
 
-    if (playlist->AddField(izuna::Field("name", Type::String)) ==
-        FieldErr::Duplicate) {
-        // If there's a duplicate field, we know for sure that the table is
-        // created.
-        tableCreated = true;
-        printf("Field `name` already in record, not added.\n");
-    }
-
-    if (playlist->AddField(izuna::Field("author", Type::String)) ==
-        FieldErr::Duplicate)
-        printf("Field `author` already in record, not added.\n");
-
-    if (playlist->AddField(izuna::Field("year", Type::Integer)) ==
-        FieldErr::Duplicate)
-        printf("Field `year` already in record, not added.\n");
-
-    fieldName = playlist->FindField("name");
-    fieldAuthor = playlist->FindField("author");
-    fieldYear = playlist->FindField("year");
+    fieldName = playlist->AddField(izuna::Field("name", Type::String));
+    fieldAuthor = playlist->AddField(izuna::Field("author", Type::String));
+    fieldYear = playlist->AddField(izuna::Field("year", Type::Integer));
 
     // Adding records only if table is not created.
     if (!tableCreated) {
