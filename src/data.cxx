@@ -9,7 +9,7 @@ namespace izuna {
 
 Data::operator int(void) const {
     if (type == Type::Float)
-        return (int)std::get<float>(data);
+        return (int)std::get<double>(data);
 
     return std::get<int>(data);
 }
@@ -18,7 +18,14 @@ Data::operator float(void) const {
     if (type == Type::Integer)
         return (float)std::get<int>(data);
 
-    return std::get<float>(data);
+    return std::get<double>(data);
+}
+
+Data::operator double(void) const {
+    if (type == Type::Integer)
+        return (double)std::get<int>(data);
+
+    return std::get<double>(data);
 }
 
 Data::operator const std::string&(void) const {
@@ -38,8 +45,9 @@ bool Data::operator <(const Data &that) const {
             return (int)*this < (int)that;
             break;
 
-        case Type::Float:
-            return (float)*this < (float)that;
+        // Also Type::Float and Type::Double.
+        case Type::Real:
+            return (double)*this < (double)that;
             break;
 
         case Type::String:
@@ -54,11 +62,11 @@ bool Data::operator <(const Data &that) const {
 
 Data::Data(int arg) : data(arg), type(Type::Integer) { }
 
-Data::Data(float arg) : data(arg), type(Type::Float) { }
+Data::Data(float arg) : data(arg), type(Type::Real) { }
+
+Data::Data(double arg) : data(arg), type(Type::Real) { }
 
 Data::Data(const std::string &arg) : data(arg), type(Type::String) { }
-
-Data::Data(double arg) : data((float)arg), type(Type::Float) { }
 
 Type Data::GetType(void) const {
     return type;
@@ -72,8 +80,8 @@ std::string Data::ToString(void) const {
             str = std::to_string((int)*this);
             break;
 
-        case Type::Float:
-            str = std::to_string((float)*this);
+        case Type::Real:
+            str = std::to_string((double)*this);
             break;
 
         case Type::String:

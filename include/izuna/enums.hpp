@@ -41,7 +41,11 @@ enum class SyncErr : uint8_t {
 enum class Type : uint8_t {
     None,
     String,
-    Float,
+
+    Real,
+    Double = Real,
+    Float = Real,
+
     Integer
 };
 std::string ToString(Type);

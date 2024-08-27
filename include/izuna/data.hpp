@@ -15,6 +15,7 @@ public:
     // return a default value?
     operator int(void) const;
     operator float(void) const;
+    operator double(void) const;
     operator const std::string&(void) const;
 
     bool operator <(const Data&) const;
@@ -33,7 +34,11 @@ public:
 private:
     // TODO: is there a way to do this without using too much
     // STL and templates. They slow down the compiling process.
-    typedef std::variant<int, float, std::string> Variant;
+    typedef std::variant<
+        int,
+        double,
+        std::string
+    > Variant;
 
     Variant data;
     Type type;
