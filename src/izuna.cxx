@@ -78,11 +78,14 @@ const Field &Izuna::AddField(Field field, bool isPrimary) {
             "Table already have a primary key"
         );
 
-    return index.AddField(field);
+    return index.AddField(field, field.GetId());
 }
 
 void Izuna::AddRecord(Record record) {
-    index.AddRecord(record);
+    // TODO: implement a better hash function for this.
+    size_t id = Hash(record.Export());
+
+    index.AddRecord(record, id);
 }
 
 void Izuna::ForceWrite(void) {

@@ -128,24 +128,22 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
         free(line);
 }
 
-const Field &Index::AddField(Field field) {
+const Field &Index::AddField(Field field, size_t id) {
     std::lock_guard<std::mutex> lock(index);
 
     if (fields.find(field.GetId()) == fields.end())
-        fields[field.GetId()] = field;
+        fields[id] = field;
 
-    return fields.at(field.GetId());
+    return fields.at(id);
 }
 
-void Index::AddRecord(Record record) {
+void Index::AddRecord(Record record, size_t id) {
     std::lock_guard<std::mutex> lock(index);
 
-    record.SetId(Hash(record.Export()));
+    record.SetId(id);
     printf("Added record with hash %ld.\n", record.GetId());
 
-    // TODO: hash ID based on primary key instead of
-    // doing like this (very inefficient).
-    records[Hash(record.Export())] = record;
+    records[id] = record;
 }
 
 void Index::CalcOffset(void) {

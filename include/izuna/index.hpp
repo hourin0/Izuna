@@ -19,12 +19,12 @@ class Index : Descriptor {
 public:
     Index(void);
 
-    const Field &AddField(Field);
+    const Field &AddField(Field, size_t id);
 
     // Records should always be valid. All the
     // checkings should be done when creating the
     // Record.
-    void AddRecord(Record);
+    void AddRecord(Record, size_t id);
 
     std::string Export(void) const override;
 
