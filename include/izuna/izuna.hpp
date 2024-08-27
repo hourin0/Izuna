@@ -54,8 +54,18 @@ public:
     // Writes the header section to a string. See SPECS.md.
     std::string MakeHeader(void);
 
-    // Wrappers for Index.
+    // Add a field and returns const reference to that field.
+    // If there's another field with the same ID, it will be overwritten
+    // by the new one.
+    // This function throws std::invalid_argument if you are trying
+    // to add a second primary key.
     const Field &AddField(Field, bool isPrimary=false);
+
+    // Adds a record. If there's already an identical record
+    // (hash value returns the same), it will be overwritten.
+    // This function throws std::invalid_argument if the Record
+    // you're trying to add doesn't contain a primary key and
+    // there's already a primary key in the Izuna instance.
     void AddRecord(Record);
 
     // Throws std::out_of_range if field doesn't exist. Since

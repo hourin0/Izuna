@@ -19,6 +19,9 @@ class Index : Descriptor {
 public:
     Index(void);
 
+    // Duplicate fields are overwritten (if you add a Field,
+    // and the field hash map happens to contain a Field of that ID,
+    // it will be overwritten by the new one).
     const Field &AddField(Field, size_t id);
 
     // Records should always be valid. All the
