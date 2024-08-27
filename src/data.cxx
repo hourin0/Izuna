@@ -28,6 +28,10 @@ Data::operator double(void) const {
     return std::get<double>(data);
 }
 
+Data::operator bool(void) const {
+    return std::get<bool>(data);
+}
+
 Data::operator const std::string&(void) const {
     return std::get<std::string>(data);
 }
@@ -66,6 +70,8 @@ Data::Data(float arg) : data(arg), type(Type::Real) { }
 
 Data::Data(double arg) : data(arg), type(Type::Real) { }
 
+Data::Data(bool arg) : data(arg), type(Type::Bool) { }
+
 Data::Data(const std::string &arg) : data(arg), type(Type::String) { }
 
 Type Data::GetType(void) const {
@@ -76,6 +82,9 @@ std::string Data::ToString(void) const {
     std::string str{};
 
     switch (type) {
+        case Type::None:
+            break;
+
         case Type::Integer:
             str = std::to_string((int)*this);
             break;
@@ -88,7 +97,11 @@ std::string Data::ToString(void) const {
             str = (const std::string&)*this;
             break;
 
-        default:
+        case Type::Bool:
+            if ((bool)*this)
+                str = "True";
+            else
+                str = "False";
             break;
     }
 

@@ -46,6 +46,8 @@ enum class Type : uint8_t {
     Double = Real,
     Float = Real,
 
+    Bool,
+
     Integer
 };
 std::string ToString(Type);

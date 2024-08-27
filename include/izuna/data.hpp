@@ -16,6 +16,7 @@ public:
     operator int(void) const;
     operator float(void) const;
     operator double(void) const;
+    operator bool(void) const;
     operator const std::string&(void) const;
 
     bool operator <(const Data&) const;
@@ -23,6 +24,7 @@ public:
     Data(int);
     Data(float);
     Data(double);
+    Data(bool);
     Data(const std::string&);
 
     Data(void) = default;
@@ -37,6 +39,7 @@ private:
     typedef std::variant<
         int,
         double,
+        bool,
         std::string
     > Variant;
 
