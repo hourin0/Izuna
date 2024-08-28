@@ -96,6 +96,9 @@ public:
     // Removes all records which qualifies the filter.
     size_t Remove(const FilterOpt& = FilterOpt());
 
+    // Replace data of records matching the filter with newData.
+    void Update(const Field&, Data, const FilterOpt& = FilterOpt());
+
 private:
     // Returns path to database file, considering mode.
     std::string GetPath(const std::string &name) const;

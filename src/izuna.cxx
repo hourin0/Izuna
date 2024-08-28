@@ -73,6 +73,10 @@ size_t Izuna::Remove(const FilterOpt &filter) {
     return index.RemoveRecords(filter);
 }
 
+void Izuna::Update(const Field &f, Data d, const FilterOpt &filter) {
+    return index.UpdateRecords(f, d, filter);
+}
+
 const Field &Izuna::AddField(Field field, bool isPrimary) {
     if (isPrimary && primaryKey != Hash("__IZUNA_NOPRIM__"))
         throw std::invalid_argument(
