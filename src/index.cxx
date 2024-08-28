@@ -96,7 +96,8 @@ void Index::RequestParseFields(FILE *file, size_t skip) {
 
     for (auto &field: fields) {
         fseek(file, skip + field.second.GetOffset(), SEEK_SET);
-        (void)getline(&line, &len, file);
+        size_t _ = getline(&line, &len, file);
+        (void)_;
         field.second.Import(line);
     }
 
@@ -110,13 +111,15 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
     char *line;
     size_t len = 0;
 
+    size_t _ = 0;
+
     for (auto &record: records) {
         fseek(file, skip + record.second.GetOffset(), SEEK_SET);
         printf("Parsing record %ld.\n", record.second.GetId());
-        (void)getline(&line, &len, file);
+        _ = getline(&line, &len, file);
         size_t count = record.second.Import(line);
         for (size_t i=0; i<count; i++) {
-            (void)getline(&line, &len, file);
+            _ = getline(&line, &len, file);
             line[strlen(line)-1] = '\0';
             size_t id = 0;
             Data data = ParseData(line, &id);
