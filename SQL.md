@@ -83,3 +83,23 @@ Izuna equivalent:
 auto sortedByYear = songs.Sort(year);
 ```
 For sorting in descending order, use `std::reverse`.
+
+## Deleting records
+```SQL
+DELETE FROM songs
+WHERE year < 2000;
+```
+Izuna equivalent:
+```Cpp
+// filter is declared above.
+songs.Delete(filter);
+```
+
+```SQL
+DELETE FROM songs;
+```
+In Izuna:
+```Cpp
+songs.Delete();
+```
+
