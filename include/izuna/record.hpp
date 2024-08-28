@@ -26,6 +26,8 @@ public:
     int Import(const std::string&) override;
 
     // Returns reference to self to chain the functions.
+    // If the Field already exists, it will be overwritten with
+    // new data.
     // These functions throw std::invalid_argument if Field
     // and Data's data types do not match.
     Record &AddField(const Field&, Data);
