@@ -111,7 +111,7 @@ void Izuna::ForceWrite(void) {
 
 const Field &Izuna::FindField(const std::string &name) const {
     uint32_t hash = Hash(name);
-    auto field = index.GetFields().find(Hash(name));
+    const auto &field = index.GetFields().find(Hash(name));
 
     if (field == index.GetFields().end())
         throw std::out_of_range(

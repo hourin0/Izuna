@@ -87,7 +87,7 @@ std::optional<Data> Record::GetData(const Field &field) const {
     if (data.empty())
         return std::nullopt;
 
-    auto d = data.find(field.GetId());
+    const auto &d = data.find(field.GetId());
 
     if (d == data.end())
         return std::nullopt;
