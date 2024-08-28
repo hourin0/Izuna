@@ -103,3 +103,15 @@ In Izuna:
 songs.Delete();
 ```
 
+## Updating records
+```SQL
+UPDATE songs
+SET name = 'Hello World'
+WHERE year < 2000
+```
+Izuna equivalent:
+```Cpp
+// name and filter is declared above.
+songs.Update(name, std::string("Hello World"), filter);
+```
+
