@@ -10,6 +10,7 @@
 
 #include <izuna/enums.hpp>
 #include <izuna/izuna.hpp>
+#include <izuna/filter.hpp>
 #include <izuna/record.hpp>
 
 namespace izuna {
@@ -179,6 +180,16 @@ size_t Index::RemoveRecords(const FilterOpt &filter) {
     }
 
     return removed;
+}
+
+void Index::UpdateRecords(const Field &f, Data d, const FilterOpt &filter) {
+    std::lock_guard<std::mutex> lock(index);
+
+    for (auto &pair: records) {
+        Record &record = pair.second;
+        if (filter.Qualified(record))
+            record.AddField(f, d);
+    }
 }
 
 const Field &Index::GetField(size_t id) const {

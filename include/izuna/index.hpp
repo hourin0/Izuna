@@ -53,6 +53,9 @@ public:
     // of records removed.
     size_t RemoveRecords(const FilterOpt&);
 
+    // Replace data of fields of records matching the filter with newData.
+    void UpdateRecords(const Field &target, Data newData, const FilterOpt&);
+
     // Because fields are stored in a std::unordered_map,
     // their order is not guaranteed, which means offset
     // values calculated when adding fields may be incorrect.
