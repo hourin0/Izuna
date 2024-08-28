@@ -3,6 +3,9 @@ Izuna is a lightweight and flexible database manager library written in C++. Des
 people who want a lightweight database manager without any external programs or libraries.
 Izuna offers a native C++ API, making it easy to integrate into your projects.
 
+Izuna **IS NOT** SQL, or a C++ library/interface of any existing DBMS, but an
+entirely different database manager written from scratch.
+
 ## Features
 - Custom file format: Izuna uses a custom file format to minimize read/write by only
 needing to read the Index section first.
