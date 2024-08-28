@@ -27,9 +27,9 @@ std::string Record::Export(void) const {
             std::to_string(GetId()) + "\x1F" +
             std::to_string(data.size()) + '\n';
 
-    for (const auto &attribute: data)
-        desc += std::to_string(attribute.first) + "\x1F" +
-                attribute.second.ToString() + '\n';
+    for (const auto &[id, value]: data)
+        desc += std::to_string(id) + "\x1F" +
+                value.ToString() + '\n';
 
     return desc;
 }
@@ -78,8 +78,8 @@ Record &Record::AddField(const Field &f, Data d) {
 Record &Record::AddFields(
     const std::vector<std::pair<const Field&, Data>> &dataPairs
 ) {
-    for (const auto &dataPair: dataPairs)
-        AddField(dataPair.first, dataPair.second);
+    for (const auto &[id, value]: dataPairs)
+        AddField(id, value);
     return *this;
 }
 

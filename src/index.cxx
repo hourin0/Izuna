@@ -94,11 +94,11 @@ void Index::RequestParseFields(FILE *file, size_t skip) {
     char *line;
     size_t len = 0;
 
-    for (auto &field: fields) {
-        fseek(file, skip + field.second.GetOffset(), SEEK_SET);
+    for (auto &[id, field]: fields) {
+        fseek(file, skip + field.GetOffset(), SEEK_SET);
         size_t _ = getline(&line, &len, file);
         (void)_;
-        field.second.Import(line);
+        field.Import(line);
     }
 
     if (line)
@@ -111,20 +111,23 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
     char *line;
     size_t len = 0;
 
+    // Building with Arch's makepkg throws unused return value errors.
     size_t _ = 0;
 
-    for (auto &record: records) {
-        fseek(file, skip + record.second.GetOffset(), SEEK_SET);
-        printf("Parsing record %ld.\n", record.second.GetId());
+    for (auto &[id, record]: records) {
+        fseek(file, skip + record.GetOffset(), SEEK_SET);
+        printf("Parsing record %ld.\n", record.GetId());
+
         _ = getline(&line, &len, file);
-        size_t count = record.second.Import(line);
+        size_t count = record.Import(line);
         for (size_t i=0; i<count; i++) {
             _ = getline(&line, &len, file);
+
             line[strlen(line)-1] = '\0';
             size_t id = 0;
             Data data = ParseData(line, &id);
             const Field &field = fields.at(id);
-            record.second.AddField(field, data);
+            record.AddField(field, data);
         }
     }
 

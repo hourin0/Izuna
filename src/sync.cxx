@@ -23,13 +23,13 @@ SyncErr Izuna::SyncWrite(void) {
     fprintf(buffer, "%s", index.Export().c_str());
 
     fprintf(buffer, "[IZUNA:DATA]\n");
-    for (auto field: index.GetFields())
-        fprintf(buffer, "%s\n", field.second.Export().c_str());
+    for (auto [id, field]: index.GetFields())
+        fprintf(buffer, "%s\n", field.Export().c_str());
 
     // Record::Export() appends a newline character, we don't need
     // to print a newline here.
-    for (auto record: index.GetRecords())
-        fprintf(buffer, "%s", record.second.Export().c_str());
+    for (auto [id, record]: index.GetRecords())
+        fprintf(buffer, "%s", record.Export().c_str());
 
     return SyncErr::Ok;
 }
