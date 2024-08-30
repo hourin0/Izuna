@@ -22,17 +22,17 @@ Index::Index(void) {
 std::string Index::Export(void) const {
     std::string desc{};
 
-    for (auto field: fields)
-        desc += std::to_string(field.first) + "\x1F" +
-                field.second.GetName() + "\x1F" +
-                std::to_string(field.second.GetOffset()) +
+    for (const auto &[id, field]: fields)
+        desc += std::to_string(id) + "\x1F" +
+                field.GetName() + "\x1F" +
+                std::to_string(field.GetOffset()) +
                 "\n";
 
     const uint32_t __IZUNA_RECORD__ = Hash("__IZUNA_RECORD__");
-    for (auto record: records)
+    for (const auto &[id, record]: records)
         desc += std::to_string(__IZUNA_RECORD__) + "\x1F" +
-                std::to_string(record.second.GetId()) + "\x1F" +
-                std::to_string(record.second.GetOffset()) +
+                std::to_string(record.GetId()) + "\x1F" +
+                std::to_string(record.GetOffset()) +
                 "\n";
 
     return desc;
