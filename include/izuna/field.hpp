@@ -16,10 +16,15 @@ public:
     Type GetType(void) const;
     void SetType(Type);
 
+    const std::string &GetName(void) const;
+
     std::string Export(void) const override;
     int Import(const std::string&) override;
 
 private:
+    // Field name isn't really important, it's only
+    // for the hash value, and to make debugging easier.
+    std::string name;
     Type type;
 };
 

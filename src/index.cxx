@@ -24,7 +24,7 @@ std::string Index::Export(void) const {
 
     for (auto field: fields)
         desc += std::to_string(field.first) + "\x1F" +
-                "unnamed field" + "\x1F" +
+                field.second.GetName() + "\x1F" +
                 std::to_string(field.second.GetOffset()) +
                 "\n";
 

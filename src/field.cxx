@@ -11,6 +11,7 @@
 namespace izuna {
 
 Field::Field(const std::string &name, Type type) :
+    name(name),
     type(type) {
 
     SetId(Hash(name));
@@ -66,6 +67,10 @@ Type Field::GetType(void) const {
 
 void Field::SetType(Type type) {
     this->type = type;
+}
+
+const std::string &Field::GetName(void) const {
+    return this->name;
 }
 
 }
