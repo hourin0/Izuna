@@ -66,9 +66,9 @@ Record &Record::AddField(const Field &f, Data d) {
     if (d.GetType() != f.GetType())
         throw std::invalid_argument(
             "Field " + std::to_string(f.GetId()) + " requires " +
-            ToString(f.GetType()) + ", got " +
+            Type::ToString(f.GetType()) + ", got " +
             d.ToString() + " (" +
-            ToString(d.GetType()) + ")."
+            Type::ToString(d.GetType()) + ")."
         );
 
     else data[f.GetId()] = d;

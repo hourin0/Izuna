@@ -81,7 +81,7 @@ Type Data::GetType(void) const {
 std::string Data::ToString(void) const {
     std::string str{};
 
-    switch (type) {
+    switch (type.type) {
         case Type::None:
             break;
 

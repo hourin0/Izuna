@@ -38,19 +38,30 @@ enum class SyncErr : uint8_t {
 };
 
 // Data type for fields.
-enum class Type : uint8_t {
-    None,
-    String,
+struct Type {
+    enum Enum : uint8_t {
+        None,
+        String,
 
-    Real,
-    Double = Real,
-    Float = Real,
+        Real,
+        Double = Real,
+        Float = Real,
 
-    Bool,
+        Bool,
 
-    Integer
+        Integer
+    };
+
+    Enum type;
+
+    operator int(void) const { return type; }
+
+    Type(Type::Enum type) : type(type) { }
+    Type() = default;
+
+    static std::string ToString(uint8_t);
+    static uint8_t FromString(const std::string&);
 };
-std::string ToString(Type);
 
 enum class FieldErr : uint8_t {
     Ok = 0,

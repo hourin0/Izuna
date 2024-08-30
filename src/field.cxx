@@ -20,7 +20,7 @@ Field::Field(const std::string &name, Type type) :
 std::string Field::Export(void) const {
     std::string desc{};
 
-    desc += ToString(GetType()) + "\x1F";
+    desc += Type::ToString(GetType()) + "\x1F";
     desc += std::to_string(GetId());
 
     return desc;
