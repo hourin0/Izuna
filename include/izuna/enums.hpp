@@ -52,7 +52,7 @@ struct Type {
         Integer
     };
 
-    Enum type;
+    Type::Enum type;
 
     operator int(void) const { return type; }
 
@@ -60,7 +60,7 @@ struct Type {
     Type() = default;
 
     static std::string ToString(uint8_t);
-    static uint8_t FromString(const std::string&);
+    static Type::Enum FromString(const std::string&);
 };
 
 enum class FieldErr : uint8_t {

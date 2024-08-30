@@ -42,17 +42,7 @@ int Field::Import(const std::string &arg) {
     const std::string &tokenType = tokens[0];
     const std::string &tokenId = tokens[1];
 
-    if (tokenType == "Integer")
-        type = Type::Integer;
-
-    else if (tokenType == "Float")
-        type = Type::Float;
-
-    else if (tokenType == "String")
-        type = Type::String;
-
-    else
-        return 1;
+    type = Type::FromString(tokenType);
 
     SetId(std::stol(tokenId));
 
