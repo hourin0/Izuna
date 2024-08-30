@@ -114,7 +114,10 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
 
     for (auto &[id, record]: records) {
         fseek(file, skip + record.GetOffset(), SEEK_SET);
+
+#ifndef NDEBUG
         printf("Parsing record %ld.\n", record.GetId());
+#endif
 
         _ = getline(&line, &len, file);
         size_t count = record.Import(line);
@@ -146,7 +149,13 @@ void Index::AddRecord(Record record, size_t id) {
     std::lock_guard<std::mutex> lock(index);
 
     record.SetId(id);
-    printf("Added record with hash %ld.\n", record.GetId());
+
+#ifndef NDEBUG
+    if (records.find(id) != records.end())
+        printf("Overwriting record %ld.\n", record.GetId());
+    else
+        printf("Added record with hash %ld.\n", record.GetId());
+#endif
 
     records[id] = record;
 }
