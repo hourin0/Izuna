@@ -78,7 +78,7 @@ int Index::Import(const std::string &arg) {
         Record record{};
         record.SetId(std::stol(tokenName));
         record.SetOffset(_offset);
-        records[Hash(record.Export())] = record;
+        records[record.GetId()] = record;
     }
 
     tokens.clear();
