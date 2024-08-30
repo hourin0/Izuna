@@ -1,5 +1,6 @@
 #include <izuna/enums.hpp>
 
+#include <stdexcept>
 #include <string>
 
 namespace izuna {
@@ -21,7 +22,7 @@ Type::Enum Type::FromString(const std::string &str) {
         if (str.compare(DATA_TYPE_STR[i]) == 0)
             return (Type::Enum)i;
 
-    return Type::None;
+    throw std::invalid_argument("Unknown type " + str);
 }
 
 }
