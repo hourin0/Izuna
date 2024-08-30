@@ -67,11 +67,9 @@ int Index::Import(const std::string &arg) {
     if (hashId == Hash("__IZUNA_RECORD__"))
         isRecord = true;
 
-    // The 2nd field of an index string is unused, for a field.
-
     uint32_t _offset = std::stol(tokenOffset);
     if (!isRecord) {
-        fields[hashId] = Field();
+        fields[hashId] = Field(tokenName);
         fields.at(hashId).SetOffset(_offset);
         fields.at(hashId).SetId(hashId);
     }
