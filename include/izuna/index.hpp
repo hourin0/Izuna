@@ -64,7 +64,7 @@ public:
     void CalcOffset(void);
 
     // Parse data from string, also sets ID in the id argument.
-    Data ParseData(const std::string&, size_t *id) const;
+    Data ParseData(const std::string&, size_t &id) const;
 
     // Parse a record, taking into account primary keys.
     // When a primary key is added, the hash of the string value of

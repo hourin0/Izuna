@@ -126,7 +126,7 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
 
             line[strlen(line)-1] = '\0';
             size_t id = 0;
-            Data data = ParseData(line, &id);
+            Data data = ParseData(line, id);
             const Field &field = fields.at(id);
             record.AddField(field, data);
         }
@@ -219,7 +219,7 @@ const std::map<uint32_t, Record>
     return records;
 }
 
-Data Index::ParseData(const std::string &arg, size_t *id) const {
+Data Index::ParseData(const std::string &arg, size_t &id) const {
     std::vector<std::string> tokens{};
 
     char *str = strdup(arg.c_str());
@@ -259,7 +259,7 @@ Data Index::ParseData(const std::string &arg, size_t *id) const {
             break;
     }
 
-    *id = fieldId;
+    id = fieldId;
 
     tokens.clear();
 
