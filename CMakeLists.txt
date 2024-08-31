@@ -72,6 +72,19 @@ if(BUILD_EXAMPLES)
     add_subdirectory(examples/)
 endif()
 
+execute_process(
+    COMMAND sh -c "git rev-parse --short HEAD"
+    OUTPUT_VARIABLE GIT_REVISION
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+
+set_source_files_properties(
+    src/version.cxx
+    PROPERTY
+    COMPILE_FLAGS
+    -DIZUNA_GIT_REV=\\\"${GIT_REVISION}\\\"
+)
+
 install(
     TARGETS Izuna
     LIBRARY DESTINATION lib
