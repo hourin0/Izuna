@@ -28,7 +28,7 @@ std::string Index::Export(void) const {
                 std::to_string(field.GetOffset()) +
                 "\n";
 
-    const uint32_t __IZUNA_RECORD__ = Hash("__IZUNA_RECORD__");
+    const uint32_t __IZUNA_RECORD__ = ::izuna::Hash("__IZUNA_RECORD__");
     for (const auto &[id, record]: records)
         desc += std::to_string(__IZUNA_RECORD__) + "\x1F" +
                 std::to_string(record.GetId()) + "\x1F" +
@@ -64,7 +64,7 @@ int Index::Import(const std::string &arg) {
     const std::string &tokenOffset = tokens[2];
 
     uint32_t hashId = std::stol(tokenId);
-    if (hashId == Hash("__IZUNA_RECORD__"))
+    if (hashId == ::izuna::Hash("__IZUNA_RECORD__"))
         isRecord = true;
 
     uint32_t _offset = std::stol(tokenOffset);
@@ -264,6 +264,16 @@ Data Index::ParseData(const std::string &arg, size_t *id) const {
     tokens.clear();
 
     return data;
+}
+
+uint32_t Index::Hash(const Record &record, size_t primaryKey) const {
+    static const size_t pkDefault = ::izuna::Hash("__IZUNA_NOPRIM__");
+    if (primaryKey != pkDefault) {
+        Data data = record.GetData(fields.at(primaryKey)).value();
+        return ::izuna::Hash(data.ToString());
+    }
+    else
+        return ::izuna::Hash(record.Export());
 }
 
 }

@@ -66,6 +66,13 @@ public:
     // Parse data from string, also sets ID in the id argument.
     Data ParseData(const std::string&, size_t *id) const;
 
+    // Parse a record, taking into account primary keys.
+    // When a primary key is added, the hash of the string value of
+    // the record's primary key field is returned.
+    // Default behavior when primary key is not added is hashing
+    // the exported string of the record.
+    uint32_t Hash(const Record&, size_t primaryKey) const;
+
 private:
     // TODO: write a test to see if this works.
     std::mutex index;
