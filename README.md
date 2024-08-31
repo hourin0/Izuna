@@ -100,9 +100,13 @@ cmake -Bbuild ./ && cmake --build build/
 ```
 
 ## CMake options
-- `ENABLE_LTO`: set this to `ON` to enable LTO (link-time optimization) for Izuna.
-- `ENABLE_ASAN`: set this to `ON` to enable AddressSanatizer for detecting memory errors.
+- `ENABLE_LTO`: set this to `ON` to enable LTO (link-time optimization) for
+  Izuna.
+- `ENABLE_ASAN`: set this to `ON` to enable AddressSanatizer for detecting
+  memory errors.
 - `BUILD_EXAMPLES`: set this to `ON` build example programs included.
+- `STANDARD_COMPLIANT`: set this to `OFF` to disable non-standard compliant
+  optimization flags such as `-Ofast` and `-march=native`
 
 ## Planned features
 - A C wrapper.

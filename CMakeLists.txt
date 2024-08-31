@@ -3,6 +3,21 @@ cmake_minimum_required(VERSION 3.9)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 set(CMAKE_CXX_STANDARD 20)
 
+# O1 is actually good for debugging. The code is still fast,
+# while still being kept intact, and the generated Assembly looks
+# nicer than O0 or Og.
+set(CMAKE_CXX_FLAGS_DEBUG "-O1 -g")
+
+if(NOT DEFINED STANDARD_COMPLIANT)
+    set(STANDARD_COMPLIANT CACHED On)
+endif()
+
+if(STANDARD_COMPLIANT)
+    set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
+else()
+    set(CMAKE_CXX_FLAGS_RELEASE "-Ofast -DNDEBUG -march=native")
+endif()
+
 project(Izuna CXX C)
 
 file(
@@ -22,7 +37,6 @@ target_include_directories(
 target_compile_options(
     Izuna
     PRIVATE
-    -O1
     -Wall -Wextra -Werror -pedantic
 )
 
