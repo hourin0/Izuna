@@ -4,10 +4,12 @@
 
 int main(void) {
     izuna::Izuna table;
+    table.Init();
 
     const izuna::Field &id = table.AddField("id", izuna::Type::Integer, true);
 
     // This should throw exception as there should only be one primary key per table.
+    // Uncomment this line and comment out the next line to test.
     // const izuna::Field &name = table.AddField("name", izuna::Type::String, true);
     const izuna::Field &name = table.AddField("name", izuna::Type::String, false);
 
