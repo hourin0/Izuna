@@ -7,6 +7,7 @@ Izuna **IS NOT** SQL, or a C++ library/interface of any existing DBMS, but an
 entirely different database manager written from scratch.
 
 ## Features
+- Compiled with `-Wall -Wextra -Werror -pedantic` for extra reliability.
 - Custom file format: Izuna uses a custom file format to minimize read/write by only
 needing to read the Index section first.
 - Written in C++, providing a native API to seamlessly integrate with applications.
