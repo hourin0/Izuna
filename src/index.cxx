@@ -89,7 +89,7 @@ int Index::Import(const std::string &arg) {
 void Index::RequestParseFields(FILE *file, size_t skip) {
     std::lock_guard<std::mutex> lock(index);
 
-    char *line;
+    char *line = NULL;
     size_t len = 0;
 
     for (auto &[id, field]: fields) {
@@ -106,7 +106,7 @@ void Index::RequestParseFields(FILE *file, size_t skip) {
 void Index::RequestParseRecords(FILE *file, size_t skip) {
     std::lock_guard<std::mutex> lock(index);
 
-    char *line;
+    char *line = NULL;
     size_t len = 0;
 
     // Building with Arch's makepkg throws unused return value errors.
