@@ -18,6 +18,7 @@ public:
     operator double(void) const;
     operator bool(void) const;
     operator const std::string&(void) const;
+    operator const char*(void) const;
 
     bool operator <(const Data&) const;
 
@@ -26,6 +27,7 @@ public:
     Data(double);
     Data(bool);
     Data(const std::string&);
+    Data(const char*);
 
     Data(void) = default;
 

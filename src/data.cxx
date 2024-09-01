@@ -36,6 +36,10 @@ Data::operator const std::string&(void) const {
     return std::get<std::string>(data);
 }
 
+Data::operator const char *(void) const {
+    return std::get<std::string>(data).c_str();
+}
+
 bool Data::operator <(const Data &that) const {
     if (this->GetType() != that.GetType())
         throw std::invalid_argument("Cannot compare Data of different types.");
@@ -73,6 +77,8 @@ Data::Data(double arg) : data(arg), type(Type::Real) { }
 Data::Data(bool arg) : data(arg), type(Type::Bool) { }
 
 Data::Data(const std::string &arg) : data(arg), type(Type::String) { }
+
+Data::Data(const char *arg) : data(arg), type(Type::String) { }
 
 Type Data::GetType(void) const {
     return type;
