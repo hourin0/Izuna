@@ -10,17 +10,20 @@
 namespace izuna {
 
 Vector &Vector::Filter(const FilterOpt &filter) {
-
     auto begin = this->begin();
     auto end = this->end();
 
-    for (; begin != end;) {
-        // wtf...
-        if (filter.Qualified(**begin))
-            begin = this->erase(begin);
-        else
-            begin++;
-    }
+    // wtf...
+    this->erase(
+        std::remove_if(
+            begin,
+            end,
+            [&](const Record *r) {
+                return !filter.Qualified(*r);
+            }
+        ),
+        end
+    );
 
     return *this;
 }
