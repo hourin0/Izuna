@@ -86,6 +86,10 @@ const Field &Izuna::AddField(Field field, bool isPrimary) {
     return index.AddField(field, field.GetId());
 }
 
+const Field &Izuna::AddField(const std::string &name, Type type, bool isPrimary) {
+    return this->AddField(Field(name, type), isPrimary);
+}
+
 void Izuna::AddRecord(Record record) {
     // TODO: implement a better hash function for this.
     size_t id = Hash(record.Export());

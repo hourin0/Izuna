@@ -60,6 +60,7 @@ public:
     // This function throws std::invalid_argument if you are trying
     // to add a second primary key.
     const Field &AddField(Field, bool isPrimary=false);
+    const Field &AddField(const std::string&, Type type, bool isPrimary=false);
 
     // Adds a record. If there's already an identical record
     // (hash value returns the same), it will be overwritten.
