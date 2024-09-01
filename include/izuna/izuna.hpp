@@ -14,6 +14,7 @@
 #include <izuna/filter.hpp>
 #include <izuna/index.hpp>
 #include <izuna/record.hpp>
+#include <izuna/vector.hpp>
 
 #define IZUNA_MAGIC 0x1216FFAA
 
@@ -83,13 +84,13 @@ public:
     ) const;
 
     // Non-copy variation.
-    std::vector<const Record*> Select(
+    Vector Select(
         const FilterOpt& = FilterOpt()
     ) const;
 
     // Sort in ascending order based on Field, and the variation
     // that filters before sorting.
-    std::vector<const Record*> Sort(
+    Vector Sort(
         const Field&,
         const FilterOpt& = FilterOpt()
     ) const;

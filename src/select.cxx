@@ -18,13 +18,9 @@ std::vector<Record> Izuna::SelectWithCopy(const FilterOpt &opt) const {
     return select;
 }
 
-std::vector<const Record*> Izuna::Select(const FilterOpt &opt) const {
-    std::vector<const Record*> select{};
-
-    for (const auto &record: index.GetRecords())
-        if (opt.Qualified(record.second))
-            select.push_back(&record.second);
-
+Vector Izuna::Select(const FilterOpt &opt) const {
+    Vector select(index.GetRecords());
+    select.Filter(opt);
     return select;
 }
 
