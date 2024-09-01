@@ -17,9 +17,10 @@
 
 namespace izuna {
 
-Izuna::Izuna(void) {
-    Izuna("", Mode::Ram);
-}
+Izuna::Izuna(void) :
+    force(false),
+    writing(false),
+    mode(Mode::Ram) { }
 
 Izuna::Izuna(const std::string &name, Mode mode) :
     force(false),
@@ -47,6 +48,10 @@ int Izuna::Init(void) {
 
     primaryKey = Hash("__IZUNA_NOPRIM__");
 
+    // Shouldn't open anything in RAM mode.
+    if (mode == Mode::Ram)
+        return 0;
+
     if (access(path.c_str(), R_OK | W_OK) != 0) {
         // Permission denied if error isn't ENOENT (file not exists).
         if (errno != ENOENT) return errno;
@@ -54,12 +59,11 @@ int Izuna::Init(void) {
         // Go on as usual if error is ENOENT.
         writing = true;
 
-        if (mode != Mode::Ram)
-            file.Write();
+        file.Write();
         return 0;
     }
 
-    if (force && mode != Mode::Ram) {
+    if (force) {
         writing = true;
         file.Write();
         return 0;
