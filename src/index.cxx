@@ -132,6 +132,8 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
         }
     }
 
+    (void)_;
+
     if (line)
         free(line);
 }
