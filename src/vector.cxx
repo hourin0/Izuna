@@ -46,8 +46,6 @@ Vector &Vector::Sort(const Field &field) {
 Vector::Vector(const std::map<uint32_t, Record> &map) {
     for (const auto &[id, record]: map)
         this->push_back(&record);
-
-    (void)map;
 }
 
 }

@@ -19,7 +19,7 @@
 #define IZUNA_MAGIC 0x1216FFAA
 
 #define IZUNA_VERSION_MAJOR 1
-#define IZUNA_VERSION_MINOR 0
+#define IZUNA_VERSION_MINOR 2
 
 namespace izuna {
 

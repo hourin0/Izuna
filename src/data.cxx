@@ -42,11 +42,15 @@ Data::operator const char *(void) const {
 
 bool Data::operator <(const Data &that) const {
     if (this->GetType() != that.GetType())
-        throw std::invalid_argument("Cannot compare Data of different types.");
+        throw std::invalid_argument(
+            "Cannot compare Data of different types."
+        );
 
     if (this->GetType() == Type::None ||
         that.GetType() == Type::None)
-        throw std::invalid_argument("Cannot compare izuna::None data type.");
+        throw std::invalid_argument(
+            "Cannot compare izuna::None data type."
+        );
 
     switch (this->type) {
         case Type::Integer:
