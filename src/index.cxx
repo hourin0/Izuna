@@ -183,7 +183,7 @@ void Index::CalcOffset(void) {
 size_t Index::RemoveRecords(const FilterOpt &filter) {
     std::lock_guard<std::mutex> lock(index);
 
-    size_t removed = 0;
+    size_t prevSize = records.size();
 
     auto begin = records.begin();
     auto end = records.end();
@@ -194,7 +194,7 @@ size_t Index::RemoveRecords(const FilterOpt &filter) {
             begin++;
     }
 
-    return removed;
+    return prevSize - records.size();
 }
 
 void Index::UpdateRecords(const Field &f, Data d, const FilterOpt &filter) {
