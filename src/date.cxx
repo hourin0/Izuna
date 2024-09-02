@@ -54,9 +54,16 @@ bool Date::operator ==(const Date &date) const {
 }
 
 bool Date::operator <(const Date &date) const {
-    return (day < date.day) &&
-           (month < date.month) &&
-           (year < date.year);
+    if (year < date.year)
+        return true;
+
+    if (month < date.month)
+        return true;
+
+    if (day < date.day)
+        return true;
+
+    return false;
 }
 
 bool Date::operator >(const Date &date) const {
