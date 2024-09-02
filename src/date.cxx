@@ -11,11 +11,57 @@ Date::Date(uint8_t day, uint8_t month, uint64_t year) :
     month(month),
     year(year) { }
 
-std::string Date::ToString(void) const {
+static constexpr const char *MONTH_SHORT[12] = {
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+};
+
+static constexpr const char *MONTH_FULL[12] = {
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+};
+
+std::string Date::ToString(Format f, const std::string &delim) const {
     std::string str;
-    str += std::to_string(day) + "/";
-    str += std::to_string(month) + "/";
-    str += std::to_string(year);
+
+    str += std::to_string(year) + delim;
+
+    switch (f) {
+        case Format::Abbreviated:
+            str += std::to_string(month) + delim;
+            break;
+
+        case Format::Short:
+            str += std::string(MONTH_SHORT[month - 1]) + delim;
+            break;
+
+        case Format::Full:
+            str += std::string(MONTH_FULL[month - 1]) + delim;
+            break;
+    }
+
+    str += std::to_string(day);
+
     return str;
 }
 
