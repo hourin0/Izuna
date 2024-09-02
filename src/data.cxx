@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <string>
 
+#include <izuna/date.hpp>
 #include <izuna/enums.hpp>
 
 namespace izuna {
@@ -30,6 +31,10 @@ Data::operator double(void) const {
 
 Data::operator bool(void) const {
     return std::get<bool>(data);
+}
+
+Data::operator const Date&(void) const {
+    return std::get<Date>(data);
 }
 
 Data::operator const std::string&(void) const {
@@ -84,6 +89,8 @@ Data::Data(const std::string &arg) : data(arg), type(Type::String) { }
 
 Data::Data(const char *arg) : data(arg), type(Type::String) { }
 
+Data::Data(const Date &arg) : data(arg), type(Type::Date) { }
+
 Type Data::GetType(void) const {
     return type;
 }
@@ -112,6 +119,10 @@ std::string Data::ToString(void) const {
                 str = "True";
             else
                 str = "False";
+            break;
+
+        case Type::Date:
+            str = ((const Date&)*this).ToString();
             break;
     }
 

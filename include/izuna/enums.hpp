@@ -48,6 +48,7 @@ struct Type {
         Float = Real,
 
         Bool,
+        Date,
 
         Integer
     };

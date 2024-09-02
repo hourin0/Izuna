@@ -10,6 +10,7 @@ static const char *DATA_TYPE_STR[] = {
     "String",
     "Float",
     "Bool",
+    "Date",
     "Integer"
 };
 

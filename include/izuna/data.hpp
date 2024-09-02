@@ -4,6 +4,7 @@
 #include <string>
 #include <variant>
 
+#include <izuna/date.hpp>
 #include <izuna/enums.hpp>
 
 namespace izuna {
@@ -17,6 +18,7 @@ public:
     operator float(void) const;
     operator double(void) const;
     operator bool(void) const;
+    operator const Date&(void) const;
     operator const std::string&(void) const;
     operator const char*(void) const;
 
@@ -26,6 +28,7 @@ public:
     Data(float);
     Data(double);
     Data(bool);
+    Data(const Date&);
     Data(const std::string&);
     Data(const char*);
 
@@ -42,6 +45,7 @@ private:
         int,
         double,
         bool,
+        Date,
         std::string
     > Variant;
 
