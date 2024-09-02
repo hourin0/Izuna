@@ -47,7 +47,7 @@ bool Date::IsValid(void) const {
     return day <= maxDay;
 }
 
-bool Date::operator =(const Date &date) const {
+bool Date::operator ==(const Date &date) const {
     return (day == date.day) &&
            (month == date.month) &&
            (year == date.year);

@@ -15,7 +15,7 @@ struct Date {
     bool IsLeapYear(void) const;
     bool IsValid(void) const;
 
-    bool operator =(const Date&) const;
+    bool operator ==(const Date&) const;
     bool operator <(const Date&) const;
     bool operator >(const Date&) const;
 
