@@ -12,6 +12,8 @@ struct Date {
     Date(uint8_t day, uint8_t month, uint64_t year);
     std::string ToString(void) const;
 
+    bool IsLeapYear(void) const;
+
     bool operator =(const Date&) const;
     bool operator <(const Date&) const;
     bool operator >(const Date&) const;
