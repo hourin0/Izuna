@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.9)
 
+find_package(Git)
+
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 set(CMAKE_CXX_STANDARD 20)
 
@@ -72,11 +74,13 @@ if(BUILD_EXAMPLES)
     add_subdirectory(examples/)
 endif()
 
-execute_process(
-    COMMAND sh -c "git rev-parse --short HEAD"
-    OUTPUT_VARIABLE GIT_REVISION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-)
+if(Git_FOUND)
+    execute_process(
+        COMMAND "${GIT_EXECUTABLE} rev-parse --short HEAD"
+        OUTPUT_VARIABLE GIT_REVISION
+        ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+endif()
 
 set_source_files_properties(
     src/version.cxx
