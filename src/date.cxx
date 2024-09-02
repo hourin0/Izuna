@@ -25,6 +25,28 @@ bool Date::IsLeapYear(void) const {
     return (year % 4 == 0) && !(year % 100 == 0);
 }
 
+bool Date::IsValid(void) const {
+    if (month > 12)
+        return false;
+
+    uint8_t maxDay = 30;
+
+    if (month == 2) {
+        if (IsLeapYear())
+            maxDay = 29;
+        else
+            maxDay = 28;
+    }
+
+    else if (month < 8)
+        maxDay += 1 * (month % 2);
+
+    else if (month >= 8)
+        maxDay += 1 * !(month % 2);
+
+    return day <= maxDay;
+}
+
 bool Date::operator =(const Date &date) const {
     return (day == date.day) &&
            (month == date.month) &&

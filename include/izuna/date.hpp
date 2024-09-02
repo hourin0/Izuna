@@ -13,6 +13,7 @@ struct Date {
     std::string ToString(void) const;
 
     bool IsLeapYear(void) const;
+    bool IsValid(void) const;
 
     bool operator =(const Date&) const;
     bool operator <(const Date&) const;
