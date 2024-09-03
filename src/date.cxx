@@ -48,6 +48,11 @@ std::string Date::ToString(
 
     std::string str;
 
+    // Uses abbreviated format if date isn't valid so the program doesn't
+    // segfault trying to print the 15th month in the year.
+    if (IsValid())
+        f = Format::Abbreviated;
+
     str += std::to_string(year) + delim;
 
     switch (f) {
@@ -76,7 +81,10 @@ bool Date::IsLeapYear(void) const {
 }
 
 bool Date::IsValid(void) const {
-    if (month > 12)
+    if (month > 12 || month == 0)
+        return false;
+
+    if (day == 0)
         return false;
 
     uint8_t maxDay = 30;
