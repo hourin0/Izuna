@@ -16,8 +16,7 @@ struct Date {
         Full            // Example: 2024 August 31
     };
 
-    // Izuna defaults to DD/MM/YYYY
-    Date(uint8_t day, uint8_t month, uint64_t year);
+    Date(uint64_t year, uint8_t month, uint8_t day);
 
     std::string ToString(
         Format = Format::Abbreviated,

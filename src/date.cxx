@@ -6,7 +6,7 @@
 
 namespace izuna {
 
-Date::Date(uint8_t day, uint8_t month, uint64_t year) :
+Date::Date(uint64_t year, uint8_t month, uint8_t day) :
     day(day),
     month(month),
     year(year) { }
@@ -41,7 +41,11 @@ static constexpr const char *MONTH_FULL[12] = {
     "December"
 };
 
-std::string Date::ToString(Format f, const std::string &delim) const {
+std::string Date::ToString(
+    Format f,
+    const std::string &delim
+) const {
+
     std::string str;
 
     str += std::to_string(year) + delim;
