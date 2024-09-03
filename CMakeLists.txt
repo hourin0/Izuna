@@ -76,10 +76,16 @@ endif()
 
 if(Git_FOUND)
     execute_process(
-        COMMAND "${GIT_EXECUTABLE} rev-parse --short HEAD"
+        COMMAND ${GIT_EXECUTABLE} rev-parse --short HEAD
         OUTPUT_VARIABLE GIT_REVISION
         ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE
     )
+else()
+    set(GIT_REVISION "N/A")
+endif()
+
+if(GIT_REVISION STREQUAL "")
+    set(GIT_REVISION "N/A")
 endif()
 
 set_source_files_properties(
