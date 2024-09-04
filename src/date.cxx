@@ -1,8 +1,11 @@
+#include <cstdlib>
 #include <izuna/date.hpp>
 
 #include <cstdint>
+#include <cstring>
 
 #include <string>
+#include <vector>
 
 namespace izuna {
 
@@ -40,6 +43,26 @@ static constexpr const char *MONTH_FULL[12] = {
     "November",
     "December"
 };
+
+Date Date::FromString(const std::string &s, const std::string &delim) {
+    std::vector<std::string> tokens;
+
+    char *str = strdup(s.c_str());
+    char *token = strtok(str, delim.c_str());
+
+    while (token != NULL) {
+        tokens.push_back(token);
+        token = strtok(NULL, delim.c_str());
+    }
+
+    free(str);
+
+    return Date(
+        std::stol(tokens[0]),
+        std::stoi(tokens[1]),
+        std::stoi(tokens[2])
+    );
+}
 
 std::string Date::ToString(
     Format f,

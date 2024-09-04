@@ -18,6 +18,9 @@ struct Date {
 
     Date(uint64_t year, uint8_t month, uint8_t day);
 
+    // Parse a string in Abbreviated format.
+    static Date FromString(const std::string &s, const std::string &delim);
+
     std::string ToString(
         Format = Format::Abbreviated,
         const std::string &delim = "/"
