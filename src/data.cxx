@@ -75,6 +75,12 @@ bool Data::operator <(const Data &that) const {
             return (Date)*this < (Date)that;
             break;
 
+        case Type::Bool:
+            if ((bool)*this && !(bool)that)
+                return true;
+            else
+                return false;
+
         default:
             return false;
             break;
