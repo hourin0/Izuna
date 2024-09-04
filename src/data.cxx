@@ -71,6 +71,10 @@ bool Data::operator <(const Data &that) const {
             return (const std::string&)*this < (const std::string&)that;
             break;
 
+        case Type::Date:
+            return (Date)*this < (Date)that;
+            break;
+
         default:
             return false;
             break;
