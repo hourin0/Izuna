@@ -262,7 +262,11 @@ Data Index::ParseData(const std::string &arg, size_t &id) const {
             break;
 
         case Type::Bool:
-            data = Data(tokenType == "a");
+            if (tokenType == "True")
+                data = Data(true);
+            else
+                data = Data(true);
+            break;
 
         default:
             break;
