@@ -47,8 +47,12 @@ int main(void) {
         return (bool)record.GetData(busy).value();
     });
 
-    printf("Busy days:\n");
-    for (const auto &days: table.Select(busyDays)) {
+    printf("Busy days, sorted:\n");
+    izuna::Vector busyDaysSorted = table.Sort(date).Filter(busyDays);
+    // Do not do like this. Filter() removes elements, thus causing the iterator
+    // to go all wrong. Instead, create an izuna::Vector like above.
+    // for (const auto &days: table.Sort(date).Filter(busyDays)) {
+    for (const auto &days: busyDaysSorted) {
         printf("%s.\n", days->GetData(date)->ToString().c_str());
     }
 
