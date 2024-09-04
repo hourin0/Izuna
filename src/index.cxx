@@ -257,6 +257,10 @@ Data Index::ParseData(const std::string &arg, size_t &id) const {
             data = Data(tokenType);
             break;
 
+        case Type::Date:
+            data = Data(Date::FromString(tokenType, "/"));
+            break;
+
         default:
             break;
     }
