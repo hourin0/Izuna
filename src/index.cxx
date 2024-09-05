@@ -69,7 +69,7 @@ int Index::Import(const std::string &arg) {
 
     uint32_t _offset = std::stol(tokenOffset);
     if (!isRecord) {
-        fields[hashId] = Field(tokenName);
+        fields[hashId] = Field(tokenName, Type::None);
         fields.at(hashId).SetOffset(_offset);
         fields.at(hashId).SetId(hashId);
     }
