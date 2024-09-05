@@ -1,5 +1,6 @@
 #include <izuna/izuna.hpp>
 
+#include <cstdio>
 #include <cerrno>
 #include <cstddef>
 #include <cstring>
@@ -130,6 +131,23 @@ const Field &Izuna::FindField(const std::string &name) const {
         );
 
     return field->second;
+}
+
+const Record &Izuna::FindByPk(const Data &data) const {
+    if (primaryKey == Hash("__IZUNA_NOPRIM__"))
+        throw std::runtime_error("Primary key is not added.");
+
+    if (data.GetType() != index.GetField(primaryKey).GetType())
+        throw std::invalid_argument(
+            "Primary key has type " +
+            Type::ToString(index.GetField(primaryKey).GetType()) +
+            ", got " + data.ToString() +
+            "(" + Type::ToString(data.GetType())  + ")."
+        );
+
+    printf("%u\n", Hash(data.ToString()));
+
+    return index.GetRecords().at(Hash(data.ToString()));
 }
 
 }

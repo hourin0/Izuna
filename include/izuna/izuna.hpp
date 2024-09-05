@@ -75,6 +75,12 @@ public:
     // this is an exception.
     const Field &FindField(const std::string &name) const;
 
+    // Returns 1 field found by primary key value. This function
+    // will throw if:
+    // - Data's Type doesn't match primary key's type.
+    // - A primary key is not added.
+    const Record &FindByPk(const Data&) const;
+
     // Returns the whole table. Similar to SQL's SELECT *.
     // This variation copies all records to a std::vector,
     // taking the most memory, but is the safest since no pointers
