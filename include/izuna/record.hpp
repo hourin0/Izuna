@@ -37,6 +37,19 @@ public:
 
     std::optional<Data> GetData(const Field&) const;
 
+    // Get data and automatically unwraps for you.
+    // As the S stands for "Sure", this function should
+    // only be used when you're sure that the data exists.
+    Data GetDataS(const Field&) const;
+
+    // Get data, returns a default data value if
+    // it doesn't exist. The D stands for "Default".
+    Data GetDataD(const Field&) const;
+
+    // Get data, returns the data argument if
+    // it doesn't exist. The O stands for "Or".
+    Data GetDataO(const Field&, Data) const;
+
 private:
     // An array of Field ID - Field data pairs.
     std::unordered_map<uint32_t, Data> data;
