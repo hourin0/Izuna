@@ -35,6 +35,7 @@ enum class SyncErr : uint8_t {
     Empty,  // Attempting to read an empty file.
             // This isn't really a fatal error.
     Mismatch,   // Izuna's 0x1216FFAA mismatch.
+    NoPk,       // File doesn't contain primary key.
 };
 
 // Data type for fields.

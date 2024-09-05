@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <izuna/izuna.hpp>
 
 #include <cstdio>
@@ -46,6 +47,10 @@ SyncErr Izuna::SyncRead(void) {
     // Signature mismatch.
     if (magic != IZUNA_MAGIC)
         return SyncErr::Mismatch;
+
+    // Getting primary key.
+    if (fread(&primaryKey, sizeof (uint32_t), 1, buffer) == 0)
+        return SyncErr::NoPk;
 
     // TODO: rewrite this in a better way.
     uint32_t skip = 32 + strlen("[IZUNA:INDEX]");

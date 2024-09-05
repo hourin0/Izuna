@@ -87,7 +87,8 @@ const Field &Izuna::AddField(Field field, bool isPrimary) {
             "Table already have a primary key"
         );
 
-    primaryKey = field.GetId();
+    if (isPrimary)
+        primaryKey = field.GetId();
 
     return index.AddField(field, field.GetId());
 }
