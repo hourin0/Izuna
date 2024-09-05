@@ -48,6 +48,9 @@ SyncErr Izuna::SyncRead(void) {
     if (magic != IZUNA_MAGIC)
         return SyncErr::Mismatch;
 
+    // Skipping the version identifier ("IZUNA\0XX.YY").
+    fseek(buffer, 11, SEEK_CUR);
+
     // Getting primary key.
     if (fread(&primaryKey, sizeof (uint32_t), 1, buffer) == 0)
         return SyncErr::NoPk;
