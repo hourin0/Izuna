@@ -139,5 +139,34 @@ std::string Data::ToString(void) const {
     return str;
 }
 
+Data Data::Default(Type t) {
+    switch (t.type) {
+        case Type::Integer:
+            return 0;
+
+        case Type::Real:
+            return 0.0;
+
+        case Type::String:
+            return "";
+
+        case Type::Bool:
+            return false;
+
+        case Type::Date:
+            return Date(1970, 1, 1);
+
+        case Type::None:
+            throw std::invalid_argument(
+                "Trying to get default value for izuna::Type::None"
+            );
+
+        default:
+            throw std::invalid_argument(
+                "Unknown type " + std::to_string(t.type)
+            );
+    }
+}
+
 }
 
