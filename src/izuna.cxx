@@ -102,19 +102,19 @@ const Field &Izuna::AddField(const std::string &name, Type type, bool isPrimary)
 }
 
 void Izuna::AddRecord(Record record) {
-    size_t id = index.Hash(record, primaryKey);
-
     if (primaryKey == Hash("__IZUNA_NOPRIM__")) {
+        size_t id = Hash(record.Export());
         index.AddRecord(record, id);
         return;
     }
 
     if (!record.GetData(index.GetField(primaryKey)).has_value())
         throw std::invalid_argument(
-            "Record " + std::to_string(id) +
-            " doesn't have value for primary key " +
+            "Record just added doesn't have value for primary key " +
             std::to_string(primaryKey) + "."
         );
+
+    size_t id = index.Hash(record, primaryKey);
 
     index.AddRecord(record, id);
 }
