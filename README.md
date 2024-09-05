@@ -108,6 +108,9 @@ cmake -Bbuild ./ && cmake --build build/
 - `BUILD_EXAMPLES`: set this to `ON` build example programs included.
 - `STANDARD_COMPLIANT`: set this to `OFF` to disable non-standard compliant
   optimization flags such as `-Ofast` and `-march=native`
+- `OPTIMIZE_SPACE`: set this to `ON` to use the `-Oz` flag (aggressively
+  optimize for space rather than speed, according to the GCC docs). Note that
+  this overrides other optimizing options.
 
 ## Planned features
 - A C wrapper.

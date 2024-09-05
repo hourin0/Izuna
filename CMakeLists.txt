@@ -20,6 +20,12 @@ else()
     set(CMAKE_CXX_FLAGS_RELEASE "-Ofast -DNDEBUG -march=native")
 endif()
 
+# TODO: is there a better way to set optimization flags?
+if(OPTIMIZE_SPACE)
+    set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -Oz")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -Oz")
+endif()
+
 project(Izuna CXX C)
 
 file(
