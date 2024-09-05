@@ -10,12 +10,12 @@ int main(void) {
     table.Init();
     table.Sync();
 
+    const izuna::Field &busy = table.AddField(izuna::Field("busy", izuna::Type::Bool));
+
     // We're tracking which date we're busy, so date should be a primary key.
     const izuna::Field &date = table.AddField(
         izuna::Field("date", izuna::Type::Date), true
     );
-
-    const izuna::Field &busy = table.AddField(izuna::Field("busy", izuna::Type::Bool));
 
     table.AddRecord(
         izuna::Record()
@@ -55,6 +55,14 @@ int main(void) {
     for (const auto &days: busyDaysSorted) {
         printf("%s.\n", days->GetData(date)->ToString().c_str());
     }
+
+    // Demonstration of FindByPk().
+    const izuna::Record &day = table.FindByPk(izuna::Date(2024, 8, 31));
+    printf("%s: ", day.GetData(date)->ToString().c_str());
+    if ((bool)day.GetData(busy).value() == true)
+        printf("this is a busy day.\n");
+    else
+        printf("we're free this day.\n");
 
     table.Sync();
     return 0;
