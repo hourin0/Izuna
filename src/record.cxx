@@ -100,6 +100,15 @@ Data Record::GetDataS(const Field &f) const {
     return d->second;
 }
 
+Data Record::GetDataD(const Field &f) const {
+    const auto &d = data.find(f.GetId());
+
+    if (d == data.end())
+        return Data::Default(f.GetType());
+
+    return d->second;
+}
+
 Data Record::GetDataO(const Field &f, Data def) const {
     const auto &d = data.find(f.GetId());
 
