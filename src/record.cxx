@@ -95,5 +95,10 @@ std::optional<Data> Record::GetData(const Field &field) const {
     return d->second;
 }
 
+Data Record::GetDataS(const Field &f) const {
+    const auto &d = data.find(f.GetId());
+    return d->second;
+}
+
 }
 
