@@ -83,6 +83,9 @@ void Izuna::Update(const Field &f, Data d, const FilterOpt &filter) {
 }
 
 const Field &Izuna::AddField(Field field, bool isPrimary) {
+    if (isPrimary && field.GetId() == primaryKey)
+        return index.GetField(primaryKey);
+
     if (isPrimary && primaryKey != Hash("__IZUNA_NOPRIM__"))
         throw std::invalid_argument(
             "Table already have a primary key"
