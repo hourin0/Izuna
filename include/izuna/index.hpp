@@ -7,11 +7,10 @@
 #include <mutex>
 #include <map>
 
-#include <izuna/descriptor.hpp>
-#include <izuna/enums.hpp>
-#include <izuna/field.hpp>
-#include <izuna/filter.hpp>
-#include <izuna/record.hpp>
+#include "descriptor.hpp"
+#include "field.hpp"
+#include "filter.hpp"
+#include "record.hpp"
 
 namespace izuna {
 

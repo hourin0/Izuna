@@ -6,9 +6,9 @@
 #include <utility>
 #include <vector>
 
-#include <izuna/descriptor.hpp>
-#include <izuna/data.hpp>
-#include <izuna/field.hpp>
+#include "descriptor.hpp"
+#include "data.hpp"
+#include "field.hpp"
 
 namespace izuna {
 

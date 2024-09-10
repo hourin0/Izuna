@@ -3,7 +3,7 @@
 
 #include <functional>
 
-#include <izuna/record.hpp>
+#include "record.hpp"
 
 namespace izuna {
 

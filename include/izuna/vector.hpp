@@ -6,9 +6,9 @@
 #include <vector>
 #include <map>
 
-#include <izuna/field.hpp>
-#include <izuna/filter.hpp>
-#include <izuna/record.hpp>
+#include "field.hpp"
+#include "filter.hpp"
+#include "record.hpp"
 
 namespace izuna {
 

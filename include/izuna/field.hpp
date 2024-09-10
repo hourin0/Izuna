@@ -3,8 +3,8 @@
 
 #include <string>
 
-#include <izuna/descriptor.hpp>
-#include <izuna/enums.hpp>
+#include "descriptor.hpp"
+#include "enums.hpp"
 
 namespace izuna {
 

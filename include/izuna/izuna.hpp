@@ -7,14 +7,14 @@
 #include <string>
 #include <vector>
 
-#include <izuna/data.hpp>
-#include <izuna/enums.hpp>
-#include <izuna/field.hpp>
-#include <izuna/file.hpp>
-#include <izuna/filter.hpp>
-#include <izuna/index.hpp>
-#include <izuna/record.hpp>
-#include <izuna/vector.hpp>
+#include "data.hpp"
+#include "enums.hpp"
+#include "field.hpp"
+#include "file.hpp"
+#include "filter.hpp"
+#include "index.hpp"
+#include "record.hpp"
+#include "vector.hpp"
 
 #define IZUNA_MAGIC 0x1216FFAA
 
