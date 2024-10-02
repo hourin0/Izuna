@@ -65,12 +65,7 @@ if(ENABLE_ASAN)
     message(STATUS "AddressSanitizer enabled for Izuna")
 endif()
 
-if(ENABLE_LTO)
-    set_property(
-        TARGET Izuna
-        PROPERTY INTERPROCEDURE_OPTIMZATION TRUE
-    )
-
+if(CMAKE_INTERPROCEDURAL_OPTIMIZATION)
     message(STATUS "LTO enabled for Izuna")
 endif()
 
