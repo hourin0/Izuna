@@ -148,8 +148,6 @@ const Record &Izuna::FindByPk(const Data &data) const {
             "(" + Type::ToString(data.GetType())  + ")."
         );
 
-    printf("%u\n", Hash(data.ToString()));
-
     return index.GetRecords().at(Hash(data.ToString()));
 }
 
