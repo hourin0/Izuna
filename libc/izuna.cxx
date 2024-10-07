@@ -23,6 +23,10 @@ izuna_Izuna_t izuna_NewIzuna(const char *name, izuna_Mode_t mode) {
     return izuna;
 }
 
+void izuna_CloseIzuna(izuna_Izuna_t arg) {
+    delete static_cast<izuna::Izuna*>(arg);
+}
+
 int izuna_InitIzuna(izuna_Izuna_t izuna) {
     return static_cast<izuna::Izuna*>(izuna)->Init();
 }

@@ -43,6 +43,7 @@ typedef void* izuna_Data_t;
 
 izuna_Izuna_t izuna_NewIzuna(const char *name, izuna_Mode_t);
 int izuna_InitIzuna(izuna_Izuna_t);
+void izuna_CloseIzuna(izuna_Izuna_t);
 
 #ifdef __cplusplus
 }
