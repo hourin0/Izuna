@@ -52,6 +52,9 @@ public:
     // Returns enum izuna::SyncErr.
     SyncErr Sync(void);
 
+    SyncErr SyncWrite(void);
+    SyncErr SyncRead(void);
+
     // Writes the header section to a string. See SPECS.md.
     std::string MakeHeader(void);
 
@@ -111,9 +114,6 @@ private:
     // Returns path to database file, considering mode.
     std::string GetPath(const std::string &name) const;
     void HandleDirs(void);
-
-    SyncErr SyncWrite(void);
-    SyncErr SyncRead(void);
 
     bool force; // Force write to file.
     bool writing;
