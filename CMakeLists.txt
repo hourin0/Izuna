@@ -34,7 +34,16 @@ file(
     src/*
 )
 
-add_library(Izuna ${SOURCE})
+if(INCLUDE_C_BINDING)
+    message(STATUS "Include C binding for Izuna")
+    file(
+        GLOB
+        LIBC_SOURCE
+        libc/*.cxx
+    )
+endif()
+
+add_library(Izuna ${SOURCE} ${LIBC_SOURCE})
 
 target_include_directories(
     Izuna
