@@ -40,6 +40,7 @@ if(INCLUDE_C_BINDING)
         GLOB
         LIBC_SOURCE
         libc/*.cxx
+        libc/*.c
     )
 endif()
 
