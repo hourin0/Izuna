@@ -20,6 +20,10 @@ Record::Record(
     AddFields(pairs);
 }
 
+Record::Record(void) {
+    SetId(0);
+}
+
 std::string Record::Export(void) const {
     std::string desc{};
 

@@ -16,7 +16,7 @@ class Record : public Descriptor {
 public:
     // Construct Record with some data.
     Record(const std::vector<std::pair<const Field&, Data>>&);
-    Record(void) = default;
+    Record(void);
 
     std::string Export(void) const override;
 
