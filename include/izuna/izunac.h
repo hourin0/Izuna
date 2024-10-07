@@ -12,6 +12,30 @@ typedef enum {
     IzunaModeSystem
 } izuna_Mode_t;
 
+typedef enum {
+    IzunaSyncOk,
+    IzunaSyncEmpty,
+    IzunaSyncMismatch,
+    IzunaNoPk
+} izuna_SyncErr_t;
+
+typedef enum {
+    IzunaDataNone,
+    IzunaDataString,
+    IzunaDataReal,
+    IzunaDataDouble = IzunaDataReal,
+    IzunaDataFloat = IzunaDataReal,
+    IzunaDataBool,
+    IzunaDataDate,
+    IzunaDataInteger
+} izuna_DataType_t;
+
+typedef enum {
+    IzunaFieldOk,
+    IzunaFieldDuplicate,
+    IzunaFieldPrimaryDuplicate
+} izuna_FieldErr_t;
+
 typedef void* izuna_Izuna_t;
 typedef void* izuna_Field_t;
 typedef void* izuna_Record_t;
