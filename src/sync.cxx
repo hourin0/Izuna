@@ -1,3 +1,4 @@
+#include "izuna/file.hpp"
 #include <cstdint>
 #include <izuna/izuna.hpp>
 
@@ -31,6 +32,73 @@ SyncErr Izuna::SyncWrite(void) {
     // to print a newline here.
     for (const auto &[id, record]: index.GetRecords())
         fprintf(buffer, "%s", record.Export().c_str());
+
+    return SyncErr::Ok;
+}
+
+// Having the (void) functions calling these alternatives is fine,
+// but I rather have those separeted, because they probably
+// have different use cases, plus I don't want the alternative
+// function to do anything with the file field of an Izuna instance.
+SyncErr Izuna::SyncWrite(const std::string &path) {
+    izuna::File mFile(path);
+    FILE *buffer = mFile.Write();
+    fseek(buffer, 0, SEEK_SET);
+
+    std::string header = MakeHeader();
+    for (size_t i=0; i<32; i++)
+        fputc(header[i], buffer);
+
+    fprintf(buffer, "[IZUNA:INDEX]\n");
+    index.CalcOffset();
+
+    fprintf(buffer, "%s", index.Export().c_str());
+
+    fprintf(buffer, "[IZUNA:DATA]\n");
+    for (const auto &[id, field]: index.GetFields())
+        fprintf(buffer, "%s\n", field.Export().c_str());
+
+    for (const auto &[id, record]: index.GetRecords())
+        fprintf(buffer, "%s", record.Export().c_str());
+
+    return SyncErr::Ok;
+}
+
+SyncErr Izuna::SyncRead(const std::string &path) {
+    File mFile(path);
+    FILE *buffer = mFile.Read();
+    fseek(buffer, 0, SEEK_SET);
+
+    uint32_t magic = 0;
+    if (fread(&magic, sizeof (uint32_t), 1, buffer) == 0)
+        return SyncErr::Empty;
+
+    if (magic != IZUNA_MAGIC)
+        return SyncErr::Mismatch;
+
+    fseek(buffer, 11, SEEK_CUR);
+
+    if (fread(&primaryKey, sizeof (uint32_t), 1, buffer) == 0)
+        return SyncErr::NoPk;
+
+    uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
+    fseek(buffer, skip, SEEK_SET);
+
+    char *line = NULL;
+    size_t len = 0;
+
+    while (getline(&line, &len, buffer) != -1) {
+        if (strcmp(line, "[IZUNA:DATA]\n") == 0) break;
+        index.Import(line);
+    }
+
+    skip = ftell(buffer);
+
+    index.RequestParseFields(buffer, skip);
+    index.RequestParseRecords(buffer, skip);
+
+    if (line != nullptr)
+        free(line);
 
     return SyncErr::Ok;
 }

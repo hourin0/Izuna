@@ -52,6 +52,9 @@ public:
     // Returns enum izuna::SyncErr.
     SyncErr Sync(void);
 
+    SyncErr SyncWrite(const std::string &path);
+    SyncErr SyncRead(const std::string &path);
+
     SyncErr SyncWrite(void);
     SyncErr SyncRead(void);
 
