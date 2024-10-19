@@ -73,7 +73,7 @@ std::string Date::ToString(
 
     // Uses abbreviated format if date isn't valid so the program doesn't
     // segfault trying to print the 15th month in the year.
-    if (IsValid())
+    if (!IsValid())
         f = Format::Abbreviated;
 
     str += std::to_string(year) + delim;
