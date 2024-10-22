@@ -14,6 +14,7 @@
 #include <izuna/field.hpp>
 #include <izuna/file.hpp>
 #include <izuna/filter.hpp>
+#include <izuna/index.hpp>
 #include <izuna/record.hpp>
 
 namespace izuna {
@@ -149,6 +150,14 @@ const Record &Izuna::FindByPk(const Data &data) const {
         );
 
     return index.GetRecords().at(Hash(data.ToString()));
+}
+
+const Index &Izuna::GetIndex(void) const {
+    return index;
+}
+
+Index &Izuna::GetIndexMut(void) {
+    return index;
 }
 
 }

@@ -113,6 +113,10 @@ public:
     // Replace data of records matching the filter with newData.
     void Update(const Field&, Data, const FilterOpt& = FilterOpt());
 
+    // Used in case the user wants to extend Izuna.
+    const Index &GetIndex(void) const;
+    Index &GetIndexMut(void);
+
 private:
     // Returns path to database file, considering mode.
     std::string GetPath(const std::string &name) const;
