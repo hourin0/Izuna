@@ -167,7 +167,7 @@ Index &Izuna::GetIndexMut(void) {
 }
 
 bool Izuna::DoesFileExist(void) const {
-    return firstTime;
+    return !firstTime;
 }
 
 }

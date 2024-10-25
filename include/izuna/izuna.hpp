@@ -52,6 +52,8 @@ public:
     // Returns enum izuna::SyncErr.
     SyncErr Sync(void);
 
+    // Returns if this is the first time Izuna access the database file
+    // (file doesn't exist before).
     bool DoesFileExist(void) const;
 
     SyncErr SyncWrite(const std::string &path);
