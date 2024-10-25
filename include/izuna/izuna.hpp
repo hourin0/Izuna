@@ -52,6 +52,8 @@ public:
     // Returns enum izuna::SyncErr.
     SyncErr Sync(void);
 
+    bool DoesFileExist(void) const;
+
     SyncErr SyncWrite(const std::string &path);
     SyncErr SyncRead(const std::string &path);
 
@@ -131,6 +133,9 @@ private:
     File file;
 
     Index index;
+
+    // First time opening this Izuna database? (file doesn't exist).
+    bool firstTime;
 };
 
 // Returns IZUNA_MAGIC.

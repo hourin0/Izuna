@@ -22,13 +22,15 @@ namespace izuna {
 Izuna::Izuna(void) :
     force(false),
     writing(false),
-    mode(Mode::Ram) { }
+    mode(Mode::Ram),
+    firstTime(false) { }
 
 Izuna::Izuna(const std::string &name, Mode mode) :
     force(false),
     writing(false),
     mode(mode),
-    file(GetPath(name)) { }
+    file(GetPath(name)),
+    firstTime(false) { }
 
 Izuna::~Izuna(void) {
     if (mode == Mode::Ram)
@@ -54,12 +56,16 @@ int Izuna::Init(void) {
     if (mode == Mode::Ram)
         return 0;
 
+    // If file doesn't exist.
     if (access(path.c_str(), R_OK | W_OK) != 0) {
         // Permission denied if error isn't ENOENT (file not exists).
-        if (errno != ENOENT) return errno;
+        if (errno != ENOENT)
+            return errno;
 
         // Go on as usual if error is ENOENT.
         writing = true;
+
+        firstTime = true;
 
         file.Write();
         return 0;
@@ -158,6 +164,10 @@ const Index &Izuna::GetIndex(void) const {
 
 Index &Izuna::GetIndexMut(void) {
     return index;
+}
+
+bool Izuna::DoesFileExist(void) const {
+    return firstTime;
 }
 
 }
