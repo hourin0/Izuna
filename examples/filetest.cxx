@@ -1,8 +1,11 @@
+#include <fstream>
+#include <functional>
 #include <izuna/file.hpp>
 
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
+#include <optional>
 #include <unistd.h>
 
 #if defined(__linux__)
@@ -23,13 +26,13 @@ int main(void) {
     if (child == 0) {
         // There should be a file called test.izn along
         // with test.izn.lock.
-        FILE *buffer = file.Write();
-        fprintf(buffer, "hello world");
+        std::fstream &buffer = file.Write().value();
+        file.Print("hello world");
 
         // This should not throw, because we're still in
         // the same process.
-        FILE *otherBuffer = file.Write();
-        fprintf(otherBuffer, "mutsuki\n");
+        std::fstream &otherBuffer = file.Write().value();
+        otherBuffer << "mutsuki\n";
 
         file.Flush();
 
@@ -43,14 +46,14 @@ int main(void) {
     std::this_thread::sleep_for(200ms);
 
     printf("Attempting to read file.\n");
-    FILE *read = file.Read();
+    std::fstream &read = file.Read();
     char buffer[255];
-    fgets(buffer, 255, read);
+    read.read(buffer, 255);
     printf("Got: %s\n", buffer);
 
     printf("Attempting to write file.\n");
-    FILE *write = file.Write();
-    if (write == nullptr) {
+    std::optional<std::reference_wrapper<std::fstream>> write = file.Write();
+    if (!write.has_value()) {
         printf("File is locked by child process (ID %d).\n", child);
         wait(NULL);
         return 0;
