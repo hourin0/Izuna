@@ -1,3 +1,4 @@
+#include <functional>
 #ifndef IZUNA_FILE_HPP_
 #define IZUNA_FILE_HPP_ 1
 
@@ -20,14 +21,14 @@ public:
     // Calls Flush() and Close().
     ~File(void);
 
-    // Returns file pointer, opened in read mode.
+    // Returns reference to file stream, opened in read mode.
     std::fstream &Read(void);
 
-    // Returns file pointer, opened in write mode and
+    // Returns reference to file stream, opened in write mode and
     // wrapped in std::optional. Also creates a lock file.
     // If a lock file is present, and PID does not match,
     // std::nullopt is returned.
-    std::optional<std::fstream&> Write(void);
+    std::optional<std::reference_wrapper<std::fstream>> Write(void);
 
     void Flush(void);
     void Close(void);
