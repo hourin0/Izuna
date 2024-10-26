@@ -3,7 +3,6 @@
 #include <izuna/izuna.hpp>
 
 using izuna::Type;
-using izuna::FieldErr;
 
 izuna::Izuna *playlist;
 izuna::Field fieldName, fieldAuthor, fieldYear;
@@ -21,14 +20,12 @@ int main(void) {
     playlist->Init();
     playlist->Sync();
 
-    bool tableCreated = false;
-
     fieldName = playlist->AddField(izuna::Field("name", Type::String));
     fieldAuthor = playlist->AddField(izuna::Field("author", Type::String));
     fieldYear = playlist->AddField(izuna::Field("year", Type::Integer));
 
     // Adding records only if table is not created.
-    if (!tableCreated) {
+    if (!playlist->DoesFileExist()) {
         AddSong("Bad", "Michael Jackson", 1987);
         AddSong("Invisible", "Duran Duran", 2021);
         AddSong("Snake Eater", "Cynthia Harrell", 2004);
