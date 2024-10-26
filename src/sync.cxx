@@ -1,12 +1,13 @@
-#include <fstream>
 #include <izuna/izuna.hpp>
 
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include <cstdint>
 
-#include <izuna/file.hpp>
+#include <fstream>
+
 #include <izuna/enums.hpp>
+#include <izuna/file.hpp>
 
 namespace izuna {
 

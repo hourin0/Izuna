@@ -1,18 +1,18 @@
-#include <fstream>
-#include <ios>
 #include <izuna/index.hpp>
 
 #include <cstdint>
 #include <cstring>
 #include <cstdlib>
 
+#include <fstream>
+#include <ios>
+#include <map>
 #include <mutex>
 #include <string>
-#include <map>
 
 #include <izuna/enums.hpp>
-#include <izuna/izuna.hpp>
 #include <izuna/filter.hpp>
+#include <izuna/izuna.hpp>
 #include <izuna/record.hpp>
 
 namespace izuna {
