@@ -5,6 +5,7 @@
 
 #include <fstream>
 #include <mutex>
+#include <optional>
 #include <string>
 
 namespace izuna {
@@ -22,11 +23,11 @@ public:
     // Returns file pointer, opened in read mode.
     std::fstream &Read(void);
 
-    // Returns file pointer, opened in write mode.
-    // Also creates a lock file.
+    // Returns file pointer, opened in write mode and
+    // wrapped in std::optional. Also creates a lock file.
     // If a lock file is present, and PID does not match,
-    // nullptr is returned.
-    std::fstream &Write(void);
+    // std::nullopt is returned.
+    std::optional<std::fstream&> Write(void);
 
     void Flush(void);
     void Close(void);
