@@ -57,7 +57,7 @@ SyncErr Izuna::SyncWrite(void) {
     // encountered, which means the header is unfinished.
     std::string header = MakeHeader();
     for (size_t i=0; i<32; i++) // Header is always 32 bytes.
-        buffer << static_cast<int>(header[i]);
+        file.Putc(header[i]);
 
     file.Print("[IZUNA:INDEX]\n");
     index.CalcOffset();
@@ -89,7 +89,7 @@ SyncErr Izuna::SyncWrite(const std::string &path) {
     // encountered, which means the header is unfinished.
     std::string header = MakeHeader();
     for (size_t i=0; i<32; i++) // Header is always 32 bytes.
-        buffer << static_cast<int>(header[i]);
+        file.Print("%c", header[i]);
 
     file.Print("[IZUNA:INDEX]\n");
     index.CalcOffset();
@@ -130,7 +130,7 @@ SyncErr Izuna::SyncRead(const std::string &path) {
         return SyncErr::NoPk;
 
     // TODO: rewrite this in a better way.
-    uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
+    uint32_t skip = 32 + strlen("[IZUNA:INDEX]\n");
     buffer.seekg(skip, std::ios::cur);
 
     std::string line;
@@ -156,8 +156,10 @@ SyncErr Izuna::SyncRead(void) {
 
     uint32_t magic = 0;
     // 0 bytes read => file must be empty.
-    if (buffer.read((char*)&magic, sizeof (uint32_t)))
+    if (!buffer.read((char*)&magic, sizeof (uint32_t)))
         return SyncErr::Empty;
+
+    printf("%x\n", magic);
 
     // Signature mismatch.
     if (magic != IZUNA_MAGIC)
@@ -167,17 +169,19 @@ SyncErr Izuna::SyncRead(void) {
     buffer.seekg(11, std::ios::cur);
 
     // Getting primary key.
-    if (buffer.read((char*)&primaryKey, sizeof (uint32_t)))
+    if (!buffer.read((char*)&primaryKey, sizeof (uint32_t)))
         return SyncErr::NoPk;
 
     // TODO: rewrite this in a better way.
-    uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
-    buffer.seekg(skip, std::ios::cur);
+    uint32_t skip = 32 + strlen("[IZUNA:INDEX]\n");
+    buffer.seekg(skip, std::ios::beg);
+    printf("%d\n", (int)buffer.tellg());
 
     std::string line;
 
     while (std::getline(buffer, line, '\n')) {
         if (line == "[IZUNA:DATA]") break;
+        printf("%s\n", line.c_str());
         index.Import(line);
     }
 
