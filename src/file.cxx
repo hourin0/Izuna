@@ -2,6 +2,9 @@
 
 #include <cstdio>
 
+#include <fstream>
+#include <functional>
+#include <optional>
 #include <string>
 
 namespace izuna {
@@ -20,15 +23,14 @@ File::~File(void) {
 
 void File::Flush(void) {
     if (currentMode != 0)
-        fflush(file);
+        file.flush();
 }
 
 void File::Close(void) {
     if (currentMode == 0)
         return;
 
-    fclose(file);
-    file = NULL;
+    file.close();
 
     if (LockExists())
         Unlock();
@@ -36,11 +38,11 @@ void File::Close(void) {
     currentMode = 0;
 }
 
-FILE *File::Read(void) {
+std::fstream &File::Read(void) {
     if (currentMode != -1) {
         Flush();
         Close();
-        file = fopen(name.c_str(), "rb");
+        file = std::fstream(name, std::ios::in | std::ios::binary);
     }
 
     currentMode = -1;
@@ -48,13 +50,13 @@ FILE *File::Read(void) {
     return file;
 }
 
-FILE *File::Write(void) {
+std::optional<std::reference_wrapper<std::fstream>> File::Write(void) {
     if (LockExistsPid())
-        return nullptr;
+        return std::nullopt;
 
     if (currentMode != 1) {
         Close();
-        file = fopen(name.c_str(), "wb");
+        file = std::fstream(name.c_str(), std::ios::out | std::ios::binary);
         MakeLock();
         currentMode = 1;
     }
