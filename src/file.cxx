@@ -81,6 +81,13 @@ void File::SeekCurrent(size_t offset) {
         file.seekp(offset, std::ios::cur);
 }
 
+void File::Putc(int ch) {
+    if (currentMode != 1)
+        throw std::invalid_argument("File " + name
+            + " is not opened in write mode");
+    file << (char)ch;
+}
+
 size_t File::Print(const char *fmt, ...) {
     if (currentMode != 1)
         throw std::invalid_argument("File " + name
