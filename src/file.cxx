@@ -7,6 +7,7 @@
 
 #include <fstream>
 #include <optional>
+#include <stdexcept>
 #include <string>
 
 namespace izuna {
@@ -67,14 +68,24 @@ std::optional<std::reference_wrapper<std::fstream>> File::Write(void) {
 }
 
 void File::SeekBegin(size_t offset) {
-    file.seekp(offset, std::ios::beg);
+    if (currentMode == -1)
+        file.seekg(offset, std::ios::beg);
+    else if (currentMode == 1)
+        file.seekp(offset, std::ios::beg);
 }
 
 void File::SeekCurrent(size_t offset) {
-    file.seekp(offset, std::ios::cur);
+    if (currentMode == -1)
+        file.seekg(offset, std::ios::cur);
+    else if (currentMode == 1)
+        file.seekp(offset, std::ios::cur);
 }
 
 size_t File::Print(const char *fmt, ...) {
+    if (currentMode != 1)
+        throw std::invalid_argument("File " + name
+            + " is not opened in write mode");
+
     va_list args;
     va_start(args, fmt);
 
