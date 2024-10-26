@@ -120,8 +120,6 @@ SyncErr Izuna::SyncRead(void) {
     if (!buffer.read((char*)&magic, sizeof (uint32_t)))
         return SyncErr::Empty;
 
-    printf("%x\n", magic);
-
     // Signature mismatch.
     if (magic != IZUNA_MAGIC)
         return SyncErr::Mismatch;
@@ -136,13 +134,11 @@ SyncErr Izuna::SyncRead(void) {
     // TODO: rewrite this in a better way.
     uint32_t skip = 32 + strlen("[IZUNA:INDEX]\n");
     buffer.seekg(skip, std::ios::beg);
-    printf("%d\n", (int)buffer.tellg());
 
     std::string line;
 
     while (std::getline(buffer, line, '\n')) {
         if (line == "[IZUNA:DATA]") break;
-        printf("%s\n", line.c_str());
         index.Import(line);
     }
 
