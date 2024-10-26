@@ -85,13 +85,13 @@ void Izuna::HandleDirs(void) {
 void File::MakeLock(void) {
     write.lock();
     std::string lockName = name + ".lock";
-    struct stat st;
 
+#if defined(__linux__)
+    struct stat st;
     // Returns if there's a lock file.
     if (stat(lockName.c_str(), &st) == 0)
         return;
 
-#if defined(__linux__)
     lock = fopen(lockName.c_str(), "w");
 
     // Locks file, only allowing access for process with the
@@ -119,21 +119,29 @@ void File::Unlock(void) {
 
 bool File::LockExists(void) const {
     std::string lockName = name + ".lock";
-    struct stat st;
 
+#if defined(__linux__)
+    struct stat st;
     if (stat(lockName.c_str(), &st) == ENOENT)
         return false;
+#else
+    return false;
+#endif
 
     return true;
 }
 
 bool File::LockExistsPid(void) const {
     std::string lockName = name + ".lock";
-    struct stat st;
 
     // Lock file doesn't exist.
+#if defined(__linux__)
+    struct stat st;
     if (stat(lockName.c_str(), &st) == ENOENT)
         return false;
+#else
+    return false;
+#endif
 
     // Opens the lock file to read PID.
     FILE *lf = fopen(lockName.c_str(), "r");
@@ -146,7 +154,7 @@ bool File::LockExistsPid(void) const {
     // without the lock file involved.
     pid_t thisPid = getpid();
     pid_t lockPid = 0;
-    size_t _ = fscanf(lf, "%d", &lockPid);
+    size_t _ = fscanf(lf, "%d", (int*)&lockPid);
     (void)_;
     fclose(lf);
     if (lockPid == thisPid)
@@ -156,3 +164,4 @@ bool File::LockExistsPid(void) const {
 }
 
 }
+

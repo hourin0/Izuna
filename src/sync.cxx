@@ -1,11 +1,50 @@
-#include "izuna/file.hpp"
-#include <cstdint>
 #include <izuna/izuna.hpp>
 
 #include <cstdio>
 #include <cstring>
+#include <cstdint>
 
+#include <izuna/file.hpp>
 #include <izuna/enums.hpp>
+
+#if !defined(getline) && !defined(_GNU_SOURCE)
+static int getline(char **lineptr, size_t *n, FILE *stream) {
+    static char line[256];
+    char *ptr;
+    unsigned int len;
+
+    if (lineptr == NULL || n == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+     if (ferror(stream))
+            return -1;
+
+     if (feof(stream))
+            return -1;
+
+     fgets(line,256,stream);
+
+     ptr = strchr(line,'\n');
+     if (ptr)
+            *ptr = '\0';
+
+     len = strlen(line);
+
+     if ((len+1) < 256)
+     {
+            ptr = (char*)realloc(*lineptr, 256);
+            if (ptr == NULL)
+                 return(-1);
+            *lineptr = ptr;
+            *n = 256;
+     }
+
+     strcpy(*lineptr,line);
+     return(len);
+}
+#endif
 
 namespace izuna {
 

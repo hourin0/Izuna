@@ -13,6 +13,45 @@
 #include <izuna/filter.hpp>
 #include <izuna/record.hpp>
 
+#if !defined(getline) && !defined(_GNU_SOURCE)
+static int getline(char **lineptr, size_t *n, FILE *stream) {
+    static char line[256];
+    char *ptr;
+    unsigned int len;
+
+    if (lineptr == NULL || n == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+     if (ferror(stream))
+            return -1;
+
+     if (feof(stream))
+            return -1;
+
+     fgets(line,256,stream);
+
+     ptr = strchr(line,'\n');
+     if (ptr)
+            *ptr = '\0';
+
+     len = strlen(line);
+
+     if ((len+1) < 256)
+     {
+            ptr = (char*)realloc(*lineptr, 256);
+            if (ptr == NULL)
+                 return(-1);
+            *lineptr = ptr;
+            *n = 256;
+     }
+
+     strcpy(*lineptr,line);
+     return(len);
+}
+#endif
+
 namespace izuna {
 
 Index::Index(void) {
@@ -116,7 +155,7 @@ void Index::RequestParseRecords(FILE *file, size_t skip) {
         fseek(file, skip + record.GetOffset(), SEEK_SET);
 
 #ifndef NDEBUG
-        printf("Parsing record %ld.\n", record.GetId());
+        printf("Parsing record %ld.\n", (long int)record.GetId());
 #endif
 
         _ = getline(&line, &len, file);
@@ -154,9 +193,9 @@ void Index::AddRecord(Record record, size_t id) {
 
 #ifndef NDEBUG
     if (records.find(id) != records.end())
-        printf("Overwriting record %ld.\n", record.GetId());
+        printf("Overwriting record %ld.\n", (long int)record.GetId());
     else
-        printf("Added record with hash %ld.\n", record.GetId());
+        printf("Added record with hash %ld.\n", (long int)record.GetId());
 #endif
 
     records[id] = record;
