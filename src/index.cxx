@@ -130,7 +130,7 @@ int Index::Import(const std::string &arg) {
 void Index::RequestParseFields(std::fstream &file, size_t skip) {
     std::lock_guard<std::mutex> lock(index);
 
-    std::string line = NULL;
+    std::string line{};
 
     for (auto &[id, field]: fields) {
         file.seekg(skip + field.GetOffset(), std::ios::beg);
@@ -142,7 +142,7 @@ void Index::RequestParseFields(std::fstream &file, size_t skip) {
 void Index::RequestParseRecords(std::fstream &file, size_t skip) {
     std::lock_guard<std::mutex> lock(index);
 
-    std::string line = NULL;
+    std::string line{};
 
     for (auto &[id, record]: records) {
         file.seekg(skip + record.GetOffset(), std::ios::beg);
