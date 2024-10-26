@@ -1,8 +1,8 @@
-#include <functional>
 #ifndef IZUNA_FILE_HPP_
 #define IZUNA_FILE_HPP_ 1
 
 #include <cstdio>
+#include <cstddef>
 
 #include <fstream>
 #include <mutex>
@@ -29,6 +29,11 @@ public:
     // If a lock file is present, and PID does not match,
     // std::nullopt is returned.
     std::optional<std::reference_wrapper<std::fstream>> Write(void);
+
+    // Print a string to file. printf() formatting style.
+    // Throws if file isn't opened in write mode.
+    // Returns numbers of bytes written.
+    size_t Print(const char *fmt, ...);
 
     void Flush(void);
     void Close(void);

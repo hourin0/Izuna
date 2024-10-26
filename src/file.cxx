@@ -1,9 +1,11 @@
 #include <izuna/file.hpp>
 
+#include <cstdarg>
+#include <cstddef>
 #include <cstdio>
+#include <cstring>
 
 #include <fstream>
-#include <functional>
 #include <optional>
 #include <string>
 
@@ -62,6 +64,18 @@ std::optional<std::reference_wrapper<std::fstream>> File::Write(void) {
     }
 
     return file;
+}
+
+size_t File::Print(const char *fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+
+    char buffer[BUFSIZ];
+    vsprintf(buffer, fmt, args);
+    file << buffer;
+
+    va_end(args);
+    return strlen(buffer);
 }
 
 const std::string &File::GetName(void) const {
