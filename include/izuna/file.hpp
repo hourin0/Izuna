@@ -3,6 +3,7 @@
 
 #include <cstdio>
 
+#include <fstream>
 #include <mutex>
 #include <string>
 
@@ -19,13 +20,13 @@ public:
     ~File(void);
 
     // Returns file pointer, opened in read mode.
-    FILE *Read(void);
+    std::fstream &Read(void);
 
     // Returns file pointer, opened in write mode.
     // Also creates a lock file.
     // If a lock file is present, and PID does not match,
     // nullptr is returned.
-    FILE *Write(void);
+    std::fstream &Write(void);
 
     void Flush(void);
     void Close(void);
@@ -53,7 +54,8 @@ private:
     int currentMode;
 
     std::string name;
-    FILE *file, *lock;
+    std::fstream file;
+    FILE *lock;
 };
 
 }
