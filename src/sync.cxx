@@ -1,3 +1,4 @@
+#include <fstream>
 #include <izuna/izuna.hpp>
 
 #include <cstdio>
@@ -49,28 +50,28 @@ static int getline(char **lineptr, size_t *n, FILE *stream) {
 namespace izuna {
 
 SyncErr Izuna::SyncWrite(void) {
-    FILE *buffer = file.Write();
-    fseek(buffer, 0, SEEK_SET);
+    std::fstream &buffer = file.Write().value();
+    buffer.seekp(0, std::ios::beg);
 
     // If I do fprintf() then it only writes until 0x00 is
     // encountered, which means the header is unfinished.
     std::string header = MakeHeader();
     for (size_t i=0; i<32; i++) // Header is always 32 bytes.
-        fputc(header[i], buffer);
+        buffer << static_cast<int>(header[i]);
 
-    fprintf(buffer, "[IZUNA:INDEX]\n");
+    file.Print("[IZUNA:INDEX]\n");
     index.CalcOffset();
 
-    fprintf(buffer, "%s", index.Export().c_str());
+    file.Print("%s", index.Export().c_str());
 
-    fprintf(buffer, "[IZUNA:DATA]\n");
+    file.Print("[IZUNA:DATA]\n");
     for (const auto &[id, field]: index.GetFields())
-        fprintf(buffer, "%s\n", field.Export().c_str());
+        file.Print("%s\n", field.Export().c_str());
 
     // Record::Export() appends a newline character, we don't need
     // to print a newline here.
     for (const auto &[id, record]: index.GetRecords())
-        fprintf(buffer, "%s", record.Export().c_str());
+        file.Print("%s", record.Export().c_str());
 
     return SyncErr::Ok;
 }
@@ -81,74 +82,40 @@ SyncErr Izuna::SyncWrite(void) {
 // function to do anything with the file field of an Izuna instance.
 SyncErr Izuna::SyncWrite(const std::string &path) {
     izuna::File mFile(path);
-    FILE *buffer = mFile.Write();
-    fseek(buffer, 0, SEEK_SET);
+    std::fstream &buffer = mFile.Write().value();
+    buffer.seekp(0, std::ios::beg);
 
+    // If I do fprintf() then it only writes until 0x00 is
+    // encountered, which means the header is unfinished.
     std::string header = MakeHeader();
-    for (size_t i=0; i<32; i++)
-        fputc(header[i], buffer);
+    for (size_t i=0; i<32; i++) // Header is always 32 bytes.
+        buffer << static_cast<int>(header[i]);
 
-    fprintf(buffer, "[IZUNA:INDEX]\n");
+    file.Print("[IZUNA:INDEX]\n");
     index.CalcOffset();
 
-    fprintf(buffer, "%s", index.Export().c_str());
+    file.Print("%s", index.Export().c_str());
 
-    fprintf(buffer, "[IZUNA:DATA]\n");
+    file.Print("[IZUNA:DATA]\n");
     for (const auto &[id, field]: index.GetFields())
-        fprintf(buffer, "%s\n", field.Export().c_str());
+        file.Print("%s\n", field.Export().c_str());
 
+    // Record::Export() appends a newline character, we don't need
+    // to print a newline here.
     for (const auto &[id, record]: index.GetRecords())
-        fprintf(buffer, "%s", record.Export().c_str());
+        file.Print("%s", record.Export().c_str());
 
     return SyncErr::Ok;
 }
 
 SyncErr Izuna::SyncRead(const std::string &path) {
     File mFile(path);
-    FILE *buffer = mFile.Read();
-    fseek(buffer, 0, SEEK_SET);
-
-    uint32_t magic = 0;
-    if (fread(&magic, sizeof (uint32_t), 1, buffer) == 0)
-        return SyncErr::Empty;
-
-    if (magic != IZUNA_MAGIC)
-        return SyncErr::Mismatch;
-
-    fseek(buffer, 11, SEEK_CUR);
-
-    if (fread(&primaryKey, sizeof (uint32_t), 1, buffer) == 0)
-        return SyncErr::NoPk;
-
-    uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
-    fseek(buffer, skip, SEEK_SET);
-
-    char *line = NULL;
-    size_t len = 0;
-
-    while (getline(&line, &len, buffer) != -1) {
-        if (strcmp(line, "[IZUNA:DATA]\n") == 0) break;
-        index.Import(line);
-    }
-
-    skip = ftell(buffer);
-
-    index.RequestParseFields(buffer, skip);
-    index.RequestParseRecords(buffer, skip);
-
-    if (line != nullptr)
-        free(line);
-
-    return SyncErr::Ok;
-}
-
-SyncErr Izuna::SyncRead(void) {
-    FILE *buffer = file.Read();
-    fseek(buffer, 0, SEEK_SET);
+    std::fstream &buffer = mFile.Read();
+    buffer.seekg(0, std::ios::beg);
 
     uint32_t magic = 0;
     // 0 bytes read => file must be empty.
-    if (fread(&magic, sizeof (uint32_t), 1, buffer) == 0)
+    if (buffer.read((char*)&magic, sizeof (uint32_t)))
         return SyncErr::Empty;
 
     // Signature mismatch.
@@ -156,33 +123,70 @@ SyncErr Izuna::SyncRead(void) {
         return SyncErr::Mismatch;
 
     // Skipping the version identifier ("IZUNA\0XX.YY").
-    fseek(buffer, 11, SEEK_CUR);
+    buffer.seekg(11, std::ios::cur);
 
     // Getting primary key.
-    if (fread(&primaryKey, sizeof (uint32_t), 1, buffer) == 0)
+    if (buffer.read((char*)&primaryKey, sizeof (uint32_t)))
         return SyncErr::NoPk;
 
     // TODO: rewrite this in a better way.
     uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
-    fseek(buffer, skip, SEEK_SET);
+    buffer.seekg(skip, std::ios::cur);
 
-    char *line = NULL;
-    size_t len = 0;
+    std::string line;
 
-    while (getline(&line, &len, buffer) != -1) {
-        if (strcmp(line, "[IZUNA:DATA]\n") == 0) break;
+    while (std::getline(buffer, line, '\n')) {
+        if (line == "[IZUNA:DATA]") break;
         index.Import(line);
     }
 
     // Get current position, should be right after [IZUNA:DATA], so
     // we can fseek() to get field and record data.
-    skip = ftell(buffer);
+    skip = buffer.tellg();
 
     index.RequestParseFields(buffer, skip);
     index.RequestParseRecords(buffer, skip);
 
-    if (line != nullptr)
-        free(line);
+    return SyncErr::Ok;
+}
+
+SyncErr Izuna::SyncRead(void) {
+    std::fstream &buffer = file.Read();
+    buffer.seekg(0, std::ios::beg);
+
+    uint32_t magic = 0;
+    // 0 bytes read => file must be empty.
+    if (buffer.read((char*)&magic, sizeof (uint32_t)))
+        return SyncErr::Empty;
+
+    // Signature mismatch.
+    if (magic != IZUNA_MAGIC)
+        return SyncErr::Mismatch;
+
+    // Skipping the version identifier ("IZUNA\0XX.YY").
+    buffer.seekg(11, std::ios::cur);
+
+    // Getting primary key.
+    if (buffer.read((char*)&primaryKey, sizeof (uint32_t)))
+        return SyncErr::NoPk;
+
+    // TODO: rewrite this in a better way.
+    uint32_t skip = 32 + strlen("[IZUNA:INDEX]");
+    buffer.seekg(skip, std::ios::cur);
+
+    std::string line;
+
+    while (std::getline(buffer, line, '\n')) {
+        if (line == "[IZUNA:DATA]") break;
+        index.Import(line);
+    }
+
+    // Get current position, should be right after [IZUNA:DATA], so
+    // we can fseek() to get field and record data.
+    skip = buffer.tellg();
+
+    index.RequestParseFields(buffer, skip);
+    index.RequestParseRecords(buffer, skip);
 
     return SyncErr::Ok;
 }
