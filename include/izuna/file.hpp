@@ -35,6 +35,12 @@ public:
     // Returns numbers of bytes written.
     size_t Print(const char *fmt, ...);
 
+    // Seek from current position.
+    void SeekCurrent(size_t offset);
+
+    // Seek from offset 0.
+    void SeekBegin(size_t offset);
+
     void Flush(void);
     void Close(void);
 

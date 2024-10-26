@@ -66,6 +66,14 @@ std::optional<std::reference_wrapper<std::fstream>> File::Write(void) {
     return file;
 }
 
+void File::SeekBegin(size_t offset) {
+    file.seekp(offset, std::ios::beg);
+}
+
+void File::SeekCurrent(size_t offset) {
+    file.seekp(offset, std::ios::cur);
+}
+
 size_t File::Print(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
