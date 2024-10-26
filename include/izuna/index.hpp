@@ -1,3 +1,4 @@
+#include <fstream>
 #ifndef IZUNA_INDEX_HPP_
 #define IZUNA_INDEX_HPP_ 1
 
@@ -37,8 +38,8 @@ public:
     // These function do not perform the initial fseek(),
     // so it's up to izuna::Izuna::SyncRead() to jump
     // to the correct position before calling.
-    void RequestParseFields(FILE*, size_t skip);
-    void RequestParseRecords(FILE*, size_t skip);
+    void RequestParseFields(std::fstream&, size_t skip);
+    void RequestParseRecords(std::fstream&, size_t skip);
 
     const Field &GetField(size_t id) const;
 

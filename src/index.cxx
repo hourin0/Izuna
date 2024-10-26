@@ -1,3 +1,5 @@
+#include <fstream>
+#include <ios>
 #include <izuna/index.hpp>
 
 #include <cstdint>
@@ -125,56 +127,40 @@ int Index::Import(const std::string &arg) {
     return 0;
 }
 
-void Index::RequestParseFields(FILE *file, size_t skip) {
+void Index::RequestParseFields(std::fstream &file, size_t skip) {
     std::lock_guard<std::mutex> lock(index);
 
-    char *line = NULL;
-    size_t len = 0;
+    std::string line = NULL;
 
     for (auto &[id, field]: fields) {
-        fseek(file, skip + field.GetOffset(), SEEK_SET);
-        size_t _ = getline(&line, &len, file);
-        (void)_;
+        file.seekg(skip + field.GetOffset(), std::ios::beg);
+        std::getline(file, line, '\n');
         field.Import(line);
     }
-
-    if (line)
-        free(line);
 }
 
-void Index::RequestParseRecords(FILE *file, size_t skip) {
+void Index::RequestParseRecords(std::fstream &file, size_t skip) {
     std::lock_guard<std::mutex> lock(index);
 
-    char *line = NULL;
-    size_t len = 0;
-
-    // Building with Arch's makepkg throws unused return value errors.
-    size_t _ = 0;
+    std::string line = NULL;
 
     for (auto &[id, record]: records) {
-        fseek(file, skip + record.GetOffset(), SEEK_SET);
+        file.seekg(skip + record.GetOffset(), std::ios::beg);
 
 #ifndef NDEBUG
         printf("Parsing record %ld.\n", (long int)record.GetId());
 #endif
 
-        _ = getline(&line, &len, file);
+        std::getline(file, line, '\n');
         size_t count = record.Import(line);
         for (size_t i=0; i<count; i++) {
-            _ = getline(&line, &len, file);
-
-            line[strlen(line)-1] = '\0';
+            std::getline(file, line, '\n');
             size_t id = 0;
             Data data = ParseData(line, id);
             const Field &field = fields.at(id);
             record.AddField(field, data);
         }
     }
-
-    (void)_;
-
-    if (line)
-        free(line);
 }
 
 const Field &Index::AddField(Field field, size_t id) {
