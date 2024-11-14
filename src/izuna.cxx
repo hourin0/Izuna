@@ -158,6 +158,25 @@ const Record &Izuna::FindByPk(const Data &data) const {
     return index.GetRecords().at(Hash(data.ToString()));
 }
 
+std::optional<Record> Izuna::TryFindByPk(const Data &data) const {
+    if (primaryKey == Hash("__IZUNA_NOPRIM__"))
+        throw std::runtime_error("Primary key is not added.");
+
+    if (data.GetType() != index.GetField(primaryKey).GetType())
+        throw std::invalid_argument(
+            "Primary key has type " +
+            Type::ToString(index.GetField(primaryKey).GetType()) +
+            ", got " + data.ToString() +
+            "(" + Type::ToString(data.GetType())  + ")."
+        );
+
+    auto &table = index.GetRecords();
+    auto findResult = table.find(Hash(data.ToString()));
+    if (findResult == table.end())
+        return std::nullopt;
+    return findResult->second;
+}
+
 const Index &Izuna::GetIndex(void) const {
     return index;
 }
