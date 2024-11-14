@@ -24,7 +24,7 @@
 
 namespace izuna {
 
-typedef std::reference_wrapper<Record> RecordRef;
+typedef std::reference_wrapper<const Record> RecordRef;
 
 struct IzunaOpt {
     bool forceWrite;
@@ -95,7 +95,7 @@ public:
     const Record &FindByPk(const Data&) const;
 
     // Alternative version that returns optional reference.
-    std::optional<Record> TryFindByPk(const Data&) const;
+    std::optional<RecordRef> TryFindByPk(const Data&) const;
 
     // Returns the whole table. Similar to SQL's SELECT *.
     // This variation copies all records to a std::vector,
