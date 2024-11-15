@@ -251,7 +251,7 @@ Data Index::ParseData(const std::string &arg, size_t &id) const {
             if (tokenType == "True")
                 data = Data(true);
             else
-                data = Data(true);
+                data = Data(false);
             break;
 
         default:
